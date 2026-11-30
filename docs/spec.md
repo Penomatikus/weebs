@@ -7,7 +7,20 @@ weebs is a non-commercial hobby project for a small group of friends: no ads, no
 ## Accounts and sign-in
 
 - Users sign in with email and password.
-- Signing up is only possible through an Invite Link.
+- Signing up is only possible through an Invite Link. Opening a valid one while signed out shows a sign-up page asking for a Username, an email address and the password twice. Sign-up is refused if the Username is taken (case-insensitively), the email address already has an account, or the passwords don't match. A Group Invite Link makes the new User a Member straight away; someone who already has an account signs in instead and then joins.
+- A Username can't be changed. Users see each other only by Username, never by email address.
+- **Forgot password**: the User enters their email address. If an account exists for it, weebs emails a link to the password reset page; if not, nothing is sent. Either way the User sees the same info box: "If an account exists for this email, a reset link has been sent."
+- On the reset page the User enters the new password twice; if they match, the password is changed and the User is forwarded to the sign-in page.
+- A reset link works once and expires after a short time. Asking for a new one makes earlier links stop working. The reset email is always sent, whether or not the User has opted in to email notifications.
+
+## Profile and settings
+
+- A Profile shows a User's Username and Favourites, nothing more. Anyone who shares a Group with the User can open it.
+- The settings page is only reachable from the User's own Profile. It offers:
+  - **Favourites**: add a Title by searching the Catalogue, or remove one.
+  - **Change password**: current password, then the new password twice. Nothing changes if the current password is wrong or the new ones don't match.
+  - **Change email**: current email, then the new email twice. weebs sends a confirmation link to the new address; the email is only changed when that link is clicked. The link works once, for 60 minutes, and stops working when another change is requested or the new address has been taken in the meantime. Until then the User signs in with the old address. The email is always sent, whether or not the User has opted in to email notifications.
+- Adding a Favourite stores the Title in weebs' copy of the Catalogue, like adding it to an Entry, so Profiles still show it when the Catalogue is down; it is refreshed weekly but never triggers notifications.
 
 ## Search and adding Titles
 
@@ -35,7 +48,7 @@ When a Title is first added to an Entry, weebs loads it from Kitsu, fills gaps (
 
 ## Refresh
 
-- An automatic Refresh runs weekly for every Title in an Entry, regardless of when it was last refreshed.
+- An automatic Refresh runs weekly for every Title in an Entry or a Favourite, regardless of when it was last refreshed.
 - Any User with an Entry for the Title can ask for a Refresh. If the last Refresh (manual or automatic) was less than 6 hours ago, weebs doesn't call the Catalogue and tells the User nothing new is out yet.
 - Every Refresh records when it ran.
 - A Refresh only adds Episodes and Seasons and updates details. It never removes an Episode someone has Watched or scored; changes it can't reconcile are left as they were and flagged.
