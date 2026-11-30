@@ -11,7 +11,7 @@ A person with an account in weebs. People can only sign up through an Invite Lin
 _Avoid_: Account, viewer
 
 **Username**:
-A User's unique name, chosen when they sign up, by which other Users see them. Uniqueness ignores case, and it can't be changed. Other Users never see a User's email address.
+A User's unique name, chosen when they sign up, by which other Users see them. Uniqueness ignores case, it can't be changed, and it is never freed for someone else, even after the account is deleted. Other Users never see a User's email address.
 _Avoid_: Handle, nickname, display name
 
 **Profile**:
@@ -19,11 +19,11 @@ A User's page showing their Username and Favourites, nothing more. Anyone who sh
 _Avoid_: Account page, bio
 
 **Favourite**:
-A Title a User picks to show on their Profile. It is not an Entry: it has no Seasons, Status, Watched Episodes or Scores.
+A Title a User picks to show on their Profile. A User can have any number of Favourites, shown in the order they choose. It is not an Entry: it has no Seasons, Status, Watched Episodes or Scores.
 _Avoid_: Top anime, fave, watchlist
 
 **Group**:
-A set of Users who commit to watching Titles together. A User can belong to any number of Groups. A Group has no owner or admin: any Member can create Invite Links to it, nobody can be removed, and Members only leave of their own accord. When the last Member leaves, the Group is deleted.
+A set of Users who commit to watching Titles together. A User can belong to any number of Groups. A Group has no owner or admin: any Member can create Invite Links to it, nobody can be removed, and Members only leave of their own accord. When the last Member leaves, the Group is deleted along with its Group Entries and their Scores.
 _Avoid_: Party, club, team, circle, Owner, admin
 
 **Member**:
@@ -111,7 +111,7 @@ The date a Group plans to watch a Movie together; any Member can set, move or cl
 _Avoid_: Checkpoint, screening
 
 **Hidden Scores**:
-A per-Entry setting, on by default for Group Entries, that keeps Members' Scores hidden from each other until they are revealed. It can only be changed while the Entry is in Planning. A passed Checkpoint reveals every Member's Episode Scores up to and including its Episode, plus the Season Scores of any Season whose last Episode it covers; a Score given for an already-revealed Episode is visible straight away. Revealed Scores can no longer be changed. Movies never have Hidden Scores, because a Group watches them together.
+A setting of a Group Entry, on by default, that keeps Members' Scores hidden from each other until they are revealed. It can only be changed while the Entry is in Planning. Personal Entries never have Hidden Scores. A passed Checkpoint reveals every Member's Episode Scores up to and including its Episode, plus the Season Scores of any Season whose last Episode it covers; a Score given for an already-revealed Episode is visible straight away. Once a Group Entry has been set to Completed, all its Scores are revealed, including ones given later, even if its Status changes again. Revealed Scores can no longer be changed. Movies never have Hidden Scores, because a Group watches them together.
 _Avoid_: Blind scoring, secret scores
 
 **Peek**:

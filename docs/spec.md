@@ -7,19 +7,20 @@ weebs is a non-commercial hobby project for a small group of friends: no ads, no
 ## Accounts and sign-in
 
 - Users sign in with email and password.
-- Signing up is only possible through an Invite Link. Opening a valid one while signed out shows a sign-up page asking for a Username, an email address and the password twice. Sign-up is refused if the Username is taken (case-insensitively), the email address already has an account, or the passwords don't match. A Group Invite Link makes the new User a Member straight away; someone who already has an account signs in instead and then joins.
-- A Username can't be changed. Users see each other only by Username, never by email address.
+- Signing up is only possible through an Invite Link. Opening a valid one while signed out shows a sign-up page asking for a Username, an email address and the password twice. Sign-up is refused if the Username is taken (case-insensitively), the email address already has an account, or the passwords don't match.
+- A Username is 3 to 20 characters long and uses only letters, digits, `_` and `-`. A password is at least 10 characters long, with no other rules. A Group Invite Link makes the new User a Member straight away; someone who already has an account signs in instead and then joins.
+- A Username can't be changed, and a deleted User's Username can never be taken by anyone else. Users see each other only by Username, never by email address.
 - **Forgot password**: the User enters their email address. If an account exists for it, weebs emails a link to the password reset page; if not, nothing is sent. Either way the User sees the same info box: "If an account exists for this email, a reset link has been sent."
-- On the reset page the User enters the new password twice; if they match, the password is changed and the User is forwarded to the sign-in page.
-- A reset link works once and expires after a short time. Asking for a new one makes earlier links stop working. The reset email is always sent, whether or not the User has opted in to email notifications.
+- On the reset page the User enters the new password twice; if they match, the password is changed, the User is signed out everywhere, and they are forwarded to the sign-in page.
+- A reset link works once and expires after 60 minutes. Asking for a new one makes earlier links stop working. The reset email is always sent, whether or not the User has opted in to email notifications.
 
 ## Profile and settings
 
 - A Profile shows a User's Username and Favourites, nothing more. Anyone who shares a Group with the User can open it.
 - The settings page is only reachable from the User's own Profile. It offers:
-  - **Favourites**: add a Title by searching the Catalogue, or remove one.
-  - **Change password**: current password, then the new password twice. Nothing changes if the current password is wrong or the new ones don't match.
-  - **Change email**: current email, then the new email twice. weebs sends a confirmation link to the new address; the email is only changed when that link is clicked. The link works once, for 60 minutes, and stops working when another change is requested or the new address has been taken in the meantime. Until then the User signs in with the old address. The email is always sent, whether or not the User has opted in to email notifications.
+  - **Favourites**: add a Title by searching the Catalogue, remove one, or change their order. There is no limit on how many.
+  - **Change password**: current password, then the new password twice. Nothing changes if the current password is wrong or the new ones don't match. On success, every other device is signed out.
+  - **Change email**: current email, then the new email twice. weebs sends a confirmation link to the new address; the email is only changed when that link is clicked. The link works once, for 60 minutes, and stops working when another change is requested or the new address has been taken in the meantime. Until then the User signs in with the old address. Once the change is confirmed, every other device is signed out and the old address gets a notice that the email was changed. These emails are always sent, whether or not the User has opted in to email notifications.
 - Adding a Favourite stores the Title in weebs' copy of the Catalogue, like adding it to an Entry, so Profiles still show it when the Catalogue is down; it is refreshed weekly but never triggers notifications.
 
 ## Search and adding Titles
@@ -66,6 +67,9 @@ When a Title is first added to an Entry, weebs loads it from Kitsu, fills gaps (
 
 - Once a User has ticked the last Episode of a Season, a **Finish** button appears; Finishing unlocks their Season Scores.
 - Peeking at hidden Scores shows a spoiler warning first, saying it may spoil the experience; the User can hide the Scores again afterwards.
+- Hidden Scores is only offered for Group Entries. A Personal Entry's Scores are visible to everyone who can see the Entry.
+- Setting a Group Entry to Completed reveals all its Scores for good: ones given later are visible straight away, even if the Status changes again. A Group Entry that never gets a Checkpoint keeps its Scores hidden until then, apart from Peeks.
+- When a Group is deleted, its Group Entries and their Scores are deleted with it. Watched Episodes and Finished Seasons that were mirrored into Personal Entries stay there.
 
 ## Attribution
 
