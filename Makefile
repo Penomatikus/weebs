@@ -1,0 +1,33 @@
+# Local development defaults; they match compose.yaml.
+DATABASE_URL ?= postgres://weebs:weebs@localhost:54320/weebs?sslmode=disable
+export DATABASE_URL
+
+.PHONY: db api web-dev web build test test-go test-web lint
+
+db: ## Start the local Postgres
+	docker compose up -d --wait db
+
+api: ## Run the Go API on :8484 (needs `make db`)
+	go run ./cmd/weebs
+
+web-dev: ## Run the SvelteKit dev server, proxying /api to :8484
+	cd web && npm run dev
+
+web: ## Build the frontend into web/build
+	cd web && npm ci && npm run build
+
+build: web ## Build bin/weebs with the frontend embedded
+	go build -tags frontend -o bin/weebs ./cmd/weebs
+
+test: test-go test-web ## Run all tests
+
+test-go: ## Go tests (starts a Postgres container via Docker)
+	go test ./...
+
+test-web: ## Type-check and unit-test the frontend
+	cd web && npm run check && npm test
+
+lint: ## go vet, gofmt, prettier and eslint
+	go vet ./...
+	test -z "$$(gofmt -l . | grep -v '^web/node_modules/')"
+	cd web && npm run lint

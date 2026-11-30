@@ -1,0 +1,79 @@
+// Command weebs runs the weebs server: the JSON API under /api and, when built
+// with -tags frontend, the SvelteKit app for every other path.
+package main
+
+import (
+	"context"
+	"errors"
+	"log/slog"
+	"net/http"
+	"os"
+	"os/signal"
+	"syscall"
+	"time"
+
+	"github.com/Penomatikus/weebs/internal/app"
+	"github.com/Penomatikus/weebs/internal/clock"
+	"github.com/Penomatikus/weebs/internal/db"
+	"github.com/Penomatikus/weebs/internal/httpapi"
+	"github.com/Penomatikus/weebs/web"
+)
+
+func main() {
+	if err := run(); err != nil {
+		slog.Error("weebs stopped", "err", err)
+		os.Exit(1)
+	}
+}
+
+func run() error {
+	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	defer stop()
+
+	dbURL := os.Getenv("DATABASE_URL")
+	if dbURL == "" {
+		return errors.New("DATABASE_URL is not set")
+	}
+	addr := os.Getenv("WEEBS_ADDR")
+	if addr == "" {
+		addr = ":8484"
+	}
+
+	pool, err := db.Open(ctx, dbURL)
+	if err != nil {
+		return err
+	}
+	defer pool.Close()
+	if err := db.Migrate(ctx, pool); err != nil {
+		return err
+	}
+
+	a := app.New(app.Deps{DB: pool, Clock: clock.System{}})
+	frontend, err := web.Frontend()
+	if err != nil {
+		return err
+	}
+	if frontend == nil {
+		slog.Warn("built without the frontend; serving /api only (use the Vite dev server, or build with -tags frontend)")
+	}
+
+	srv := &http.Server{
+		Addr:              addr,
+		Handler:           httpapi.New(a, frontend),
+		ReadHeaderTimeout: 10 * time.Second,
+	}
+	errc := make(chan error, 1)
+	go func() {
+		slog.Info("listening", "addr", addr)
+		errc <- srv.ListenAndServe()
+	}()
+
+	select {
+	case err := <-errc:
+		return err
+	case <-ctx.Done():
+	}
+	shutdownCtx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	defer cancel()
+	return srv.Shutdown(shutdownCtx)
+}

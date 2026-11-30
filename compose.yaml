@@ -1,0 +1,20 @@
+# Local development database only. Production runs Postgres on the VPS (ADR-0004).
+services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: weebs
+      POSTGRES_PASSWORD: weebs
+      POSTGRES_DB: weebs
+    ports:
+      # Unusual host port so it doesn't clash with other local Postgres instances.
+      - "54320:5432"
+    volumes:
+      - db:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U weebs -d weebs"]
+      interval: 1s
+      timeout: 3s
+      retries: 30
+volumes:
+  db:

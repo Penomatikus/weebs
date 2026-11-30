@@ -2,13 +2,28 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-## Project status
+## Stack and commands
 
-This repository is a fresh scaffold: the only tracked file is a placeholder `README.md` (`# weebs`). There is no source code, build system, test setup, or tooling yet, so there are no build, lint, or test commands to document.
+Go JSON API + SvelteKit SPA (`web/`) + Postgres, shipped as one binary to a VPS (ADR-0004). The `Makefile` lists every command; the ones that matter most:
 
-Update this file once the stack and project structure are chosen, adding:
-- Build, lint, and test commands, including how to run a single test
-- A high-level overview of the architecture
+- `make test`: all tests. Go tests start a throwaway Postgres container, so Docker must be running; or set `WEEBS_TEST_DATABASE_URL` to an existing server's admin URL.
+- Single Go test: `go test ./internal/httpapi -run TestHealth`. Single frontend test: `cd web && npx vitest run src/lib/api.spec.ts`.
+- `make lint` before committing.
+- Dev: `make db`, `make api` (Go on :8484), `make web-dev` (Vite, proxies `/api` to :8484). Dev Postgres is on host port 54320: 5432, 5433 and 8080 are taken by other projects on this machine.
+
+Gotchas:
+- The frontend is only embedded with `-tags frontend` (`make build`); a plain `go build` serves `/api` only.
+- In `web/`, import from `#lib` with the file extension: `#lib/api.ts`.
+- Migrations are goose SQL files in `internal/db/migrations/`, applied on startup and by `testdb.New`.
+
+## Architecture
+
+Two test seams (issue #2, "Implementation Decisions"); everything else is internal and free to restructure:
+
+1. **App API** (`internal/app`): the single public interface, every behaviour reachable through it acting as a given User. It touches the outside world only through ports, each faked in tests: Clock (`internal/clock`), and later Catalogue and Notifier. `internal/httpapi` is a thin JSON transport over it with no behaviour of its own.
+2. **Title Builder**: pure function from Kitsu entries + TMDB data to a Title, tested table-style on recorded fixtures.
+
+Tests drive a seam and assert on what a User would observe; they never inspect database rows or internals. App API tests use a real database via `testdb.New(t)` and advance a `clock.Fake` for time-dependent behaviour.
 
 ## Agent skills
 
