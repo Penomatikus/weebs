@@ -1,0 +1,79 @@
+{
+  "recorded": "2026-11-30",
+  "entries": [
+    {
+      "id": "7694",
+      "name": "Attack on Titan OVA",
+      "subtype": "OVA",
+      "episodeCount": 3,
+      "startDate": "2013-12-09",
+      "status": "finished",
+      "coverUrl": "https://media.kitsu.app/anime/7694/poster_image/large-57e6c29b65e84e981140584c4db45520.jpeg",
+      "relations": [
+        {
+          "role": "other",
+          "id": "8674"
+        },
+        {
+          "role": "parent_story",
+          "id": "7442"
+        },
+        {
+          "role": "other",
+          "id": "13718"
+        }
+      ],
+      "detailed": true,
+      "episodes": [
+        {
+          "number": 1,
+          "title": "Ilse's Notebook: Memoirs of a Recon Corps Member",
+          "airDate": "2013-12-09"
+        },
+        {
+          "number": 2,
+          "title": "The Sudden Visitor: The Torturous Curse of Youth",
+          "airDate": "2014-04-09"
+        },
+        {
+          "number": 3,
+          "title": "Distress",
+          "airDate": "2014-08-08"
+        }
+      ],
+      "streaming": [
+        {
+          "site": "Crunchyroll",
+          "url": "https://www.crunchyroll.com/attack-on-titan"
+        }
+      ]
+    },
+    {
+      "id": "13718",
+      "name": "Attack on Titan: Lost Girls",
+      "subtype": "OVA",
+      "episodeCount": 3,
+      "startDate": "2017-12-08",
+      "status": "finished",
+      "coverUrl": "https://media.kitsu.app/anime/13718/poster_image/large-129a9435f2f2e87c7a5295876b242511.jpeg"
+    },
+    {
+      "id": "8674",
+      "name": "Attack on Titan: No Regrets",
+      "subtype": "OVA",
+      "episodeCount": 2,
+      "startDate": "2014-12-09",
+      "status": "finished",
+      "coverUrl": "https://media.kitsu.app/anime/8674/poster_image/large-f5bc19f868ea6d49389400734f1b31de.jpeg"
+    },
+    {
+      "id": "7442",
+      "name": "Attack on Titan",
+      "subtype": "TV",
+      "episodeCount": 25,
+      "startDate": "2013-04-07",
+      "status": "finished",
+      "coverUrl": "https://media.kitsu.app/anime/poster_images/7442/large.jpg"
+    }
+  ]
+}

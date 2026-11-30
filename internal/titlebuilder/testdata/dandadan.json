@@ -1,0 +1,304 @@
+{
+  "recorded": "2026-11-30",
+  "entries": [
+    {
+      "id": "48269",
+      "name": "Dandadan",
+      "subtype": "TV",
+      "episodeCount": 12,
+      "startDate": "2024-10-03",
+      "status": "finished",
+      "coverUrl": "https://media.kitsu.app/anime/48269/poster_image/large-589c017798b98c69e3a615ca4191f49d.jpeg",
+      "relations": [
+        {
+          "role": "character",
+          "id": "49419"
+        },
+        {
+          "role": "sequel",
+          "id": "49425"
+        }
+      ],
+      "detailed": true,
+      "episodes": [
+        {
+          "number": 1,
+          "title": "That's How Love Starts, Ya Know!",
+          "airDate": "2024-10-04"
+        },
+        {
+          "number": 2,
+          "title": "That's a Space Alien, Ain't It?!",
+          "airDate": "2024-10-10"
+        },
+        {
+          "number": 3,
+          "title": "It's a Granny vs. Granny Clash!",
+          "airDate": "2024-10-17"
+        },
+        {
+          "number": 4,
+          "title": "Kicking Turbo Granny's Ass",
+          "airDate": "2024-10-24"
+        },
+        {
+          "number": 5,
+          "title": "Like, Where Are Your Balls?!",
+          "airDate": "2024-10-31"
+        },
+        {
+          "number": 6,
+          "title": "A Dangerous Woman Appears",
+          "airDate": "2024-11-07"
+        },
+        {
+          "number": 7,
+          "title": "To a Kinder World",
+          "airDate": "2024-11-14"
+        },
+        {
+          "number": 8,
+          "title": "I've Got This Funny Feeling",
+          "airDate": "2024-11-21"
+        },
+        {
+          "number": 9,
+          "title": "Merge! Serpo Dover Demon Nessie!",
+          "airDate": "2024-11-28"
+        },
+        {
+          "number": 10,
+          "title": "Have You Ever Seen a Cattle Mutilation?",
+          "airDate": "2024-12-05"
+        },
+        {
+          "number": 11,
+          "title": "First Love",
+          "airDate": "2024-12-12"
+        },
+        {
+          "number": 12,
+          "title": "Let's Go to the Cursed House",
+          "airDate": "2024-12-19"
+        }
+      ],
+      "streaming": [
+        {
+          "site": "Hulu",
+          "url": "https://www.hulu.com/series/bad0bb31-0fa5-4a69-b9a5-5e5ed5032a48"
+        },
+        {
+          "site": "Netflix",
+          "url": "https://www.netflix.com/title/81736884"
+        },
+        {
+          "site": "Crunchyroll",
+          "url": "https://www.crunchyroll.com/series/GG5H5XQ0D/dan-da-dan"
+        }
+      ]
+    },
+    {
+      "id": "49425",
+      "name": "Dandadan 2nd Season",
+      "subtype": "TV",
+      "episodeCount": 12,
+      "startDate": "2025-07-03",
+      "status": "finished",
+      "coverUrl": "https://media.kitsu.app/anime/49425/poster_image/large-6baf4d3b027c8d2cf7d61003ed0ac26d.jpeg",
+      "relations": [
+        {
+          "role": "prequel",
+          "id": "48269"
+        },
+        {
+          "role": "sequel",
+          "id": "50163"
+        }
+      ],
+      "detailed": true,
+      "episodes": [
+        {
+          "number": 1,
+          "title": "Like, This Is the Legend of the Giant Snake",
+          "airDate": "2025-07-03"
+        },
+        {
+          "number": 2,
+          "title": "The Evil Eye",
+          "airDate": "2025-07-10"
+        },
+        {
+          "number": 3,
+          "title": "You Won't Get Away with This",
+          "airDate": "2025-07-17"
+        },
+        {
+          "number": 4,
+          "title": "That's, Like, Way Deadly",
+          "airDate": "2025-07-24"
+        },
+        {
+          "number": 5,
+          "title": "We Can All Stay There Together!",
+          "airDate": "2025-07-31"
+        },
+        {
+          "number": 6,
+          "title": "We Became a Family",
+          "airDate": "2025-08-07"
+        },
+        {
+          "number": 7,
+          "title": "Feeling Kinda Gloomy",
+          "airDate": "2025-08-14"
+        },
+        {
+          "number": 8,
+          "title": "You Can Do It, Okarun!",
+          "airDate": "2025-08-21"
+        },
+        {
+          "number": 9,
+          "title": "I Want to Rebuild the House",
+          "airDate": "2025-08-28"
+        },
+        {
+          "number": 10,
+          "title": "The Secret Art of Being Attractive",
+          "airDate": "2025-09-04"
+        },
+        {
+          "number": 11,
+          "title": "Hey, it's a Kaiju",
+          "airDate": "2025-09-11"
+        },
+        {
+          "number": 12,
+          "title": "Clash! Space Kaiju vs. Giant Robot!",
+          "airDate": "2025-09-18"
+        }
+      ],
+      "streaming": [
+        {
+          "site": "Hulu",
+          "url": "https://www.hulu.com/series/dan-da-dan-bad0bb31-0fa5-4a69-b9a5-5e5ed5032a48"
+        },
+        {
+          "site": "Crunchyroll",
+          "url": "https://www.crunchyroll.com/series/GG5H5XQ0D/dan-da-dan?srsltid=AfmBOopY7Rg3Uj2cVllcTXzerQUevE3C4HCD2rg7W_cAIHP_hSADwtdl"
+        },
+        {
+          "site": "Netflix",
+          "url": "https://www.netflix.com/title/81736884"
+        }
+      ]
+    },
+    {
+      "id": "50163",
+      "name": "Dandadan 3rd Season",
+      "subtype": "TV",
+      "startDate": "2027-12-31",
+      "status": "unreleased",
+      "coverUrl": "https://media.kitsu.app/anime/50163/poster_image/large-91e6addcb2bf2640da5cf34dd25d4d14.jpeg",
+      "relations": [
+        {
+          "role": "prequel",
+          "id": "49425"
+        }
+      ],
+      "detailed": true,
+      "episodes": [
+        {
+          "number": 1
+        },
+        {
+          "number": 2
+        },
+        {
+          "number": 3
+        },
+        {
+          "number": 4
+        },
+        {
+          "number": 5
+        },
+        {
+          "number": 6
+        },
+        {
+          "number": 7
+        },
+        {
+          "number": 8
+        },
+        {
+          "number": 9
+        },
+        {
+          "number": 10
+        },
+        {
+          "number": 11
+        },
+        {
+          "number": 12
+        },
+        {
+          "number": 13
+        },
+        {
+          "number": 14
+        },
+        {
+          "number": 15
+        },
+        {
+          "number": 16
+        },
+        {
+          "number": 17
+        },
+        {
+          "number": 18
+        },
+        {
+          "number": 19
+        },
+        {
+          "number": 20
+        },
+        {
+          "number": 21
+        },
+        {
+          "number": 22
+        },
+        {
+          "number": 23
+        },
+        {
+          "number": 24
+        },
+        {
+          "number": 25
+        },
+        {
+          "number": 26
+        },
+        {
+          "number": 27
+        }
+      ]
+    },
+    {
+      "id": "49419",
+      "name": "TAIDADA",
+      "subtype": "music",
+      "episodeCount": 1,
+      "startDate": "2024-12-05",
+      "status": "finished",
+      "coverUrl": "https://media.kitsu.app/anime/49419/poster_image/large-8ca7e097423112099cbac8e7ad0c7f93.jpeg"
+    }
+  ]
+}

@@ -1,0 +1,661 @@
+{
+  "recorded": "2026-11-30",
+  "entries": [
+    {
+      "id": "41370",
+      "name": "Kimetsu no Yaiba",
+      "subtype": "TV",
+      "episodeCount": 26,
+      "startDate": "2019-04-06",
+      "status": "finished",
+      "coverUrl": "https://media.kitsu.app/anime/poster_images/41370/large.jpg",
+      "relations": [
+        {
+          "role": "sequel",
+          "id": "42586"
+        },
+        {
+          "role": "other",
+          "id": "44063"
+        },
+        {
+          "role": "summary",
+          "id": "44388"
+        },
+        {
+          "role": "summary",
+          "id": "44389"
+        },
+        {
+          "role": "summary",
+          "id": "44390"
+        },
+        {
+          "role": "summary",
+          "id": "45253"
+        },
+        {
+          "role": "summary",
+          "id": "45254"
+        },
+        {
+          "role": "other",
+          "id": "45828"
+        },
+        {
+          "role": "character",
+          "id": "49645"
+        }
+      ],
+      "detailed": true,
+      "episodes": [
+        {
+          "number": 1,
+          "title": "Cruelty",
+          "airDate": "2019-04-06"
+        },
+        {
+          "number": 2,
+          "title": "Trainer Sakonji Urokodaki",
+          "airDate": "2019-04-13"
+        },
+        {
+          "number": 3,
+          "title": "Sabito and Makomo",
+          "airDate": "2019-04-20"
+        },
+        {
+          "number": 4,
+          "title": "Final Selection",
+          "airDate": "2019-04-27"
+        },
+        {
+          "number": 5,
+          "title": "My Own Steel",
+          "airDate": "2019-05-04"
+        },
+        {
+          "number": 6,
+          "title": "Swordsman Accompanying a Demon",
+          "airDate": "2019-05-11"
+        },
+        {
+          "number": 7,
+          "title": "Muzan Kibutsuji",
+          "airDate": "2019-05-18"
+        },
+        {
+          "number": 8,
+          "title": "The Smell of Enchanting Blood",
+          "airDate": "2019-05-25"
+        },
+        {
+          "number": 9,
+          "title": "Temari Demon and Arrow Demon",
+          "airDate": "2019-06-01"
+        },
+        {
+          "number": 10,
+          "title": "Together Forever",
+          "airDate": "2019-06-08"
+        },
+        {
+          "number": 11,
+          "title": "Tsuzumi Mansion",
+          "airDate": "2019-06-15"
+        },
+        {
+          "number": 12,
+          "title": "The Boar Bares Its Fangs, Zenitsu Sleeps",
+          "airDate": "2019-06-22"
+        },
+        {
+          "number": 13,
+          "title": "Something More Important Than Life",
+          "airDate": "2019-06-29"
+        },
+        {
+          "number": 14,
+          "title": "The House with the Wisteria Family Crest",
+          "airDate": "2019-07-06"
+        },
+        {
+          "number": 15,
+          "title": "Mount Natagumo",
+          "airDate": "2019-07-13"
+        },
+        {
+          "number": 16,
+          "title": "Letting Someone Else Go First",
+          "airDate": "2019-07-20"
+        },
+        {
+          "number": 17,
+          "title": "You Must Master a Single Thing",
+          "airDate": "2019-07-27"
+        },
+        {
+          "number": 18,
+          "title": "A Forged Bond",
+          "airDate": "2019-08-03"
+        },
+        {
+          "number": 19,
+          "title": "Hinokami",
+          "airDate": "2019-08-10"
+        },
+        {
+          "number": 20,
+          "title": "Pretend Family",
+          "airDate": "2019-08-17"
+        },
+        {
+          "number": 21,
+          "title": "Against Corps Rules",
+          "airDate": "2019-08-24"
+        },
+        {
+          "number": 22,
+          "title": "Master of the Mansion",
+          "airDate": "2019-08-31"
+        },
+        {
+          "number": 23,
+          "title": "Hashira Meeting",
+          "airDate": "2019-09-07"
+        },
+        {
+          "number": 24,
+          "title": "Rehabilitation Training",
+          "airDate": "2019-09-14"
+        },
+        {
+          "number": 25,
+          "title": "Tsuguko, Kanao Tsuyuri",
+          "airDate": "2019-09-21"
+        },
+        {
+          "number": 26,
+          "title": "New Mission",
+          "airDate": "2019-09-28"
+        }
+      ],
+      "streaming": [
+        {
+          "site": "Crunchyroll",
+          "url": "https://www.crunchyroll.com/demon-slayer-kimetsu-no-yaiba"
+        },
+        {
+          "site": "Hulu",
+          "url": "https://www.hulu.com/demon-slayer-kimetsu-no-yaiba"
+        },
+        {
+          "site": "Netflix",
+          "url": "https://www.netflix.com/watch/81091413"
+        }
+      ]
+    },
+    {
+      "id": "42586",
+      "name": "Kimetsu no Yaiba: Mugen Ressha-hen",
+      "subtype": "movie",
+      "episodeCount": 1,
+      "startDate": "2020-10-16",
+      "status": "finished",
+      "coverUrl": "https://media.kitsu.app/anime/poster_images/42586/large.jpg",
+      "relations": [
+        {
+          "role": "prequel",
+          "id": "41370"
+        },
+        {
+          "role": "sequel",
+          "id": "44081"
+        },
+        {
+          "role": "alternative_version",
+          "id": "45249"
+        }
+      ]
+    },
+    {
+      "id": "44081",
+      "name": "Kimetsu no Yaiba: Yuukaku-hen",
+      "subtype": "TV",
+      "episodeCount": 11,
+      "startDate": "2021-12-05",
+      "status": "finished",
+      "coverUrl": "https://media.kitsu.app/anime/44081/poster_image/large-049ba5097e6d6dbb515a0584a7ccd3b2.jpeg",
+      "relations": [
+        {
+          "role": "prequel",
+          "id": "42586"
+        },
+        {
+          "role": "prequel",
+          "id": "45249"
+        },
+        {
+          "role": "sequel",
+          "id": "45866"
+        },
+        {
+          "role": "alternative_version",
+          "id": "47122"
+        }
+      ],
+      "detailed": true,
+      "episodes": [
+        {
+          "number": 1,
+          "title": "Sound Hashira Tengen Uzui",
+          "airDate": "2021-12-05"
+        },
+        {
+          "number": 2,
+          "title": "Infiltrating the Entertainment District",
+          "airDate": "2021-12-12"
+        },
+        {
+          "number": 3,
+          "title": "What Are You?",
+          "airDate": "2021-12-19"
+        },
+        {
+          "number": 4,
+          "title": "Tonight",
+          "airDate": "2021-12-26"
+        },
+        {
+          "number": 5,
+          "title": "Things Are Gonna Get Real Flashy!!",
+          "airDate": "2022-01-02"
+        },
+        {
+          "number": 6,
+          "title": "Layered Memories",
+          "airDate": "2022-01-09"
+        },
+        {
+          "number": 7,
+          "title": "Transformation",
+          "airDate": "2022-01-16"
+        },
+        {
+          "number": 8,
+          "title": "Gathering",
+          "airDate": "2022-01-23"
+        },
+        {
+          "number": 9,
+          "title": "Defeating an Upper Rank Demon",
+          "airDate": "2022-01-30"
+        },
+        {
+          "number": 10,
+          "title": "Never Give Up",
+          "airDate": "2022-02-06"
+        },
+        {
+          "number": 11,
+          "title": "No Matter How Many Lives",
+          "airDate": "2022-02-13"
+        }
+      ],
+      "streaming": [
+        {
+          "site": "Crunchyroll",
+          "url": "https://beta.crunchyroll.com/series/GY5P48XEY/demon-slayer-kimetsu-no-yaiba"
+        },
+        {
+          "site": "Hulu",
+          "url": "https://www.hulu.com/series/demon-slayer-kimetsu-no-yaiba-entertainment-district-arc-d81e6428-58f1-4e2b-904b-5eb1d65d6640"
+        }
+      ]
+    },
+    {
+      "id": "45249",
+      "name": "Kimetsu no Yaiba: Mugen Ressha-hen",
+      "subtype": "TV",
+      "episodeCount": 7,
+      "startDate": "2021-10-10",
+      "status": "finished",
+      "coverUrl": "https://media.kitsu.app/anime/45249/poster_image/large-178aab3e16cd06c2022873d93b90ae63.jpeg",
+      "relations": [
+        {
+          "role": "alternative_version",
+          "id": "42586"
+        },
+        {
+          "role": "prequel",
+          "id": "41370"
+        },
+        {
+          "role": "sequel",
+          "id": "44081"
+        }
+      ],
+      "detailed": true,
+      "episodes": [
+        {
+          "number": 1,
+          "title": "Flame Hashira Kyojuro Rengoku",
+          "airDate": "2021-10-10"
+        },
+        {
+          "number": 2,
+          "title": "Deep Sleep",
+          "airDate": "2021-10-17"
+        },
+        {
+          "number": 3,
+          "title": "Should Have Been",
+          "airDate": "2021-10-24"
+        },
+        {
+          "number": 4,
+          "title": "Insult",
+          "airDate": "2021-11-07"
+        },
+        {
+          "number": 5,
+          "title": "Move Forward",
+          "airDate": "2021-11-14"
+        },
+        {
+          "number": 6,
+          "title": "Akaza",
+          "airDate": "2021-11-21"
+        },
+        {
+          "number": 7,
+          "title": "Set Your Heart Ablaze",
+          "airDate": "2021-11-28"
+        }
+      ],
+      "streaming": [
+        {
+          "site": "Crunchyroll",
+          "url": "https://www.crunchyroll.com/demon-slayer-kimetsu-no-yaiba"
+        },
+        {
+          "site": "Netflix",
+          "url": "https://www.netflix.com/title/81091393"
+        },
+        {
+          "site": "Hulu",
+          "url": "https://www.hulu.com/series/2d86a7ef-3dff-4c07-9059-6afd33254551"
+        }
+      ]
+    },
+    {
+      "id": "45866",
+      "name": "Kimetsu no Yaiba: Katanakaji no Sato-hen",
+      "subtype": "TV",
+      "episodeCount": 11,
+      "startDate": "2023-04-09",
+      "status": "finished",
+      "coverUrl": "https://media.kitsu.app/anime/45866/poster_image/large-dac43ca9e91691e1c8bbff99f45b73dd.jpeg",
+      "relations": [
+        {
+          "role": "prequel",
+          "id": "44081"
+        },
+        {
+          "role": "alternative_version",
+          "id": "47122"
+        },
+        {
+          "role": "sequel",
+          "id": "47635"
+        }
+      ],
+      "detailed": true,
+      "episodes": [
+        {
+          "number": 1,
+          "title": "Someone's Dream",
+          "airDate": "2023-04-09"
+        },
+        {
+          "number": 2,
+          "title": "Yoriichi Type Zero",
+          "airDate": "2023-04-16"
+        },
+        {
+          "number": 3,
+          "title": "A Sword from Over 300 Years Ago",
+          "airDate": "2023-04-23"
+        },
+        {
+          "number": 4,
+          "title": "Thank you, Tokito",
+          "airDate": "2023-04-30"
+        },
+        {
+          "number": 5,
+          "title": "Bright Red Sword",
+          "airDate": "2023-05-07"
+        },
+        {
+          "number": 6,
+          "title": "Aren't You Going To Become A Hashira?",
+          "airDate": "2023-05-14"
+        },
+        {
+          "number": 7,
+          "title": "Awful Villain",
+          "airDate": "2023-05-21"
+        },
+        {
+          "number": 8,
+          "title": "The Mu in Muichiro",
+          "airDate": "2023-05-28"
+        },
+        {
+          "number": 9,
+          "title": "Mist Hashira Muichiro Tokito",
+          "airDate": "2023-06-04"
+        },
+        {
+          "number": 10,
+          "title": "Love Hashira Mitsuri Kanroji",
+          "airDate": "2023-06-11"
+        },
+        {
+          "number": 11,
+          "title": "A Connected Bond: Daybreak and First Light",
+          "airDate": "2023-06-18"
+        }
+      ],
+      "streaming": [
+        {
+          "site": "Crunchyroll",
+          "url": "https://www.crunchyroll.com/series/GY5P48XEY/demon-slayer-kimetsu-no-yaiba"
+        }
+      ]
+    },
+    {
+      "id": "47635",
+      "name": "Kimetsu no Yaiba: Hashira Geiko-hen",
+      "subtype": "TV",
+      "episodeCount": 8,
+      "startDate": "2024-05-12",
+      "status": "finished",
+      "coverUrl": "https://media.kitsu.app/anime/47635/poster_image/large-4211877e3a64e0f5beacfaca550aae16.jpeg",
+      "relations": [
+        {
+          "role": "prequel",
+          "id": "45866"
+        },
+        {
+          "role": "sequel",
+          "id": "49001"
+        }
+      ],
+      "detailed": true,
+      "episodes": [
+        {
+          "number": 1,
+          "title": "To Defeat Muzan Kibutsuji",
+          "airDate": "2024-05-12"
+        },
+        {
+          "number": 2,
+          "title": "Water Hashira Giyu Tomioka's Pain",
+          "airDate": "2024-05-19"
+        },
+        {
+          "number": 3,
+          "title": "Fully Recovered Tanjiro Joins the Hashira Training!!",
+          "airDate": "2024-05-26"
+        },
+        {
+          "number": 4,
+          "title": "To Bring a Smile to One's Face",
+          "airDate": "2024-06-02"
+        },
+        {
+          "number": 5,
+          "title": "I Even Ate Demons",
+          "airDate": "2024-06-09"
+        },
+        {
+          "number": 6,
+          "title": "The Strongest of the Demon Slayer Corps",
+          "airDate": "2024-06-16"
+        },
+        {
+          "number": 7,
+          "title": "Stone Hashira Gyomei Himejima",
+          "airDate": "2024-06-23"
+        },
+        {
+          "number": 8,
+          "title": "The Hashira Unite",
+          "airDate": "2024-06-30"
+        }
+      ],
+      "streaming": [
+        {
+          "site": "Crunchyroll",
+          "url": "https://www.crunchyroll.com/series/GY5P48XEY/demon-slayer-kimetsu-no-yaiba"
+        }
+      ]
+    },
+    {
+      "id": "49001",
+      "name": "Kimetsu no Yaiba: Mugenjou-hen Movie 1 - Akaza Sairai",
+      "subtype": "movie",
+      "episodeCount": 1,
+      "startDate": "2025-07-18",
+      "status": "finished",
+      "coverUrl": "https://media.kitsu.app/anime/49001/poster_image/large-3209ced1f1ba56900d0485529c85ca3f.jpeg",
+      "relations": [
+        {
+          "role": "prequel",
+          "id": "47635"
+        },
+        {
+          "role": "sequel",
+          "id": "50005"
+        }
+      ]
+    },
+    {
+      "id": "50005",
+      "name": "Kimetsu no Yaiba: Mugenjou-hen Movie 2",
+      "subtype": "movie",
+      "episodeCount": 1,
+      "status": "tba",
+      "coverUrl": "https://media.kitsu.app/anime/50005/poster_image/large-95897dcb341cb9dc01c9878ae15ca083.jpeg",
+      "relations": [
+        {
+          "role": "prequel",
+          "id": "49001"
+        }
+      ]
+    },
+    {
+      "id": "47122",
+      "name": "Kimetsu no Yaiba: Jougen Shuuketsu, Soshite Katanakaji no Sato e",
+      "subtype": "movie",
+      "episodeCount": 1,
+      "startDate": "2023-02-03",
+      "status": "finished",
+      "coverUrl": "https://media.kitsu.app/anime/47122/poster_image/large-95c13abcdb57f63a499117f7b7019c13.jpeg"
+    },
+    {
+      "id": "44388",
+      "name": "Kimetsu no Yaiba: Kyoudai no Kizuna",
+      "subtype": "movie",
+      "episodeCount": 1,
+      "startDate": "2019-03-29",
+      "status": "finished",
+      "coverUrl": "https://media.kitsu.app/anime/poster_images/44388/large.jpg"
+    },
+    {
+      "id": "45254",
+      "name": "Kimetsu no Yaiba: Tsuzumi Yashiki Hen",
+      "subtype": "special",
+      "episodeCount": 1,
+      "startDate": "2021-09-18",
+      "status": "finished",
+      "coverUrl": "https://media.kitsu.app/anime/45254/poster_image/large-b5aa910429297118926689ab04a7d7fc.jpeg"
+    },
+    {
+      "id": "45253",
+      "name": "Kimetsu no Yaiba: Asakusa Hen",
+      "subtype": "special",
+      "episodeCount": 1,
+      "startDate": "2021-09-12",
+      "status": "finished",
+      "coverUrl": "https://media.kitsu.app/anime/45253/poster_image/large-8545b969b0447d0e125ad46fd911a9f5.jpeg"
+    },
+    {
+      "id": "49645",
+      "name": "Kimetsu no Yaiba x MLB Tokyo Series presented by Guggenheim",
+      "subtype": "ONA",
+      "episodeCount": 1,
+      "startDate": "2025-03-05",
+      "status": "finished",
+      "coverUrl": "https://media.kitsu.app/anime/49645/poster_image/large-6466e3d9cdf5c520947200e8c4fda4bc.jpeg"
+    },
+    {
+      "id": "44063",
+      "name": "Kimetsu Gakuen: Valentine-hen",
+      "subtype": "ONA",
+      "episodeCount": 4,
+      "startDate": "2021-02-14",
+      "status": "finished",
+      "coverUrl": "https://media.kitsu.app/anime/poster_images/44063/large.jpg"
+    },
+    {
+      "id": "44390",
+      "name": "Kimetsu no Yaiba: Hashira Gou Kaigi - Chouyashiki Hen",
+      "subtype": "movie",
+      "episodeCount": 1,
+      "startDate": "2020-12-20",
+      "status": "finished",
+      "coverUrl": "https://media.kitsu.app/anime/44390/poster_image/large-019354f5fb17ab07ff2d323a2bef6cee.jpeg"
+    },
+    {
+      "id": "44389",
+      "name": "Kimetsu no Yaiba: Natagumo Yama Hen",
+      "subtype": "movie",
+      "episodeCount": 1,
+      "startDate": "2020-10-17",
+      "status": "finished",
+      "coverUrl": "https://media.kitsu.app/anime/44389/poster_image/large-1773b16d0369f249daa0cde4db2b2501.jpeg"
+    },
+    {
+      "id": "45828",
+      "name": "Kimetsu Gakuen Monogatari: Kimetsu no Utage Tokubetsu-hen",
+      "subtype": "special",
+      "episodeCount": 3,
+      "startDate": "2020-08-26",
+      "status": "finished",
+      "coverUrl": "https://media.kitsu.app/anime/45828/poster_image/large-d97df919b31dc567b0851c92c768423d.jpeg"
+    }
+  ]
+}
