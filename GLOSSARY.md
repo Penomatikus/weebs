@@ -10,6 +10,18 @@ A tracker for groups of friends who watch anime together: what they've committed
 A person with an account in weebs. People can only sign up through an Invite Link. A User who deletes their account becomes a former Member of every Group; their Scores stay, shown as a Deleted User, and everything else of theirs is removed.
 _Avoid_: Account, viewer
 
+**Username**:
+A User's unique name, chosen when they sign up, by which other Users see them. Uniqueness ignores case, and it can't be changed. Other Users never see a User's email address.
+_Avoid_: Handle, nickname, display name
+
+**Profile**:
+A User's page showing their Username and Favourites, nothing more. Anyone who shares a Group with them can open it; only the User can change it.
+_Avoid_: Account page, bio
+
+**Favourite**:
+A Title a User picks to show on their Profile. It is not an Entry: it has no Seasons, Status, Watched Episodes or Scores.
+_Avoid_: Top anime, fave, watchlist
+
 **Group**:
 A set of Users who commit to watching Titles together. A User can belong to any number of Groups. A Group has no owner or admin: any Member can create Invite Links to it, nobody can be removed, and Members only leave of their own accord. When the last Member leaves, the Group is deleted.
 _Avoid_: Party, club, team, circle, Owner, admin
@@ -45,7 +57,7 @@ One instalment of a Season, numbered from 1 within that Season. It is known by i
 _Avoid_: Chapter, part
 
 **Catalogue**:
-The external sources of truth for Seasons, Movies and their details (name, episode count, Episode titles where available, cover art, Related Titles, streaming links): a primary source, with gaps filled from a secondary one. weebs keeps its own copy of a Title only once it is in an Entry, and never edits the sources.
+The external sources of truth for Seasons, Movies and their details (name, episode count, Episode titles where available, cover art, Related Titles, streaming links): a primary source, with gaps filled from a secondary one. weebs keeps its own copy of a Title only once it is in an Entry or a Favourite, and never edits the sources.
 _Avoid_: Database, source, provider
 
 **Refresh**:
