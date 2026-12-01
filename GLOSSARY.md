@@ -41,7 +41,7 @@ A whole anime, made up of one or more Seasons, or a Movie. weebs assembles a Tit
 _Avoid_: Anime, show, series, media, work, franchise
 
 **Season**:
-One run of a Title's Episodes that the Catalogue lists as a single series entry; each separately listed part of a split season is its own Season. Long-running shows the Catalogue lists only once are a single Season.
+One run of a Title's Episodes that the Catalogue lists as a single series entry. The separately listed parts of a split season (e.g. *Attack on Titan* Season 3 and Season 3 Part 2) are one Season, whose Episodes know their part (Part 1, Part 2). Long-running shows the Catalogue lists only once are a single Season.
 _Avoid_: Cour, part, arc
 
 **Related Title**:

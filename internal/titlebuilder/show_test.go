@@ -49,10 +49,12 @@ func TestBuildMapsSeasonsOntoShow(t *testing.T) {
 			titlebuilder.Episode{Number: 10, Title: "Ein herrlicher Anblick", AirDate: "2026-03-27", Runtime: 23}},
 		{"Frieren Season 1 ends before Season 2's anchor", "frieren", "46474", 0,
 			titlebuilder.Episode{Number: 28, Title: "Weil es peinlich wäre, wenn man sich wiedersähe", AirDate: "2024-03-22", Runtime: 24}},
-		{"split Season starts mid TMDB season", "attack-on-titan", "7442", 3,
-			titlebuilder.Episode{Number: 1, Title: "Die Stadt, in der alles begann", AirDate: "2019-04-29", Runtime: 24}},
-		{"Kitsu dates a Season a day earlier than TMDB", "attack-on-titan", "7442", 5,
-			titlebuilder.Episode{Number: 1, Title: "Verurteilung", AirDate: "2022-01-09", Runtime: 24}},
+		// AoT's Season 3 Part 2 starts mid TMDB season; it is part 2 of
+		// Season 3, so its E1 is Season 3's E13.
+		{"split Season's part starts mid TMDB season", "attack-on-titan", "7442", 2,
+			titlebuilder.Episode{Number: 13, Title: "Die Stadt, in der alles begann", AirDate: "2019-04-29", Runtime: 24, Part: 2}},
+		{"Kitsu dates a Season a day earlier than TMDB", "attack-on-titan", "7442", 3,
+			titlebuilder.Episode{Number: 17, Title: "Verurteilung", AirDate: "2022-01-09", Runtime: 24, Part: 2}},
 		{"the dropped recut's TMDB season is skipped", "demon-slayer", "41370", 1,
 			titlebuilder.Episode{Number: 1, Title: "Säule des Klangs: Uzui Tengen", AirDate: "2021-12-05", Runtime: 47}},
 		{"Dandadan Season 2 is TMDB's season 1 from E13", "dandadan", "48269", 1,
@@ -93,9 +95,9 @@ func TestBuildWithShowKeepsKitsuEpisodeCounts(t *testing.T) {
 
 func TestBuildFillsGapsFromShow(t *testing.T) {
 	aot := build(t, "attack-on-titan", "7442", catalogtest.Entries(t, "attack-on-titan"))
-	want := titlebuilder.Episode{Number: 10, Title: "Die andere Seite der Mauer", AirDate: "2019-07-01", Runtime: 24}
-	if got := aot.Seasons[3].Episodes[9]; got != want {
-		t.Errorf("AoT Season 3 Part 2 E10 = %+v, want %+v (Kitsu has no air date)", got, want)
+	want := titlebuilder.Episode{Number: 22, Title: "Die andere Seite der Mauer", AirDate: "2019-07-01", Runtime: 24, Part: 2}
+	if got := aot.Seasons[2].Episodes[21]; got != want {
+		t.Errorf("AoT Season 3 E22 (Part 2 E10) = %+v, want %+v (Kitsu has no air date)", got, want)
 	}
 
 	// While a Season airs, Kitsu may not know its episode count yet. Its

@@ -40,9 +40,10 @@ func TestBuildSummarisesSeasonsFromMatchingTMDBSeasons(t *testing.T) {
 		{"Frieren S1 starts TMDB S1", frieren.Seasons[0].Summary, overviewOf(t, frierenShow, 1)},
 		{"Frieren S2 starts partway into TMDB S1", frieren.Seasons[1].Summary, ""},
 		{"Frieren S3 is only announced", frieren.Seasons[2].Summary, ""},
+		// Seasons 3 and Final Season are each two parts; their first parts
+		// start TMDB S3 and S4.
 		{"AoT Season 3 starts TMDB S3", aot.Seasons[2].Summary, overviewOf(t, aotShow, 3)},
-		{"AoT Season 3 Part 2 is the rest of TMDB S3", aot.Seasons[3].Summary, ""},
-		{"AoT Final Season starts TMDB S4", aot.Seasons[4].Summary, overviewOf(t, aotShow, 4)},
+		{"AoT Final Season starts TMDB S4", aot.Seasons[3].Summary, overviewOf(t, aotShow, 4)},
 		// TMDB files the dropped TV recut of Mugen Train as its season 2,
 		// right after Season 1's episodes; Season 1 still matches S1.
 		{"Demon Slayer S1 before the recut", demonSlayer.Seasons[0].Summary, overviewOf(t, demonSlayerShow, 1)},

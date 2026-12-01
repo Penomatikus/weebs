@@ -32,6 +32,8 @@ export interface Episode {
 	airDate?: string;
 	/** How long it runs, in minutes. */
 	runtime?: number;
+	/** Which part of a split Season it belongs to, from 1. */
+	part?: number;
 }
 
 /** One run of a Title's Episodes. */
@@ -44,6 +46,8 @@ export interface Season {
 	summary?: string;
 	/** How long an Episode usually runs, in minutes. */
 	episodeRuntime?: number;
+	/** How many parts a split Season has (Kitsu lists them separately); absent when it isn't split. */
+	parts?: number;
 	episodes: Episode[];
 	streaming: StreamingLink[];
 }

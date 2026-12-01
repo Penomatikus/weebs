@@ -39,9 +39,10 @@ func shapeOf(t titlebuilder.Title) shape {
 var (
 	attackOnTitan = shape{
 		ID: "7442", Name: "Attack on Titan",
-		// Season 3 Part 2 and Final Season Part 2 are listed separately, so
-		// they are Seasons of their own.
-		Seasons: []string{"7442:25", "8671:12", "13569:12", "41982:10", "42422:16", "44240:12"},
+		// Kitsu lists Season 3 Part 2 (41982, 10 episodes) and Final Season
+		// Part 2 (44240, 12) separately; they are merged into Season 3 (12)
+		// and the Final Season (16) as their second parts.
+		Seasons: []string{"7442:25", "8671:12", "13569:22", "42422:28"},
 		// The chain continues into two one-episode "Final Chapters" specials,
 		// which are Movies. Junior High (an off-chain TV spinoff), recap
 		// movies, recap ONAs, music videos, the PV and the Snickers advert

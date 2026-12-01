@@ -82,7 +82,13 @@ type Season struct {
 	// episode length. It is 0 when unknown.
 	EpisodeRuntime int
 	// Episodes are numbered 1..N without gaps. An announced Season has none.
+	// A split Season's Episodes are numbered on across its parts.
 	Episodes []Episode
+	// Parts is how many parts a split Season has, which Kitsu lists as
+	// entries of their own (e.g. Attack on Titan Season 3 and Season 3 Part
+	// 2); 0 for a Season that isn't split. ID, Name, StartDate and CoverURL
+	// are its first part's.
+	Parts int
 	// Streaming lists where the Season can be watched.
 	Streaming []catalogue.StreamingLink
 }
@@ -100,6 +106,9 @@ type Episode struct {
 	// Runtime is how long the Episode runs, in minutes: the secondary
 	// Catalogue's, else Kitsu's. It is 0 when unknown.
 	Runtime int
+	// Part is which part of a split Season the Episode belongs to, from 1;
+	// 0 when the Season isn't split.
+	Part int
 }
 
 // RelatedTitle points at a Movie, special or OVA connected to a Title. It is
@@ -225,7 +234,7 @@ func (g graph) buildSeries(selected *catalogue.Entry, show *catalogue.Show) Titl
 	slices.SortFunc(seasons, byStartDate)
 
 	t := newTitle(seasons[0], show)
-	t.Seasons = newSeasons(seasons, show)
+	t.Seasons = mergeParts(newSeasons(seasons, show), seasons)
 	t.Related = relatedTitles(append(others, g.linked(chain)...))
 	return t
 }

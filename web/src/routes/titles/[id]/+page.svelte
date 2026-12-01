@@ -17,9 +17,12 @@
 	/** Today as YYYY-MM-DD, to tell released Movies from upcoming ones. */
 	const today = new Date().toISOString().slice(0, 10);
 
-	/** "12 Folgen · je 24min · ab 29.09.2023" for a Season that has Episodes. */
+	/** "22 Folgen · 2 Parts · je 24min · ab 29.09.2023" for a Season that has Episodes. */
 	function seasonMeta(season: Season): string {
 		const parts = [episodesLabel(season.episodes.length)];
+		if (season.parts) {
+			parts.push(`${season.parts} Parts`);
+		}
 		if (season.episodeRuntime) {
 			parts.push(`je ${durationLabel(season.episodeRuntime)}`);
 		}
@@ -182,13 +185,23 @@
 									<span class="when-open">Folgen ausblenden</span>
 									<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
 								</summary>
-								<ol class="episodes">
+								<div class="ephead" class:split={season.parts} aria-hidden="true">
+									<span>Nr.</span>
+									<span>Titel</span>
+									{#if season.parts}<span>Season Part</span>{/if}
+									<span>Länge</span>
+									<span>Datum</span>
+								</div>
+								<ol class="episodes" class:split={season.parts}>
 									{#each season.episodes as ep (ep.number)}
 										<li>
 											<span class="epnum">{ep.number}</span>
 											<span class="eptitle" class:untitled={!ep.title}>{episodeLabel(ep)}</span>
-											<span class="runtime">{durationLabel(ep.runtime)}</span>
-											<span class="airdate">{formatDate(ep.airDate)}</span>
+											<span class="epmeta">
+												{#if season.parts}<span class="part">Part {ep.part}</span>{/if}
+												<span class="runtime">{durationLabel(ep.runtime)}</span>
+												<span class="airdate">{formatDate(ep.airDate)}</span>
+											</span>
 										</li>
 									{/each}
 								</ol>
@@ -496,18 +509,52 @@
 	.episodes {
 		list-style: none;
 		padding: 0;
-		margin: 0.75rem 0 0;
+		margin: 0.25rem 0 0;
 		max-height: 28rem;
 		overflow-y: auto;
 		scrollbar-width: thin;
 	}
-	.episodes li {
+	/* Nr. · Titel · (Season Part) · Länge · Datum */
+	.episodes li,
+	.ephead {
 		display: grid;
-		grid-template-columns: 2.5rem 1fr auto 5.5rem;
+		grid-template-columns: 2.5rem 1fr 4.5rem 6rem;
 		align-items: center;
 		gap: 0.75rem;
 		padding: 0.5rem 0.5rem;
 		border-radius: var(--radius-sm);
+	}
+	.episodes.split li,
+	.ephead.split {
+		grid-template-columns: 2.5rem 1fr 6.5rem 4.5rem 6rem;
+	}
+	.ephead {
+		margin-top: 0.75rem;
+		padding-block: 0.25rem;
+		color: var(--muted);
+		font-size: 0.75rem;
+		font-weight: 600;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+	}
+	.ephead span:first-child {
+		text-align: right;
+	}
+	.ephead span:last-child {
+		text-align: right;
+	}
+	.epmeta {
+		display: contents;
+	}
+	.part {
+		justify-self: start;
+		padding: 0.1rem 0.5rem;
+		border-radius: 999px;
+		background: var(--accent-soft);
+		color: var(--accent);
+		font-size: 0.75rem;
+		font-weight: 600;
+		white-space: nowrap;
 	}
 	.episodes li:nth-child(odd) {
 		background: var(--surface-2);
@@ -604,22 +651,27 @@
 		.cover {
 			width: 8rem;
 		}
-		/* Title on the first line; date and runtime beneath it. */
-		.episodes li {
-			grid-template-columns: 2rem 1fr auto;
+		/* Title on the first line; part, runtime and date beneath it. */
+		.ephead {
+			display: none;
 		}
-		.eptitle {
-			grid-column: 2 / -1;
+		.episodes {
+			margin-top: 0.75rem;
+		}
+		.episodes li,
+		.episodes.split li {
+			grid-template-columns: 2rem 1fr;
+			row-gap: 0.2rem;
+		}
+		.epmeta {
+			grid-column: 2;
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			gap: 0.6rem;
 		}
 		.airdate {
-			grid-column: 2;
 			text-align: left;
-			margin-top: -0.4rem;
-		}
-		.runtime {
-			grid-column: 3;
-			grid-row: 2;
-			margin-top: -0.4rem;
 		}
 	}
 </style>

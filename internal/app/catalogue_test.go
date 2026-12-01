@@ -60,8 +60,9 @@ func TestSearchKeepsMoviesAndSpinoffsSeparate(t *testing.T) {
 
 	results := search(t, a, "attack on titan")
 
-	if aot := byID(results, "7442"); len(aot) != 1 || aot[0].Seasons != 6 {
-		t.Errorf("Attack on Titan results = %+v, want one with 6 Seasons", aot)
+	// Six Kitsu Seasons, two of them second parts.
+	if aot := byID(results, "7442"); len(aot) != 1 || aot[0].Seasons != 4 {
+		t.Errorf("Attack on Titan results = %+v, want one with 4 Seasons", aot)
 	}
 	for _, season := range []string{"8671", "13569", "41982", "42422", "44240"} {
 		if len(byID(results, season)) != 0 {

@@ -44,6 +44,7 @@ type seasonResponse struct {
 	CoverURL       string              `json:"coverUrl,omitempty"`
 	Summary        string              `json:"summary,omitempty"`
 	EpisodeRuntime int                 `json:"episodeRuntime,omitempty"`
+	Parts          int                 `json:"parts,omitempty"`
 	Episodes       []episodeResponse   `json:"episodes"`
 	Streaming      []streamingResponse `json:"streaming"`
 }
@@ -53,6 +54,7 @@ type episodeResponse struct {
 	Title   string `json:"title,omitempty"`
 	AirDate string `json:"airDate,omitempty"`
 	Runtime int    `json:"runtime,omitempty"`
+	Part    int    `json:"part,omitempty"`
 }
 
 type streamingResponse struct {
@@ -177,13 +179,14 @@ func newSeasonResponse(s app.Season) seasonResponse {
 		CoverURL:       s.CoverURL,
 		Summary:        s.Summary,
 		EpisodeRuntime: s.EpisodeRuntime,
+		Parts:          s.Parts,
 		Episodes:       mapSlice(s.Episodes, newEpisodeResponse),
 		Streaming:      mapSlice(s.Streaming, newStreamingResponse),
 	}
 }
 
 func newEpisodeResponse(e app.Episode) episodeResponse {
-	return episodeResponse{Number: e.Number, Title: e.Title, AirDate: e.AirDate, Runtime: e.Runtime}
+	return episodeResponse{Number: e.Number, Title: e.Title, AirDate: e.AirDate, Runtime: e.Runtime, Part: e.Part}
 }
 
 func newStreamingResponse(l catalogue.StreamingLink) streamingResponse {
