@@ -1,4 +1,5 @@
 <script lang="ts">
+	import favicon from '#lib/assets/favicon.svg';
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { ApiError } from '#lib/api.ts';
@@ -33,49 +34,114 @@
 </svelte:head>
 
 <section>
-	<h1>Anmelden</h1>
-	<form onsubmit={submit}>
-		<label>
-			Benutzername oder E-Mail
-			<input bind:value={login} name="login" autocomplete="username" required />
-		</label>
-		<label>
-			Passwort
-			<input
-				bind:value={password}
-				name="password"
-				type="password"
-				autocomplete="current-password"
-				required
-			/>
-		</label>
-		{#if error}
-			<p role="alert">{error}</p>
-		{/if}
-		<button disabled={busy}>Anmelden</button>
-	</form>
+	<div class="card">
+		<img class="logo" src={favicon} alt="" width="48" height="48" />
+		<h1>Willkommen zurück</h1>
+		<p class="lead">Melde dich bei weebs an.</p>
+		<form onsubmit={submit}>
+			<label>
+				<span>Benutzername oder E-Mail</span>
+				<input bind:value={login} name="login" autocomplete="username" required />
+			</label>
+			<label>
+				<span>Passwort</span>
+				<input
+					bind:value={password}
+					name="password"
+					type="password"
+					autocomplete="current-password"
+					required
+				/>
+			</label>
+			{#if error}
+				<p class="error" role="alert">{error}</p>
+			{/if}
+			<button class="btn" disabled={busy}>{busy ? 'Anmelden …' : 'Anmelden'}</button>
+		</form>
+	</div>
 </section>
 
 <style>
 	section {
-		max-width: 22rem;
-		margin: 3rem auto;
+		position: relative;
+		display: grid;
+		place-items: center;
+		min-height: 70dvh;
+	}
+	section::before {
+		content: '';
+		position: absolute;
+		width: min(36rem, 100%);
+		aspect-ratio: 1;
+		z-index: -1;
+		background:
+			radial-gradient(closest-side at 35% 40%, rgb(109 74 255 / 0.3), transparent),
+			radial-gradient(closest-side at 65% 60%, rgb(255 79 154 / 0.22), transparent);
+		filter: blur(40px);
+	}
+	.card {
+		width: 100%;
+		max-width: 24rem;
+		padding: 2.25rem 2rem 2rem;
+		border-radius: var(--radius-lg);
+		background: var(--surface);
+		border: 1px solid var(--line);
+		box-shadow: var(--shadow-lg);
+		text-align: center;
+	}
+	.logo {
+		margin: 0 auto 1.25rem;
+		border-radius: 0.85rem;
+		box-shadow: 0 10px 24px -8px var(--accent);
+	}
+	h1 {
+		margin: 0;
+		font-size: 1.6rem;
+		font-weight: 800;
+	}
+	.lead {
+		margin: 0.35rem 0 1.75rem;
+		color: var(--muted);
 	}
 	form {
 		display: grid;
 		gap: 1rem;
+		text-align: left;
 	}
 	label {
 		display: grid;
-		gap: 0.25rem;
+		gap: 0.35rem;
+		font-size: 0.875rem;
+		font-weight: 600;
 	}
-	input,
-	button {
-		font: inherit;
-		padding: 0.5rem;
+	input {
+		padding: 0.7rem 0.85rem;
+		border: 1px solid var(--line);
+		border-radius: var(--radius-sm);
+		background: var(--surface-2);
+		font-size: 1rem;
+		font-weight: 400;
+		outline: none;
+		transition:
+			border-color 0.15s,
+			box-shadow 0.15s,
+			background 0.15s;
 	}
-	[role='alert'] {
-		color: #b00020;
+	input:focus {
+		border-color: var(--accent);
+		background: var(--surface);
+		box-shadow: 0 0 0 4px var(--accent-soft);
+	}
+	.error {
 		margin: 0;
+		padding: 0.6rem 0.8rem;
+		border-radius: var(--radius-sm);
+		background: var(--danger-soft);
+		color: var(--danger);
+		font-size: 0.9rem;
+	}
+	.btn {
+		margin-top: 0.5rem;
+		padding: 0.8rem;
 	}
 </style>

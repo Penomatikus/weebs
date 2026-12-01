@@ -1,11 +1,21 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { episodesLabel, formatDate, seasonsLabel } from '#lib/de.ts';
-	import { episodeLabel, year, type StreamingLink } from '#lib/titles.ts';
+	import { episodeLabel, year, type Season, type StreamingLink } from '#lib/titles.ts';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
 	let title = $derived(data.title);
+	let episodeCount = $derived(title.seasons.reduce((n, s) => n + s.episodes.length, 0));
+
+	/** "12 Folgen · ab 29.09.2023" for a Season that has Episodes. */
+	function seasonMeta(season: Season): string {
+		const parts = [episodesLabel(season.episodes.length)];
+		if (season.startDate) {
+			parts.push(`ab ${formatDate(season.startDate)}`);
+		}
+		return parts.join(' · ');
+	}
 </script>
 
 <svelte:head>
@@ -14,71 +24,99 @@
 
 {#snippet streaming(links: StreamingLink[])}
 	{#if links.length > 0}
-		<p class="streaming">
-			Ansehen auf
-			{#each links as l, i (l.url)}
-				{#if i > 0},{/if}
+		<div class="streaming">
+			<span class="label">Ansehen auf</span>
+			{#each links as l (l.url)}
 				<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- external site -->
-				<a href={l.url} target="_blank" rel="noreferrer">{l.site}</a>
+				<a class="site" href={l.url} target="_blank" rel="noreferrer">
+					{l.site}
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
+				</a>
 			{/each}
-		</p>
+		</div>
 	{/if}
 {/snippet}
 
 <article>
-	<div class="head">
+	<header class="hero">
 		{#if title.coverUrl}
-			<img class="cover" src={title.coverUrl} alt="" />
+			<div class="backdrop" style:background-image="url({title.coverUrl})"></div>
 		{/if}
-		<div>
-			<h1>{title.name}</h1>
-			{#if title.originalName !== title.name}
-				<p class="original">{title.originalName}</p>
+		<div class="hero-body">
+			{#if title.coverUrl}
+				<img class="cover" src={title.coverUrl} alt="" />
+			{:else}
+				<div class="cover nocover">{title.name.slice(0, 1)}</div>
 			{/if}
-			<p class="meta">
-				{#if title.movie}
-					Film{#if title.startDate}
-						· {formatDate(title.startDate)}{/if}
-				{:else}
-					{seasonsLabel(title.seasons.length)}
+			<div class="info">
+				<h1>{title.name}</h1>
+				{#if title.originalName !== title.name}
+					<p class="original">{title.originalName}</p>
 				{/if}
-			</p>
-			{@render streaming(title.streaming)}
+				<div class="chips">
+					{#if title.movie}
+						<span class="chip chip-accent">Film</span>
+						{#if title.startDate}<span class="chip">{formatDate(title.startDate)}</span>{/if}
+					{:else}
+						<span class="chip chip-accent">{seasonsLabel(title.seasons.length)}</span>
+						{#if episodeCount > 0}<span class="chip">{episodesLabel(episodeCount)}</span>{/if}
+						{#if year(title.startDate)}<span class="chip">seit {year(title.startDate)}</span>{/if}
+					{/if}
+				</div>
+				{@render streaming(title.streaming)}
+			</div>
 		</div>
-	</div>
+	</header>
 
-	{#each title.seasons as season, i (season.id)}
+	{#if title.seasons.length > 0}
 		<section>
-			<h2>
-				<span class="num">Staffel {i + 1}</span>
-				{season.name}
-			</h2>
-			<p class="meta">
-				{#if season.episodes.length === 0}
-					Angekündigt{#if season.startDate}
-						für {formatDate(season.startDate)}{/if}, noch keine Folgen
-				{:else}
-					{episodesLabel(season.episodes.length)}{#if season.startDate}
-						· ab {formatDate(season.startDate)}{/if}
-				{/if}
-			</p>
-			{@render streaming(season.streaming)}
-			{#if season.episodes.length > 0}
-				<details>
-					<summary>Folgen</summary>
-					<ol>
-						{#each season.episodes as ep (ep.number)}
-							<li>
-								<span class="epnum">{ep.number}</span>
-								<span class="eptitle" class:untitled={!ep.title}>{episodeLabel(ep)}</span>
-								<span class="airdate">{formatDate(ep.airDate)}</span>
-							</li>
-						{/each}
-					</ol>
-				</details>
-			{/if}
+			<h2>Staffeln</h2>
+			<ol class="seasons">
+				{#each title.seasons as season, i (season.id)}
+					<li class="season">
+						<div class="season-head">
+							{#if season.coverUrl}
+								<img class="thumb" src={season.coverUrl} alt="" loading="lazy" />
+							{:else}
+								<div class="thumb nocover">{i + 1}</div>
+							{/if}
+							<div class="season-info">
+								<span class="eyebrow">Staffel {i + 1}</span>
+								<h3>{season.name}</h3>
+								<p class="meta">
+									{#if season.episodes.length === 0}
+										<span class="chip chip-accent">Angekündigt</span>
+										{#if season.startDate}für {formatDate(season.startDate)}{/if}
+									{:else}
+										{seasonMeta(season)}
+									{/if}
+								</p>
+								{@render streaming(season.streaming)}
+							</div>
+						</div>
+						{#if season.episodes.length > 0}
+							<details>
+								<summary>
+									<span class="when-closed">Folgen anzeigen</span>
+									<span class="when-open">Folgen ausblenden</span>
+									<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+								</summary>
+								<ol class="episodes">
+									{#each season.episodes as ep (ep.number)}
+										<li>
+											<span class="epnum">{ep.number}</span>
+											<span class="eptitle" class:untitled={!ep.title}>{episodeLabel(ep)}</span>
+											<span class="airdate">{formatDate(ep.airDate)}</span>
+										</li>
+									{/each}
+								</ol>
+							</details>
+						{/if}
+					</li>
+				{/each}
+			</ol>
 		</section>
-	{/each}
+	{/if}
 
 	{#if title.related.length > 0}
 		<section>
@@ -86,11 +124,17 @@
 			<ul class="related">
 				{#each title.related as r (r.id)}
 					<li>
-						<a href={resolve('/titles/[id]', { id: r.id })}>{r.name}</a>
-						<span class="meta">
-							{r.movie ? 'Film' : 'Serie'}{#if year(r.startDate)}
-								· {year(r.startDate)}{/if}
-						</span>
+						<a href={resolve('/titles/[id]', { id: r.id })}>
+							{#if r.coverUrl}
+								<img src={r.coverUrl} alt="" loading="lazy" />
+							{:else}
+								<div class="nocover">{r.name.slice(0, 1)}</div>
+							{/if}
+							<span class="name">{r.name}</span>
+							<span class="meta">
+								{[r.movie ? 'Film' : 'Serie', year(r.startDate)].filter(Boolean).join(' · ')}
+							</span>
+						</a>
 					</li>
 				{/each}
 			</ul>
@@ -99,80 +143,315 @@
 </article>
 
 <style>
-	.head {
+	.hero {
+		position: relative;
+		overflow: hidden;
+		margin-bottom: 2.5rem;
+		border-radius: var(--radius-lg);
+		background: var(--surface);
+		border: 1px solid var(--line);
+		box-shadow: var(--shadow);
+		isolation: isolate;
+	}
+	.backdrop {
+		position: absolute;
+		inset: -40px;
+		z-index: -1;
+		background-size: cover;
+		background-position: center;
+		filter: blur(40px) saturate(1.4);
+		opacity: 0.45;
+	}
+	.backdrop::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(90deg, var(--surface) 15%, transparent 120%);
+		opacity: 0.85;
+	}
+	.hero-body {
 		display: flex;
-		gap: 1.25rem;
-		align-items: flex-start;
-		margin-bottom: 1.5rem;
+		gap: 2rem;
+		align-items: flex-end;
+		padding: 2rem;
 	}
 	.cover {
-		width: 9rem;
+		flex: none;
+		width: 12rem;
 		aspect-ratio: 2 / 3;
 		object-fit: cover;
-		border-radius: 0.4rem;
+		border-radius: var(--radius);
+		box-shadow: var(--shadow-lg);
+	}
+	.nocover {
+		display: grid;
+		place-items: center;
+		background: var(--gradient);
+		color: rgb(255 255 255 / 0.85);
+		font-size: 3rem;
+		font-weight: 800;
+	}
+	.info {
+		display: grid;
+		gap: 0.75rem;
+		min-width: 0;
 	}
 	h1 {
-		margin: 0 0 0.25rem;
+		margin: 0;
+		font-size: clamp(1.8rem, 4.5vw, 2.9rem);
+		font-weight: 800;
 	}
 	.original {
-		margin: 0 0 0.25rem;
+		margin: -0.4rem 0 0;
 		color: var(--muted);
-		font-style: italic;
+		font-size: 1.05rem;
 	}
-	h2 {
-		font-size: 1.15rem;
-		margin: 0 0 0.25rem;
-	}
-	.num {
-		color: var(--muted);
-		font-weight: 400;
-		margin-right: 0.35rem;
-	}
-	section {
-		border-top: 1px solid var(--line);
-		padding: 1rem 0;
-	}
-	.meta {
-		color: var(--muted);
-		margin: 0;
+	.chips {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem;
 	}
 	.streaming {
-		margin: 0.25rem 0 0;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.4rem;
 	}
-	summary {
-		cursor: pointer;
-		margin-top: 0.5rem;
+	.label {
+		margin-right: 0.2rem;
+		color: var(--muted);
+		font-size: 0.85rem;
 	}
-	ol {
+	.site {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.25rem;
+		padding: 0.3rem 0.5rem 0.3rem 0.75rem;
+		border-radius: 999px;
+		border: 1px solid var(--line);
+		background: var(--surface);
+		color: var(--fg);
+		font-size: 0.85rem;
+		font-weight: 600;
+		text-transform: capitalize;
+		transition:
+			border-color 0.15s,
+			color 0.15s;
+	}
+	.site:hover {
+		border-color: var(--accent);
+		color: var(--accent);
+	}
+	.site svg {
+		width: 0.9rem;
+		height: 0.9rem;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 2;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+	section {
+		margin-bottom: 2.5rem;
+	}
+	h2 {
+		margin: 0 0 1rem;
+		font-size: 1.35rem;
+		font-weight: 700;
+	}
+	.seasons {
 		list-style: none;
 		padding: 0;
-		margin: 0.5rem 0 0;
+		margin: 0;
+		display: grid;
+		gap: 0.9rem;
 	}
-	ol li {
+	.season {
+		padding: 1rem;
+		border-radius: var(--radius);
+		background: var(--surface);
+		border: 1px solid var(--line);
+		box-shadow: var(--shadow-sm);
+	}
+	.season-head {
+		display: flex;
+		gap: 1rem;
+		align-items: flex-start;
+	}
+	.thumb {
+		flex: none;
+		width: 4.5rem;
+		aspect-ratio: 2 / 3;
+		object-fit: cover;
+		border-radius: var(--radius-sm);
+	}
+	.thumb.nocover {
+		font-size: 1.5rem;
+	}
+	.season-info {
+		display: grid;
+		gap: 0.35rem;
+		min-width: 0;
+	}
+	.eyebrow {
+		color: var(--accent);
+		font-size: 0.75rem;
+		font-weight: 700;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+	}
+	h3 {
+		margin: 0;
+		font-size: 1.1rem;
+		font-weight: 650;
+	}
+	.meta {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.4rem;
+		margin: 0;
+		color: var(--muted);
+		font-size: 0.9rem;
+	}
+	details {
+		margin-top: 0.85rem;
+		border-top: 1px solid var(--line);
+	}
+	summary {
+		display: flex;
+		align-items: center;
+		gap: 0.35rem;
+		width: fit-content;
+		margin-top: 0.75rem;
+		padding: 0.35rem 0.75rem;
+		border-radius: 999px;
+		background: var(--surface-2);
+		color: var(--fg);
+		font-size: 0.875rem;
+		font-weight: 600;
+		cursor: pointer;
+		list-style: none;
+		user-select: none;
+		transition: background 0.15s;
+	}
+	summary::-webkit-details-marker {
+		display: none;
+	}
+	summary:hover {
+		background: var(--accent-soft);
+		color: var(--accent);
+	}
+	summary svg {
+		width: 1rem;
+		height: 1rem;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 2.2;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+		transition: transform 0.2s var(--ease);
+	}
+	details[open] .when-closed,
+	details:not([open]) .when-open {
+		display: none;
+	}
+	details[open] summary svg {
+		transform: rotate(180deg);
+	}
+	.episodes {
+		list-style: none;
+		padding: 0;
+		margin: 0.75rem 0 0;
+		max-height: 28rem;
+		overflow-y: auto;
+		scrollbar-width: thin;
+	}
+	.episodes li {
 		display: grid;
 		grid-template-columns: 2.5rem 1fr auto;
-		gap: 0.5rem;
-		padding: 0.3rem 0;
-		border-bottom: 1px solid var(--line);
+		align-items: center;
+		gap: 0.75rem;
+		padding: 0.5rem 0.5rem;
+		border-radius: var(--radius-sm);
 	}
-	.epnum,
-	.airdate {
+	.episodes li:nth-child(odd) {
+		background: var(--surface-2);
+	}
+	.epnum {
 		color: var(--muted);
+		font-weight: 600;
 		font-variant-numeric: tabular-nums;
+		text-align: right;
+	}
+	.eptitle {
+		min-width: 0;
 	}
 	.untitled {
 		color: var(--muted);
 	}
+	.airdate {
+		color: var(--muted);
+		font-size: 0.85rem;
+		font-variant-numeric: tabular-nums;
+	}
 	.related {
-		padding-left: 1.1rem;
-		margin: 0.5rem 0 0;
+		list-style: none;
+		padding: 0;
+		margin: 0;
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+		gap: 1.25rem 1rem;
 	}
-	.related li {
-		margin: 0.25rem 0;
+	.related a {
+		display: grid;
+		gap: 0.15rem;
+		color: inherit;
 	}
-	@media (max-width: 30rem) {
+	.related img,
+	.related .nocover {
+		width: 100%;
+		aspect-ratio: 2 / 3;
+		object-fit: cover;
+		margin-bottom: 0.4rem;
+		border-radius: var(--radius);
+		box-shadow: var(--shadow-sm);
+		transition:
+			transform 0.25s var(--ease),
+			box-shadow 0.25s var(--ease);
+	}
+	.related a:hover img,
+	.related a:hover .nocover {
+		transform: translateY(-3px);
+		box-shadow: var(--shadow);
+	}
+	.related .name {
+		font-weight: 600;
+		font-size: 0.9rem;
+		line-height: 1.3;
+	}
+	.related a:hover .name {
+		color: var(--accent);
+	}
+	.related .meta {
+		font-size: 0.8rem;
+	}
+	@media (max-width: 40rem) {
+		.hero-body {
+			flex-direction: column;
+			align-items: flex-start;
+			gap: 1.25rem;
+			padding: 1.25rem;
+		}
 		.cover {
-			width: 6rem;
+			width: 8rem;
+		}
+		.episodes li {
+			grid-template-columns: 2rem 1fr;
+		}
+		.airdate {
+			grid-column: 2;
+			margin-top: -0.4rem;
 		}
 	}
 </style>

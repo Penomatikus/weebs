@@ -11,40 +11,56 @@
 	<title>{data.query ? `${data.query} · weebs` : 'weebs'}</title>
 </svelte:head>
 
-<!-- SvelteKit turns a GET form into a client-side navigation to /?q=… -->
-<form method="GET" action={resolve('/')}>
-	<input
-		value={data.query}
-		type="search"
-		name="q"
-		placeholder="Anime suchen, z. B. Frieren"
-		aria-label="Suche"
-	/>
-	<button>Suchen</button>
-</form>
+<section class="hero" class:compact={data.query}>
+	{#if !data.query}
+		<h1>Was schaust du <span class="grad">als Nächstes?</span></h1>
+		<p class="lead">Finde Anime mit allen Staffeln, Folgen und Filmen an einem Ort.</p>
+	{/if}
+
+	<!-- SvelteKit turns a GET form into a client-side navigation to /?q=… -->
+	<form method="GET" action={resolve('/')} role="search">
+		<svg viewBox="0 0 24 24" aria-hidden="true">
+			<circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" />
+		</svg>
+		<input
+			value={data.query}
+			type="search"
+			name="q"
+			placeholder="Anime suchen …"
+			aria-label="Suche"
+		/>
+		<button class="btn">Suchen</button>
+	</form>
+</section>
 
 {#if data.error}
-	<p role="alert">{data.error}</p>
+	<p class="notice error" role="alert">{data.error}</p>
 {:else if data.query && data.results.length === 0}
-	<p>Nichts gefunden für „{data.query}“.</p>
+	<p class="notice">Nichts gefunden für „{data.query}“.</p>
+{:else if data.query}
+	<p class="count">
+		{data.results.length === 1 ? '1 Ergebnis' : `${data.results.length} Ergebnisse`} für „{data.query}“
+	</p>
 {/if}
 
-<ul>
-	{#each data.results as r (r.id)}
-		<li>
+<ul class="grid">
+	{#each data.results as r, i (r.id)}
+		<li style:--i={i}>
 			<a href={resolve('/titles/[id]', { id: r.id })}>
-				{#if r.coverUrl}
-					<img src={r.coverUrl} alt="" loading="lazy" />
-				{:else}
-					<div class="nocover"></div>
-				{/if}
+				<div class="poster">
+					{#if r.coverUrl}
+						<img src={r.coverUrl} alt="" loading="lazy" />
+					{:else}
+						<div class="nocover">{r.name.slice(0, 1)}</div>
+					{/if}
+					<span class="badge">{r.movie ? 'Film' : seasonsLabel(r.seasons)}</span>
+				</div>
 				<span class="name">{r.name}</span>
-				{#if r.originalName !== r.name}
-					<span class="original">{r.originalName}</span>
-				{/if}
 				<span class="meta">
-					{r.movie ? 'Film' : seasonsLabel(r.seasons)}
-					{#if year(r.startDate)}· {year(r.startDate)}{/if}
+					{#if year(r.startDate)}<span>{year(r.startDate)}</span>{/if}
+					{#if r.originalName !== r.name}
+						<span class="original">{r.originalName}</span>
+					{/if}
 				</span>
 			</a>
 		</li>
@@ -52,51 +68,214 @@
 </ul>
 
 <style>
+	.hero {
+		position: relative;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		justify-items: center;
+		gap: 0.75rem;
+		padding: 4.5rem 0 3.5rem;
+		text-align: center;
+	}
+	.hero::before {
+		content: '';
+		position: absolute;
+		inset: 0 10% auto;
+		height: 18rem;
+		z-index: -1;
+		background:
+			radial-gradient(closest-side, rgb(109 74 255 / 0.22), transparent),
+			radial-gradient(closest-side at 70% 40%, rgb(255 79 154 / 0.16), transparent);
+		filter: blur(30px);
+	}
+	.hero.compact {
+		padding: 0.5rem 0 1.5rem;
+	}
+	.hero.compact::before {
+		display: none;
+	}
+	h1 {
+		margin: 0;
+		font-size: clamp(2.2rem, 6vw, 3.75rem);
+		font-weight: 800;
+		letter-spacing: -0.04em;
+	}
+	.grad {
+		background: var(--gradient);
+		-webkit-background-clip: text;
+		background-clip: text;
+		color: transparent;
+	}
+	.lead {
+		margin: 0 0 1.25rem;
+		color: var(--muted);
+		font-size: 1.1rem;
+	}
 	form {
+		position: relative;
 		display: flex;
-		gap: 0.5rem;
-		margin: 1rem 0 1.5rem;
+		align-items: center;
+		width: 100%;
+		max-width: 40rem;
+		padding: 0.4rem;
+		border: 1px solid var(--line);
+		border-radius: 999px;
+		background: var(--surface);
+		box-shadow: var(--shadow);
+		transition:
+			border-color 0.15s,
+			box-shadow 0.15s;
+	}
+	form:focus-within {
+		border-color: var(--accent);
+		box-shadow:
+			0 0 0 4px var(--accent-soft),
+			var(--shadow);
+	}
+	form svg {
+		flex: none;
+		width: 1.25rem;
+		height: 1.25rem;
+		margin: 0 0.25rem 0 0.85rem;
+		fill: none;
+		stroke: var(--muted);
+		stroke-width: 2;
+		stroke-linecap: round;
 	}
 	input {
 		flex: 1;
-		font: inherit;
-		padding: 0.6rem 0.75rem;
+		width: 100%;
+		min-width: 0;
+		padding: 0.6rem 0.5rem;
+		border: 0;
+		background: transparent;
+		font-size: 1.05rem;
+		outline: none;
 	}
-	button {
-		font: inherit;
-		padding: 0.6rem 1rem;
+	.notice {
+		margin: 2rem auto;
+		max-width: 40rem;
+		padding: 1rem 1.25rem;
+		border-radius: var(--radius);
+		background: var(--surface);
+		border: 1px solid var(--line);
+		color: var(--muted);
+		text-align: center;
 	}
-	ul {
+	.notice.error {
+		background: var(--danger-soft);
+		border-color: transparent;
+		color: var(--danger);
+	}
+	.count {
+		margin: 0 0 1rem;
+		color: var(--muted);
+		font-size: 0.9rem;
+	}
+	.grid {
 		list-style: none;
 		padding: 0;
 		margin: 0;
 		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
-		gap: 1.25rem 1rem;
+		grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr));
+		gap: 1.75rem 1.25rem;
 	}
-	a {
+	.grid li {
+		animation: rise 0.4s var(--ease) both;
+		animation-delay: calc(min(var(--i), 12) * 30ms);
+	}
+	@keyframes rise {
+		from {
+			opacity: 0;
+			transform: translateY(8px);
+		}
+	}
+	.grid a {
 		display: grid;
-		gap: 0.25rem;
-		text-decoration: none;
+		gap: 0.2rem;
 		color: inherit;
 	}
-	img,
+	.poster {
+		position: relative;
+		margin-bottom: 0.5rem;
+		border-radius: var(--radius);
+		overflow: hidden;
+		background: var(--surface-2);
+		box-shadow: var(--shadow-sm);
+		transition:
+			transform 0.25s var(--ease),
+			box-shadow 0.25s var(--ease);
+	}
+	.poster img,
 	.nocover {
 		width: 100%;
 		aspect-ratio: 2 / 3;
 		object-fit: cover;
-		border-radius: 0.4rem;
-		background: var(--line);
+		transition: transform 0.4s var(--ease);
+	}
+	.nocover {
+		display: grid;
+		place-items: center;
+		background: var(--gradient);
+		color: rgb(255 255 255 / 0.85);
+		font-size: 3rem;
+		font-weight: 800;
+	}
+	.badge {
+		position: absolute;
+		left: 0.5rem;
+		bottom: 0.5rem;
+		padding: 0.2rem 0.55rem;
+		border-radius: 999px;
+		background: rgb(10 10 16 / 0.65);
+		backdrop-filter: blur(8px);
+		-webkit-backdrop-filter: blur(8px);
+		color: #fff;
+		font-size: 0.75rem;
+		font-weight: 600;
+	}
+	.grid a:hover .poster {
+		transform: translateY(-4px);
+		box-shadow: var(--shadow-lg);
+	}
+	.grid a:hover img {
+		transform: scale(1.04);
 	}
 	.name {
 		font-weight: 600;
+		line-height: 1.3;
+		display: -webkit-box;
+		-webkit-line-clamp: 2;
+		line-clamp: 2;
+		-webkit-box-orient: vertical;
+		overflow: hidden;
 	}
-	.meta,
-	.original {
+	.grid a:hover .name {
+		color: var(--accent);
+	}
+	.meta {
+		display: flex;
+		gap: 0.4rem;
+		min-width: 0;
 		color: var(--muted);
-		font-size: 0.9rem;
+		font-size: 0.85rem;
+	}
+	.meta span + span::before {
+		content: '·';
+		margin-right: 0.4rem;
 	}
 	.original {
-		font-style: italic;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+	@media (max-width: 40rem) {
+		.hero {
+			padding: 2.5rem 0 2rem;
+		}
+		.grid {
+			grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+			gap: 1.25rem 0.9rem;
+		}
 	}
 </style>
