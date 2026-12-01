@@ -1,5 +1,5 @@
 <script lang="ts">
-	import favicon from '#lib/assets/favicon.svg';
+	import Logo from '#lib/Logo.svelte';
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { ApiError } from '#lib/api.ts';
@@ -35,7 +35,7 @@
 
 <section>
 	<div class="card">
-		<img class="logo" src={favicon} alt="" width="48" height="48" />
+		<div class="logo"><Logo size="1.4rem" /></div>
 		<h1>Willkommen zurück</h1>
 		<p class="lead">Melde dich bei weebs an.</p>
 		<form onsubmit={submit}>
@@ -91,9 +91,7 @@
 		text-align: center;
 	}
 	.logo {
-		margin: 0 auto 1.25rem;
-		border-radius: 0.85rem;
-		box-shadow: 0 10px 24px -8px var(--accent);
+		margin: 0 0 1.5rem;
 	}
 	h1 {
 		margin: 0;

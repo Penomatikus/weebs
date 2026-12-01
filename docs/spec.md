@@ -96,5 +96,5 @@ When a Title is first added to an Entry, weebs loads it from Kitsu, fills gaps (
 
 ## Attribution
 
-- The app shows the TMDB logo and the notice "This application uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB", as TMDB's terms require (see [ADR-0003](adr/0003-kitsu-primary-tmdb-secondary-catalogue.md)).
+- The footer says weebs is "Ermöglicht durch" TMDB and Kitsu, with their logos linking to their sites, smaller than weebs' own logo, and the notice "This application uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB", as TMDB's terms require (see [ADR-0003](adr/0003-kitsu-primary-tmdb-secondary-catalogue.md)). Kitsu's wordmark is light grey for dark backgrounds; in the light theme it is shown in Kitsu's dark purple.
 - If TMDB watch-provider data is ever shown, it is credited to JustWatch.

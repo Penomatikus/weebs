@@ -2,6 +2,10 @@
 	import '@fontsource-variable/inter';
 	import '../app.css';
 	import favicon from '#lib/assets/favicon.svg';
+	import kitsuOnDark from '#lib/assets/kitsu-dark.svg';
+	import kitsuOnLight from '#lib/assets/kitsu-light.svg';
+	import tmdbLogo from '#lib/assets/tmdb.svg';
+	import Logo from '#lib/Logo.svelte';
 	import { goto, invalidateAll } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { navigating, page } from '$app/state';
@@ -31,9 +35,8 @@
 {#if data.user}
 	<header>
 		<div class="bar">
-			<a class="brand" href={resolve('/')}>
-				<img src={favicon} alt="" width="28" height="28" />
-				<span>weebs</span>
+			<a class="brand" href={resolve('/')} aria-label="weebs, zur Suche">
+				<Logo />
 			</a>
 			{#if !onHome}
 				<form class="quick" method="GET" action={resolve('/')} role="search">
@@ -59,8 +62,25 @@
 </main>
 
 <footer>
-	This application uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved
-	by TMDB.
+	<p class="powered">
+		<span>Ermöglicht durch</span>
+		<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- external site -->
+		<a href="https://www.themoviedb.org" target="_blank" rel="noreferrer">
+			<img class="tmdb" src={tmdbLogo} alt="TMDB" />
+		</a>
+		<span>und</span>
+		<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- external site -->
+		<a href="https://kitsu.app" target="_blank" rel="noreferrer">
+			<picture>
+				<source srcset={kitsuOnDark} media="(prefers-color-scheme: dark)" />
+				<img class="kitsu" src={kitsuOnLight} alt="Kitsu" />
+			</picture>
+		</a>
+	</p>
+	<p class="notice">
+		This application uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise
+		approved by TMDB.
+	</p>
 </footer>
 
 <style>
@@ -108,15 +128,6 @@
 		display: flex;
 		align-items: center;
 		min-height: 2.75rem;
-		gap: 0.55rem;
-		color: var(--fg);
-		font-weight: 800;
-		font-size: 1.2rem;
-		letter-spacing: -0.03em;
-	}
-	.brand img {
-		flex: none;
-		border-radius: 0.5rem;
 	}
 	.quick {
 		position: relative;
@@ -191,6 +202,35 @@
 		text-align: center;
 		text-wrap: balance;
 	}
+	.powered {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: center;
+		gap: 0.5rem 0.65rem;
+		margin: 0 0 0.9rem;
+		font-size: 0.85rem;
+	}
+	.powered a {
+		display: inline-flex;
+		align-items: center;
+		min-height: 2rem;
+		opacity: 0.85;
+		transition: opacity 0.15s;
+	}
+	.powered a:hover {
+		opacity: 1;
+	}
+	/* Smaller than weebs' own logo, as TMDB's terms ask. */
+	.tmdb {
+		height: 0.8rem;
+	}
+	.kitsu {
+		height: 1.45rem;
+	}
+	.notice {
+		margin: 0;
+	}
 	@media (max-width: 40rem) {
 		.name {
 			display: none;
@@ -198,7 +238,7 @@
 		.bar:has(.quick) .avatar {
 			display: none;
 		}
-		.bar:has(.quick) .brand span {
+		.bar:has(.quick) .brand :global(.words) {
 			display: none;
 		}
 		.bar {
