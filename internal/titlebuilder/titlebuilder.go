@@ -96,9 +96,13 @@ var ErrNotATitle = errors.New("titlebuilder: entry is not a Title")
 // hold that entry, its sequel/prequel chain and every entry directly related
 // to the chain, as kitsu.Client.FetchGraph returns them.
 //
+// show is TMDB's listing of the same anime, used to fill gaps in Kitsu's
+// Episodes; nil builds from Kitsu alone. To find it, Build without one first
+// and search TMDB for the Title's Name and its first Season's StartDate.
+//
 // It returns ErrNotFound when selectedID is not among entries and
 // ErrNotATitle when the entry can't be a Title.
-func Build(selectedID string, entries []catalogue.Entry) (Title, error) {
+func Build(selectedID string, entries []catalogue.Entry, show *catalogue.Show) (Title, error) {
 	g := newGraph(entries)
 	selected, ok := g[selectedID]
 	if !ok {
@@ -107,11 +111,11 @@ func Build(selectedID string, entries []catalogue.Entry) (Title, error) {
 
 	switch formOf(selected) {
 	case series:
-		return g.buildSeries(selected), nil
+		return g.buildSeries(selected, show), nil
 	case movie:
 		return g.buildMovie(selected), nil
 	case singleSeason:
-		return g.buildSingleSeason(selected), nil
+		return g.buildSingleSeason(selected, show), nil
 	default:
 		return Title{}, fmt.Errorf("%w: %s is a %s", ErrNotATitle, selectedID, selected.Subtype)
 	}
@@ -157,7 +161,7 @@ func newGraph(entries []catalogue.Entry) graph {
 // buildSeries assembles a Title from the chain of a TV or ONA entry: the
 // chain's TV and ONA entries are its Seasons, and the movies, specials and
 // OVAs on or linked to the chain are its Related Titles.
-func (g graph) buildSeries(selected *catalogue.Entry) Title {
+func (g graph) buildSeries(selected *catalogue.Entry, show *catalogue.Show) Title {
 	chain := g.chain(selected)
 
 	var seasons, others []*catalogue.Entry
@@ -180,7 +184,7 @@ func (g graph) buildSeries(selected *catalogue.Entry) Title {
 		ID:       first.ID,
 		Name:     first.Name,
 		CoverURL: first.CoverURL,
-		Seasons:  mapEntries(seasons, newSeason),
+		Seasons:  newSeasons(seasons, show),
 		Related:  relatedTitles(append(others, g.linked(chain)...)),
 	}
 }
@@ -198,12 +202,12 @@ func (g graph) buildMovie(selected *catalogue.Entry) Title {
 }
 
 // buildSingleSeason makes a Title whose only Season is the selected entry.
-func (g graph) buildSingleSeason(selected *catalogue.Entry) Title {
+func (g graph) buildSingleSeason(selected *catalogue.Entry, show *catalogue.Show) Title {
 	return Title{
 		ID:       selected.ID,
 		Name:     selected.Name,
 		CoverURL: selected.CoverURL,
-		Seasons:  []Season{newSeason(selected)},
+		Seasons:  newSeasons([]*catalogue.Entry{selected}, show),
 		Related:  relatedTitles(g.linked([]*catalogue.Entry{selected})),
 	}
 }
@@ -317,21 +321,30 @@ func newRelatedTitle(e *catalogue.Entry) RelatedTitle {
 	}
 }
 
-func newSeason(e *catalogue.Entry) Season {
-	return Season{
-		ID:        e.ID,
-		Name:      e.Name,
-		StartDate: e.StartDate,
-		CoverURL:  e.CoverURL,
-		Episodes:  episodesOf(e),
-		Streaming: e.Streaming,
+// newSeasons makes Seasons of entries, which must be ordered by start date,
+// filling gaps in their Episodes from show when it is not nil.
+func newSeasons(entries []*catalogue.Entry, show *catalogue.Show) []Season {
+	blocks := showBlocks(entries, show)
+	seasons := make([]Season, len(entries))
+	for i, e := range entries {
+		seasons[i] = Season{
+			ID:        e.ID,
+			Name:      e.Name,
+			StartDate: e.StartDate,
+			CoverURL:  e.CoverURL,
+			Episodes:  episodesOf(e, blocks[i]),
+			Streaming: e.Streaming,
+		}
 	}
+	return seasons
 }
 
 // episodesOf numbers an entry's Episodes 1..N, where N is the larger of its
 // episode count and the last Episode Kitsu has a title or air date for.
-// Placeholders past N are left out.
-func episodesOf(e *catalogue.Entry) []Episode {
+// Placeholders past N are left out. Episode n takes the title and air date
+// Kitsu lacks from tmdb[n-1]; when Kitsu doesn't know the episode count, N
+// also covers all of tmdb, for long runners Kitsu lags behind on.
+func episodesOf(e *catalogue.Entry, tmdb []catalogue.ShowEpisode) []Episode {
 	known := map[int]catalogue.Episode{}
 	last := e.EpisodeCount
 	for _, ep := range e.Episodes {
@@ -340,6 +353,9 @@ func episodesOf(e *catalogue.Entry) []Episode {
 			last = max(last, ep.Number)
 		}
 	}
+	if e.EpisodeCount == 0 {
+		last = max(last, len(tmdb))
+	}
 	if last == 0 {
 		return nil
 	}
@@ -347,7 +363,12 @@ func episodesOf(e *catalogue.Entry) []Episode {
 	episodes := make([]Episode, last)
 	for i := range episodes {
 		n := i + 1
-		episodes[i] = Episode{Number: n, Title: known[n].Title, AirDate: known[n].AirDate}
+		ep := Episode{Number: n, Title: known[n].Title, AirDate: known[n].AirDate}
+		if i < len(tmdb) {
+			ep.Title = cmp.Or(ep.Title, tmdb[i].Title)
+			ep.AirDate = cmp.Or(ep.AirDate, tmdb[i].AirDate)
+		}
+		episodes[i] = ep
 	}
 	return episodes
 }

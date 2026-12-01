@@ -14,11 +14,13 @@ make test      # all tests (Go tests start their own Postgres container)
 make build     # bin/weebs with the frontend embedded
 ```
 
-The server reads two environment variables:
+The server reads these environment variables:
 
 | Variable       | Default | Meaning                                  |
 | -------------- | ------- | ---------------------------------------- |
 | `DATABASE_URL` | none    | Postgres connection URL (required)       |
 | `WEEBS_ADDR`   | `:8484` | Address the HTTP server listens on       |
+
+`WEEBS_TMDB_TOKEN` (TMDB API Read Access Token) goes in the git-ignored `.env`; for now only `make record-tmdb` reads it.
 
 The Makefile sets `DATABASE_URL` to the local Docker database.

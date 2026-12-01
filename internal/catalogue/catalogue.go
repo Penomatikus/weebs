@@ -1,7 +1,10 @@
 // Package catalogue holds the Catalogue's data as weebs receives it: Kitsu's
 // entries (one per season, movie, special, ...) and the typed relations between
-// them. The Title Builder turns these into Titles; the Kitsu adapter fills them.
+// them, and TMDB's Shows, which fill gaps in Kitsu's Episodes. The Title
+// Builder turns these into Titles; the Kitsu and TMDB adapters fetch them.
 package catalogue
+
+import "time"
 
 // Subtype is Kitsu's kind of entry.
 type Subtype string
@@ -101,4 +104,46 @@ type StreamingLink struct {
 	Site string `json:"site"`
 	// URL is the entry's page on that service.
 	URL string `json:"url"`
+}
+
+// Show is an anime as TMDB lists it. TMDB splits seasons its own way (merged
+// cours, arc splits), so a Show's episodes are kept as one run in airing
+// order, and the Title Builder maps Kitsu's Seasons onto it by air date.
+type Show struct {
+	// ID is TMDB's TV show id.
+	ID int `json:"id"`
+	// Name is TMDB's name for the show.
+	Name string `json:"name"`
+	// FirstAirDate is when its first episode aired, as YYYY-MM-DD.
+	FirstAirDate string `json:"firstAirDate,omitempty"`
+	// Episodes are the episodes of TMDB's regular seasons, ordered by season
+	// and number. Specials (TMDB's season 0) are left out.
+	Episodes []ShowEpisode `json:"episodes,omitempty"`
+}
+
+// ShowEpisode is one episode as TMDB lists it.
+type ShowEpisode struct {
+	// Season is TMDB's season number, from 1.
+	Season int `json:"season"`
+	// Number is TMDB's episode number. It usually counts from 1 within the
+	// season, but some shows number all their episodes in one run.
+	Number int `json:"number"`
+	// Title is the episode's title; empty when TMDB has none, or only a
+	// stand-in such as "Episode 12".
+	Title string `json:"title,omitempty"`
+	// AirDate is when the episode first aired, as YYYY-MM-DD; empty when
+	// unknown.
+	AirDate string `json:"airDate,omitempty"`
+}
+
+// WithinADay reports whether a and b, both YYYY-MM-DD, are at most one day
+// apart. Kitsu and TMDB often date the same broadcast a day apart because of
+// time zones. It is false when either date is missing or malformed.
+func WithinADay(a, b string) bool {
+	ta, errA := time.Parse(time.DateOnly, a)
+	tb, errB := time.Parse(time.DateOnly, b)
+	if errA != nil || errB != nil {
+		return false
+	}
+	return ta.Sub(tb).Abs() <= 24*time.Hour
 }

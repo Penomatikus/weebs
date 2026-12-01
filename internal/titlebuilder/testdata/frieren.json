@@ -1,0 +1,348 @@
+{
+  "recorded": "2026-12-01",
+  "entries": [
+    {
+      "id": "46474",
+      "name": "Sousou no Frieren",
+      "subtype": "TV",
+      "episodeCount": 28,
+      "startDate": "2023-09-29",
+      "status": "finished",
+      "coverUrl": "https://media.kitsu.app/anime/46474/poster_image/large-ec9b98dd5fbf8f92532d1edb45f9e882.jpeg",
+      "relations": [
+        {
+          "role": "side_story",
+          "id": "48105"
+        },
+        {
+          "role": "other",
+          "id": "48113"
+        },
+        {
+          "role": "other",
+          "id": "48642"
+        },
+        {
+          "role": "sequel",
+          "id": "49240"
+        }
+      ],
+      "detailed": true,
+      "episodes": [
+        {
+          "number": 1,
+          "title": "The Journey's End",
+          "airDate": "2023-09-29"
+        },
+        {
+          "number": 2,
+          "title": "It Didn't Have to Be Magic...",
+          "airDate": "2023-09-29"
+        },
+        {
+          "number": 3,
+          "title": "Killing Magic",
+          "airDate": "2023-09-29"
+        },
+        {
+          "number": 4,
+          "title": "The Land Where Souls Rest",
+          "airDate": "2023-09-29"
+        },
+        {
+          "number": 5,
+          "title": "Phantoms of the Dead",
+          "airDate": "2023-10-06"
+        },
+        {
+          "number": 6,
+          "title": "The Hero of the Village",
+          "airDate": "2023-10-13"
+        },
+        {
+          "number": 7,
+          "title": "Like a Fairy Tale",
+          "airDate": "2023-10-20"
+        },
+        {
+          "number": 8,
+          "title": "Frieren the Slayer",
+          "airDate": "2023-10-27"
+        },
+        {
+          "number": 9,
+          "title": "Aura the Guillotine",
+          "airDate": "2023-11-03"
+        },
+        {
+          "number": 10,
+          "title": "A Powerful Mage",
+          "airDate": "2023-11-10"
+        },
+        {
+          "number": 11,
+          "title": "Winter in the Northern Lands",
+          "airDate": "2023-11-17"
+        },
+        {
+          "number": 12,
+          "title": "A Real Hero",
+          "airDate": "2023-11-24"
+        },
+        {
+          "number": 13,
+          "title": "Aversion to One's Own Kind",
+          "airDate": "2023-12-01"
+        },
+        {
+          "number": 14,
+          "title": "Privilege of the Young",
+          "airDate": "2023-12-08"
+        },
+        {
+          "number": 15,
+          "title": "Smells Like Trouble",
+          "airDate": "2023-12-15"
+        },
+        {
+          "number": 16,
+          "title": "Long-Lived Friends",
+          "airDate": "2023-12-22"
+        },
+        {
+          "number": 17,
+          "title": "Take Care",
+          "airDate": "2024-01-05"
+        },
+        {
+          "number": 18,
+          "title": "First-Class Mage Exam",
+          "airDate": "2024-01-12"
+        },
+        {
+          "number": 19,
+          "title": "Well-Laid Plans",
+          "airDate": "2024-01-19"
+        },
+        {
+          "number": 20,
+          "title": "Necessary Killing",
+          "airDate": "2024-01-26"
+        },
+        {
+          "number": 21,
+          "title": "The World of Magic",
+          "airDate": "2024-02-02"
+        },
+        {
+          "number": 22,
+          "title": "Future Enemies",
+          "airDate": "2024-02-09"
+        },
+        {
+          "number": 23,
+          "title": "Conquering the Labyrinth",
+          "airDate": "2024-02-16"
+        },
+        {
+          "number": 24,
+          "title": "Perfect Replicas",
+          "airDate": "2024-02-23"
+        },
+        {
+          "number": 25,
+          "title": "A Fatal Vulnerability",
+          "airDate": "2024-03-01"
+        },
+        {
+          "number": 26,
+          "title": "The Height of Magic",
+          "airDate": "2024-03-08"
+        },
+        {
+          "number": 27,
+          "title": "An Era of Humans",
+          "airDate": "2024-03-15"
+        },
+        {
+          "number": 28,
+          "title": "It Would Be Embarrassing When We Met Again",
+          "airDate": "2024-03-22"
+        }
+      ],
+      "streaming": [
+        {
+          "site": "Crunchyroll",
+          "url": "https://www.crunchyroll.com/series/GG5H5XQX4/frieren-beyond-journeys-end"
+        },
+        {
+          "site": "Netflix",
+          "url": "https://www.netflix.com/title/81726714"
+        }
+      ]
+    },
+    {
+      "id": "49240",
+      "name": "Sousou no Frieren 2nd Season",
+      "subtype": "TV",
+      "episodeCount": 10,
+      "startDate": "2026-01-16",
+      "status": "finished",
+      "coverUrl": "https://media.kitsu.app/anime/49240/poster_image/large-5f1824cd76b6e829012dc75a2f51ec44.jpeg",
+      "relations": [
+        {
+          "role": "prequel",
+          "id": "46474"
+        },
+        {
+          "role": "sequel",
+          "id": "50629"
+        }
+      ],
+      "detailed": true,
+      "episodes": [
+        {
+          "number": 1,
+          "title": "Shall We Go, Then?",
+          "airDate": "2026-01-16"
+        },
+        {
+          "number": 2,
+          "title": "The Hero of the South",
+          "airDate": "2026-01-23"
+        },
+        {
+          "number": 3,
+          "title": "Somewhere She'd Like",
+          "airDate": "2026-01-30"
+        },
+        {
+          "number": 4,
+          "title": "Other People's Homes",
+          "airDate": "2026-02-06"
+        },
+        {
+          "number": 5,
+          "title": "Logistics in the Northern Plateau",
+          "airDate": "2026-02-13"
+        },
+        {
+          "number": 6,
+          "title": "A Demon-Slaying Request",
+          "airDate": "2026-02-27"
+        },
+        {
+          "number": 7,
+          "title": "The Divine Revolte",
+          "airDate": "2026-03-06"
+        },
+        {
+          "number": 8,
+          "title": "A Magnificent End",
+          "airDate": "2026-03-13"
+        },
+        {
+          "number": 9,
+          "title": "Himmel's Memoirs",
+          "airDate": "2026-03-20"
+        },
+        {
+          "number": 10,
+          "title": "A Beautiful Sight",
+          "airDate": "2026-03-27"
+        }
+      ],
+      "streaming": [
+        {
+          "site": "Crunchyroll",
+          "url": "https://www.crunchyroll.com/series/GG5H5XQX4/frieren-beyond-journeys-end"
+        }
+      ]
+    },
+    {
+      "id": "50629",
+      "name": "Sousou no Frieren 3rd Season",
+      "subtype": "TV",
+      "startDate": "2027-10-31",
+      "status": "unreleased",
+      "coverUrl": "https://media.kitsu.app/anime/50629/poster_image/large-54da92d066e34a377f9fc93325771caa.jpeg",
+      "relations": [
+        {
+          "role": "prequel",
+          "id": "49240"
+        }
+      ],
+      "detailed": true,
+      "episodes": [
+        {
+          "number": 1
+        },
+        {
+          "number": 2
+        },
+        {
+          "number": 3
+        },
+        {
+          "number": 4
+        },
+        {
+          "number": 5
+        },
+        {
+          "number": 6
+        },
+        {
+          "number": 7
+        },
+        {
+          "number": 8
+        },
+        {
+          "number": 9
+        },
+        {
+          "number": 10
+        },
+        {
+          "number": 11
+        },
+        {
+          "number": 12
+        },
+        {
+          "number": 13
+        },
+        {
+          "number": 14
+        }
+      ]
+    },
+    {
+      "id": "48105",
+      "name": "Sousou no Frieren: Marumaru no Mahou",
+      "subtype": "ONA",
+      "startDate": "2023-10-10",
+      "status": "current",
+      "coverUrl": "https://media.kitsu.app/anime/48105/poster_image/large-5c867a8f0b71df3aa020776cb657d2f7.jpeg"
+    },
+    {
+      "id": "48113",
+      "name": "Yuusha",
+      "subtype": "music",
+      "episodeCount": 1,
+      "startDate": "2023-09-29",
+      "status": "finished",
+      "coverUrl": "https://media.kitsu.app/anime/48113/poster_image/large-4c722bc283a272000e74b3aae8724e68.jpeg"
+    },
+    {
+      "id": "48642",
+      "name": "Haru",
+      "subtype": "music",
+      "episodeCount": 1,
+      "startDate": "2024-03-05",
+      "status": "finished",
+      "coverUrl": "https://media.kitsu.app/anime/48642/poster_image/large-eb74211a7d5ec3a60bcea01a5c823330.jpeg"
+    }
+  ]
+}

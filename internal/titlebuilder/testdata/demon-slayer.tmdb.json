@@ -1,0 +1,388 @@
+{
+  "recorded": "2026-12-01",
+  "show": {
+    "id": 85937,
+    "name": "Demon Slayer: Kimetsu no Yaiba",
+    "firstAirDate": "2019-04-06",
+    "episodes": [
+      {
+        "season": 1,
+        "number": 1,
+        "title": "Cruelty",
+        "airDate": "2019-04-06"
+      },
+      {
+        "season": 1,
+        "number": 2,
+        "title": "Trainer Sakonji Urokodaki",
+        "airDate": "2019-04-13"
+      },
+      {
+        "season": 1,
+        "number": 3,
+        "title": "Sabito and Makomo",
+        "airDate": "2019-04-20"
+      },
+      {
+        "season": 1,
+        "number": 4,
+        "title": "Final Selection",
+        "airDate": "2019-04-27"
+      },
+      {
+        "season": 1,
+        "number": 5,
+        "title": "My Own Steel",
+        "airDate": "2019-05-04"
+      },
+      {
+        "season": 1,
+        "number": 6,
+        "title": "Swordsman Accompanying a Demon",
+        "airDate": "2019-05-11"
+      },
+      {
+        "season": 1,
+        "number": 7,
+        "title": "Muzan Kibutsuji",
+        "airDate": "2019-05-18"
+      },
+      {
+        "season": 1,
+        "number": 8,
+        "title": "The Smell of Enchanting Blood",
+        "airDate": "2019-05-25"
+      },
+      {
+        "season": 1,
+        "number": 9,
+        "title": "Temari Demon and Arrow Demon",
+        "airDate": "2019-06-01"
+      },
+      {
+        "season": 1,
+        "number": 10,
+        "title": "Together Forever",
+        "airDate": "2019-06-08"
+      },
+      {
+        "season": 1,
+        "number": 11,
+        "title": "Tsuzumi Mansion",
+        "airDate": "2019-06-15"
+      },
+      {
+        "season": 1,
+        "number": 12,
+        "title": "The Boar Bares Its Fangs, Zenitsu Sleeps",
+        "airDate": "2019-06-22"
+      },
+      {
+        "season": 1,
+        "number": 13,
+        "title": "Something More Important Than Life",
+        "airDate": "2019-06-29"
+      },
+      {
+        "season": 1,
+        "number": 14,
+        "title": "The House With the Wisteria Family Crest",
+        "airDate": "2019-07-06"
+      },
+      {
+        "season": 1,
+        "number": 15,
+        "title": "Mount Natagumo",
+        "airDate": "2019-07-13"
+      },
+      {
+        "season": 1,
+        "number": 16,
+        "title": "Letting Someone Else Go First",
+        "airDate": "2019-07-20"
+      },
+      {
+        "season": 1,
+        "number": 17,
+        "title": "You Must Master a Single Thing",
+        "airDate": "2019-07-27"
+      },
+      {
+        "season": 1,
+        "number": 18,
+        "title": "A Forged Bond",
+        "airDate": "2019-08-03"
+      },
+      {
+        "season": 1,
+        "number": 19,
+        "title": "Hinokami",
+        "airDate": "2019-08-10"
+      },
+      {
+        "season": 1,
+        "number": 20,
+        "title": "Pretend Family",
+        "airDate": "2019-08-17"
+      },
+      {
+        "season": 1,
+        "number": 21,
+        "title": "Against Corps Rules",
+        "airDate": "2019-08-24"
+      },
+      {
+        "season": 1,
+        "number": 22,
+        "title": "Master of the Mansion",
+        "airDate": "2019-08-31"
+      },
+      {
+        "season": 1,
+        "number": 23,
+        "title": "Hashira Meeting",
+        "airDate": "2019-09-07"
+      },
+      {
+        "season": 1,
+        "number": 24,
+        "title": "Rehabilitation Training",
+        "airDate": "2019-09-14"
+      },
+      {
+        "season": 1,
+        "number": 25,
+        "title": "Tsuguko, Kanao Tsuyuri",
+        "airDate": "2019-09-21"
+      },
+      {
+        "season": 1,
+        "number": 26,
+        "title": "New Mission",
+        "airDate": "2019-09-28"
+      },
+      {
+        "season": 2,
+        "number": 1,
+        "title": "Flame Hashira: Kyojuro Rengoku",
+        "airDate": "2021-10-10"
+      },
+      {
+        "season": 2,
+        "number": 2,
+        "title": "Deep Sleep",
+        "airDate": "2021-10-17"
+      },
+      {
+        "season": 2,
+        "number": 3,
+        "title": "Should Have Been",
+        "airDate": "2021-10-24"
+      },
+      {
+        "season": 2,
+        "number": 4,
+        "title": "Insult",
+        "airDate": "2021-11-07"
+      },
+      {
+        "season": 2,
+        "number": 5,
+        "title": "Move Forward!",
+        "airDate": "2021-11-14"
+      },
+      {
+        "season": 2,
+        "number": 6,
+        "title": "Akaza",
+        "airDate": "2021-11-21"
+      },
+      {
+        "season": 2,
+        "number": 7,
+        "title": "Set Your Heart Ablaze",
+        "airDate": "2021-11-28"
+      },
+      {
+        "season": 3,
+        "number": 1,
+        "title": "Sound Hashira: Tengen Uzui",
+        "airDate": "2021-12-05"
+      },
+      {
+        "season": 3,
+        "number": 2,
+        "title": "Infiltrating the Entertainment District",
+        "airDate": "2021-12-12"
+      },
+      {
+        "season": 3,
+        "number": 3,
+        "title": "What Are You?",
+        "airDate": "2021-12-19"
+      },
+      {
+        "season": 3,
+        "number": 4,
+        "title": "Tonight",
+        "airDate": "2021-12-26"
+      },
+      {
+        "season": 3,
+        "number": 5,
+        "title": "Things Are Gonna Get Real Flashy!!",
+        "airDate": "2022-01-02"
+      },
+      {
+        "season": 3,
+        "number": 6,
+        "title": "Layered Memories",
+        "airDate": "2022-01-09"
+      },
+      {
+        "season": 3,
+        "number": 7,
+        "title": "Transformation",
+        "airDate": "2022-01-16"
+      },
+      {
+        "season": 3,
+        "number": 8,
+        "title": "Gathering",
+        "airDate": "2022-01-23"
+      },
+      {
+        "season": 3,
+        "number": 9,
+        "title": "Defeating an Upper Rank Demon",
+        "airDate": "2022-01-30"
+      },
+      {
+        "season": 3,
+        "number": 10,
+        "title": "Never Give Up",
+        "airDate": "2022-02-06"
+      },
+      {
+        "season": 3,
+        "number": 11,
+        "title": "No Matter How Many Lives",
+        "airDate": "2022-02-13"
+      },
+      {
+        "season": 4,
+        "number": 1,
+        "title": "Someone's Dream",
+        "airDate": "2023-04-09"
+      },
+      {
+        "season": 4,
+        "number": 2,
+        "title": "Yoriichi Type Zero",
+        "airDate": "2023-04-16"
+      },
+      {
+        "season": 4,
+        "number": 3,
+        "title": "A Sword From Over 300 Years Ago",
+        "airDate": "2023-04-23"
+      },
+      {
+        "season": 4,
+        "number": 4,
+        "title": "Thank You, Tokito",
+        "airDate": "2023-04-30"
+      },
+      {
+        "season": 4,
+        "number": 5,
+        "title": "Bright Red Sword",
+        "airDate": "2023-05-07"
+      },
+      {
+        "season": 4,
+        "number": 6,
+        "title": "Aren't You Going to Become a Hashira?",
+        "airDate": "2023-05-14"
+      },
+      {
+        "season": 4,
+        "number": 7,
+        "title": "Awful Villain",
+        "airDate": "2023-05-21"
+      },
+      {
+        "season": 4,
+        "number": 8,
+        "title": "The Mu in Muichiro",
+        "airDate": "2023-05-28"
+      },
+      {
+        "season": 4,
+        "number": 9,
+        "title": "Mist Hashira: Muichiro Tokito",
+        "airDate": "2023-06-04"
+      },
+      {
+        "season": 4,
+        "number": 10,
+        "title": "Love Hashira: Mitsuri Kanroji",
+        "airDate": "2023-06-11"
+      },
+      {
+        "season": 4,
+        "number": 11,
+        "title": "A Connected Bond: Daybreak and First Light",
+        "airDate": "2023-06-18"
+      },
+      {
+        "season": 5,
+        "number": 1,
+        "title": "To Defeat Muzan Kibutsuji",
+        "airDate": "2024-05-12"
+      },
+      {
+        "season": 5,
+        "number": 2,
+        "title": "Water Hashira Giyu Tomioka's Pain",
+        "airDate": "2024-05-19"
+      },
+      {
+        "season": 5,
+        "number": 3,
+        "title": "Fully Recovered Tanjiro Joins the Hashira Training!!",
+        "airDate": "2024-05-26"
+      },
+      {
+        "season": 5,
+        "number": 4,
+        "title": "To Bring a Smile to One's Face",
+        "airDate": "2024-06-02"
+      },
+      {
+        "season": 5,
+        "number": 5,
+        "title": "I Even Ate Demons…",
+        "airDate": "2024-06-09"
+      },
+      {
+        "season": 5,
+        "number": 6,
+        "title": "The Strongest of the Demon Slayer Corps",
+        "airDate": "2024-06-16"
+      },
+      {
+        "season": 5,
+        "number": 7,
+        "title": "Stone Hashira: Gyōmei Himejima",
+        "airDate": "2024-06-23"
+      },
+      {
+        "season": 5,
+        "number": 8,
+        "title": "The Hashira Unite",
+        "airDate": "2024-06-30"
+      }
+    ]
+  }
+}

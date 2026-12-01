@@ -121,7 +121,7 @@ func TestBuild(t *testing.T) {
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			title, err := titlebuilder.Build(tt.selected, load(t, tt.fixture))
+			title, err := titlebuilder.Build(tt.selected, load(t, tt.fixture), nil)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -133,7 +133,7 @@ func TestBuild(t *testing.T) {
 }
 
 func TestBuildEpisodes(t *testing.T) {
-	dandadan, err := titlebuilder.Build("48269", load(t, "dandadan"))
+	dandadan, err := titlebuilder.Build("48269", load(t, "dandadan"), nil)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -145,7 +145,7 @@ func TestBuildEpisodes(t *testing.T) {
 		t.Errorf("Dandadan S3 = %s with %d Episodes, want announced for 2027-12-31 with none", s3.StartDate, len(s3.Episodes))
 	}
 
-	onePiece, err := titlebuilder.Build("12", load(t, "one-piece"))
+	onePiece, err := titlebuilder.Build("12", load(t, "one-piece"), nil)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -159,7 +159,7 @@ func TestBuildEpisodes(t *testing.T) {
 		}
 	}
 
-	movie, err := titlebuilder.Build("42586", load(t, "demon-slayer"))
+	movie, err := titlebuilder.Build("42586", load(t, "demon-slayer"), nil)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -169,7 +169,7 @@ func TestBuildEpisodes(t *testing.T) {
 }
 
 func TestBuildStreaming(t *testing.T) {
-	title, err := titlebuilder.Build("48269", load(t, "dandadan"))
+	title, err := titlebuilder.Build("48269", load(t, "dandadan"), nil)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -183,10 +183,10 @@ func TestBuildStreaming(t *testing.T) {
 
 func TestBuildErrors(t *testing.T) {
 	entries := load(t, "attack-on-titan")
-	if _, err := titlebuilder.Build("999999", entries); !errors.Is(err, titlebuilder.ErrNotFound) {
+	if _, err := titlebuilder.Build("999999", entries, nil); !errors.Is(err, titlebuilder.ErrNotFound) {
 		t.Errorf("unknown entry: err = %v, want ErrNotFound", err)
 	}
-	if _, err := titlebuilder.Build("46301", entries); !errors.Is(err, titlebuilder.ErrNotATitle) {
+	if _, err := titlebuilder.Build("46301", entries, nil); !errors.Is(err, titlebuilder.ErrNotATitle) {
 		t.Errorf("music video: err = %v, want ErrNotATitle", err)
 	}
 }

@@ -2,7 +2,7 @@
 DATABASE_URL ?= postgres://weebs:weebs@localhost:54320/weebs?sslmode=disable
 export DATABASE_URL
 
-.PHONY: db api web-dev web build test test-go test-web lint
+.PHONY: db api web-dev web build test test-go test-web lint record-tmdb
 
 db: ## Start the local Postgres
 	docker compose up -d --wait db
@@ -31,3 +31,6 @@ lint: ## go vet, gofmt, prettier and eslint
 	go vet ./...
 	test -z "$$(gofmt -l . | grep -v '^web/node_modules/')"
 	cd web && npm run lint
+
+record-tmdb: ## Record a TMDB fixture: make record-tmdb QUERY="Sousou no Frieren" DATE=2023-09-29 OUT=path.json
+	set -a && . ./.env && set +a && go run ./tools/recordtmdb -query "$(QUERY)" -date "$(DATE)" -o "$(OUT)"

@@ -47,7 +47,12 @@ When a Title is first added to an Entry, weebs loads it from Kitsu, fills gaps (
 - Recuts are dropped: a chain entry that is an alternative version of another chain entry that started earlier. This keeps the *Mugen Train* movie and drops its later 7-episode TV recut.
 - **Related Titles** are the movies, specials and OVAs on the chain (e.g. *Attack on Titan*'s one-episode "Final Chapters" specials) or linked to it as a side story, spinoff or "other", ordered by start date. Each is a Movie if it is a movie or has one episode, otherwise a Title with a single Season. Recaps (summary), alternative versions and settings, character crossovers (mostly adverts), music videos and TV or ONA series off the chain (e.g. *Attack on Titan: Junior High*) are not Related Titles.
 - Episodes are numbered from 1 within their Season, up to the larger of Kitsu's episode count and the last Episode Kitsu has a title or air date for. Kitsu also lists blank placeholders for Episodes that haven't aired, sometimes hundreds (e.g. *One Piece*); those are left out. When neither source has an Episode's title, it is shown by number (E1, E2, ...).
-- Filling gaps from TMDB means mapping Kitsu's Seasons onto TMDB's differently split seasons (e.g. *Frieren* Season 2 Episode 1 is TMDB S1 E29).
+- Filling gaps from TMDB means mapping Kitsu's Seasons onto TMDB's differently split seasons (e.g. *Frieren* Season 2 Episode 1 is TMDB S1 E29; *Attack on Titan* Final Season Parts 1 and 2 are one TMDB season; TMDB keeps *Demon Slayer*'s dropped TV recut as a season of its own). It works as follows:
+  - weebs finds the TMDB show by searching for the Title's Kitsu name and taking the result whose first episode aired within a day of the first Season's start. If none does, the Title is built from Kitsu alone rather than risk filling it from the wrong show (a remake or live-action adaptation of the same name).
+  - TMDB's regular seasons are read as one run of episodes in order; its specials (season 0) are not used.
+  - Each Season starts at the first TMDB episode that aired within a day of the Season's start or of its first Episode (the two sources often date the same broadcast a day apart), and its Episodes map onto TMDB's in order from there, up to where the next Season starts. A Season with no such episode, e.g. an announced one, gets nothing from TMDB.
+  - TMDB only fills what Kitsu lacks: an Episode's title or air date. Its stand-in titles ("Episode 12") don't count as titles.
+  - When Kitsu knows a Season's episode count, TMDB never changes it. When it doesn't (a Season still airing, e.g. *One Piece*), the Season also gets the Episodes TMDB lists after Kitsu's last known one, up to where the next Season starts.
 
 ## Refresh
 
