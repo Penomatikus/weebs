@@ -1,5 +1,13 @@
 import { describe, it, expect } from 'vitest';
-import { episodeLabel, getTitle, searchTitles, soundtrackLinks, year } from './titles';
+import {
+	episodeLabel,
+	getRecentTitles,
+	getTitle,
+	rememberTitle,
+	searchTitles,
+	soundtrackLinks,
+	year
+} from './titles';
 
 function expectUrl(want: string): typeof fetch {
 	return (input) => {
@@ -18,6 +26,43 @@ describe('titles API', () => {
 
 	it('encodes the Title id', async () => {
 		await getTitle('a/b', expectUrl('/api/titles/a%2Fb'));
+	});
+
+	it('loads the recently opened Titles', async () => {
+		await getRecentTitles(expectUrl('/api/recent'));
+	});
+
+	it('remembers an opened Title by what the start page shows of it', async () => {
+		let sent: unknown;
+		const f: typeof fetch = (input, init) => {
+			expect(input).toBe('/api/recent');
+			expect(init?.method).toBe('POST');
+			sent = JSON.parse(init?.body as string);
+			return Promise.resolve(new Response(null, { status: 204 }));
+		};
+		await rememberTitle(
+			{
+				id: '46474',
+				name: 'Frieren',
+				originalName: 'Sousou no Frieren',
+				coverUrl: 'https://x/y.jpg',
+				movie: false,
+				streaming: [],
+				seasons: [
+					{ id: '46474', name: 'S1', episodes: [], streaming: [] },
+					{ id: '49240', name: 'S2', episodes: [], streaming: [] }
+				],
+				related: []
+			},
+			f
+		);
+		expect(sent).toEqual({
+			id: '46474',
+			name: 'Frieren',
+			coverUrl: 'https://x/y.jpg',
+			movie: false,
+			seasons: 2
+		});
 	});
 });
 

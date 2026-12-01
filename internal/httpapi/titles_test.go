@@ -65,6 +65,24 @@ func TestTitlesNeedSignIn(t *testing.T) {
 	b.expect("GET", "/api/titles?q=dandadan", "", http.StatusUnauthorized, `{"error":"not signed in"}`)
 	b.expect("GET", "/api/titles/48269", "", http.StatusUnauthorized, `{"error":"not signed in"}`)
 	b.expect("GET", "/api/showcase", "", http.StatusUnauthorized, `{"error":"not signed in"}`)
+	b.expect("GET", "/api/recent", "", http.StatusUnauthorized, `{"error":"not signed in"}`)
+	b.expect("POST", "/api/recent", `{"id":"46474","name":"Frieren"}`, http.StatusUnauthorized, `{"error":"not signed in"}`)
+}
+
+func TestRecentTitles(t *testing.T) {
+	b := signedInBrowser(t)
+	b.expect("GET", "/api/recent", "", http.StatusOK, `[]`)
+
+	// Loading a Title, e.g. to preload its page, doesn't count as opening it.
+	if status, body := b.do("GET", "/api/titles/46474", ""); status != http.StatusOK {
+		t.Fatalf("GET title: %d %s", status, body)
+	}
+	b.expect("GET", "/api/recent", "", http.StatusOK, `[]`)
+
+	frieren := `{"id":"46474","name":"Frieren - Nach dem Ende der Reise","coverUrl":"https://media.kitsu.app/x.jpg","movie":false,"seasons":3}`
+	b.expect("POST", "/api/recent", frieren, http.StatusNoContent, ``)
+	b.expect("GET", "/api/recent", "", http.StatusOK, `[`+frieren+`]`)
+	b.expect("POST", "/api/recent", `{"id":"","name":"Nameless"}`, http.StatusBadRequest, `{"error":"invalid Title"}`)
 }
 
 func TestShowcase(t *testing.T) {

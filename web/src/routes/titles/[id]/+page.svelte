@@ -4,6 +4,7 @@
 	import { durationLabel, episodesLabel, formatDate, releaseLabel, seasonsLabel } from '#lib/de.ts';
 	import {
 		episodeLabel,
+		rememberTitle,
 		soundtrackLinks,
 		year,
 		type Season,
@@ -13,6 +14,12 @@
 
 	let { data }: PageProps = $props();
 	let title = $derived(data.title);
+
+	// Remember the Title once the page shows it; a preloaded page never runs
+	// this. Failing to remember it doesn't matter to the page.
+	$effect(() => {
+		rememberTitle(title).catch(() => {});
+	});
 	let episodeCount = $derived(title.seasons.reduce((n, s) => n + s.episodes.length, 0));
 	/** Today as YYYY-MM-DD, to tell released Movies from upcoming ones. */
 	const today = new Date().toISOString().slice(0, 10);

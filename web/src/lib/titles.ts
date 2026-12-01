@@ -84,6 +84,36 @@ export interface Title {
 	related: RelatedTitle[];
 }
 
+/** A Title the User opened recently, for the start page. */
+export interface RecentTitle {
+	id: string;
+	name: string;
+	coverUrl?: string;
+	movie: boolean;
+	/** How many Seasons the Title has; 0 for a Movie. */
+	seasons: number;
+}
+
+/** Loads the Titles the User opened most recently, newest first, at most five. */
+export function getRecentTitles(f: typeof fetch = fetch): Promise<RecentTitle[]> {
+	return api<RecentTitle[]>('/recent', undefined, f);
+}
+
+/**
+ * Tells weebs the User opened Title `t`, for their recently opened Titles.
+ * Call it when the page shows the Title, not when it is only preloaded.
+ */
+export async function rememberTitle(t: Title, f: typeof fetch = fetch): Promise<void> {
+	const recent: RecentTitle = {
+		id: t.id,
+		name: t.name,
+		coverUrl: t.coverUrl,
+		movie: t.movie,
+		seasons: t.seasons.length
+	};
+	await api<null>('/recent', { method: 'POST', body: JSON.stringify(recent) }, f);
+}
+
 /** What a search found. */
 export interface SearchResults {
 	/** The Titles found, best match first. */

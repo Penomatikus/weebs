@@ -77,13 +77,23 @@ type searchResponse struct {
 	Suggestions []string               `json:"suggestions"`
 }
 
+// recentTitleResponse is one Title of GET /api/recent, and the body of POST
+// /api/recent.
+type recentTitleResponse struct {
+	ID       string `json:"id"`
+	Name     string `json:"name"`
+	CoverURL string `json:"coverUrl,omitempty"`
+	Movie    bool   `json:"movie"`
+	Seasons  int    `json:"seasons"`
+}
+
 // showcaseResponse is the body of GET /api/showcase.
 type showcaseResponse struct {
 	Covers []string `json:"covers"`
 }
 
-// routeTitles registers search, the Title page and the Showcase. All need a
-// signed-in User.
+// routeTitles registers search, the Title page, the User's recently viewed
+// Titles and the Showcase. All need a signed-in User.
 func routeTitles(mux *http.ServeMux, a *app.App) {
 	mux.HandleFunc("GET /api/titles", func(w http.ResponseWriter, r *http.Request) {
 		if _, ok := currentUser(w, r, a); !ok {
@@ -116,6 +126,44 @@ func routeTitles(mux *http.ServeMux, a *app.App) {
 		writeJSON(w, http.StatusOK, newTitleResponse(t))
 	})
 
+	mux.HandleFunc("GET /api/recent", func(w http.ResponseWriter, r *http.Request) {
+		u, ok := currentUser(w, r, a)
+		if !ok {
+			return
+		}
+		recent, err := a.RecentTitles(r.Context(), u)
+		if err != nil {
+			internalError(w, r, err)
+			return
+		}
+		writeJSON(w, http.StatusOK, mapSlice(recent, newRecentTitleResponse))
+	})
+
+	// The Title page reports the Title it shows; preloading a page, which
+	// the frontend does when the pointer rests on a link, doesn't.
+	mux.HandleFunc("POST /api/recent", func(w http.ResponseWriter, r *http.Request) {
+		u, ok := currentUser(w, r, a)
+		if !ok {
+			return
+		}
+		var req recentTitleResponse
+		if !decodeJSON(w, r, &req) {
+			return
+		}
+		err := a.RememberTitle(r.Context(), u, app.RecentTitle{
+			ID: req.ID, Name: req.Name, CoverURL: req.CoverURL, Movie: req.Movie, Seasons: req.Seasons,
+		})
+		if errors.Is(err, app.ErrInvalidRecentTitle) {
+			writeError(w, http.StatusBadRequest, "invalid Title")
+			return
+		}
+		if err != nil {
+			internalError(w, r, err)
+			return
+		}
+		w.WriteHeader(http.StatusNoContent)
+	})
+
 	mux.HandleFunc("GET /api/showcase", func(w http.ResponseWriter, r *http.Request) {
 		if _, ok := currentUser(w, r, a); !ok {
 			return
@@ -139,6 +187,10 @@ func catalogueError(w http.ResponseWriter, r *http.Request, err error) {
 	default:
 		internalError(w, r, err)
 	}
+}
+
+func newRecentTitleResponse(r app.RecentTitle) recentTitleResponse {
+	return recentTitleResponse{ID: r.ID, Name: r.Name, CoverURL: r.CoverURL, Movie: r.Movie, Seasons: r.Seasons}
 }
 
 func newSearchResultResponse(r app.SearchResult) searchResultResponse {

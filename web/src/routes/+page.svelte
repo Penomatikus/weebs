@@ -36,6 +36,27 @@
 		/>
 		<button class="btn">Suchen</button>
 	</form>
+
+	{#if !data.query && data.recent.length > 0}
+		<section class="recent" aria-labelledby="recent-heading">
+			<h2 id="recent-heading">Zuletzt angesehen</h2>
+			<ul>
+				{#each data.recent as r (r.id)}
+					<li>
+						<a href={resolve('/titles/[id]', { id: r.id })}>
+							{#if r.coverUrl}
+								<img src={r.coverUrl} alt="" loading="lazy" />
+							{:else}
+								<div class="nocover">{r.name.slice(0, 1)}</div>
+							{/if}
+							<span class="rname">{r.name}</span>
+							<span class="rkind">{kindLabel(r.movie, r.seasons)}</span>
+						</a>
+					</li>
+				{/each}
+			</ul>
+		</section>
+	{/if}
 </section>
 
 {#if data.error}
@@ -172,6 +193,87 @@
 		background: transparent;
 		font-size: 1.05rem;
 		outline: none;
+	}
+	/* Recently opened Titles: up to five small tiles under the search. */
+	.recent {
+		width: 100%;
+		max-width: 40rem;
+		margin-top: 1.5rem;
+		text-align: left;
+	}
+	.recent h2 {
+		margin: 0 0 0.6rem 0.25rem;
+		color: var(--muted);
+		font-size: 0.75rem;
+		font-weight: 700;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+	}
+	.recent ul {
+		list-style: none;
+		margin: 0;
+		padding: 0 0 0.25rem;
+		display: grid;
+		grid-auto-flow: column;
+		grid-auto-columns: calc((100% - 4 * 0.75rem) / 5);
+		gap: 0.75rem;
+		overflow-x: auto;
+		scroll-snap-type: x mandatory;
+		scrollbar-width: none;
+	}
+	.recent li {
+		scroll-snap-align: start;
+	}
+	.recent a {
+		display: grid;
+		align-content: start;
+		gap: 0.25rem;
+		height: 100%;
+		padding: 0.4rem 0.4rem 0.5rem;
+		border: 1px solid var(--line);
+		border-radius: var(--radius);
+		background: color-mix(in srgb, var(--surface) 88%, transparent);
+		backdrop-filter: blur(8px);
+		-webkit-backdrop-filter: blur(8px);
+		box-shadow: var(--shadow-sm);
+		color: inherit;
+		transition:
+			transform 0.2s var(--ease),
+			box-shadow 0.2s var(--ease);
+	}
+	@media (hover: hover) {
+		.recent a:hover {
+			transform: translateY(-3px);
+			box-shadow: var(--shadow);
+		}
+		.recent a:hover .rname {
+			color: var(--accent);
+		}
+	}
+	.recent img,
+	.recent .nocover {
+		width: 100%;
+		aspect-ratio: 2 / 3;
+		margin-bottom: 0.2rem;
+		object-fit: cover;
+		border-radius: var(--radius-sm);
+	}
+	.recent .nocover {
+		font-size: 1.5rem;
+	}
+	.rname {
+		font-size: 0.8rem;
+		font-weight: 600;
+		line-height: 1.25;
+		display: -webkit-box;
+		-webkit-line-clamp: 3;
+		line-clamp: 3;
+		-webkit-box-orient: vertical;
+		overflow: hidden;
+	}
+	.rkind {
+		color: var(--muted);
+		font-size: 0.7rem;
 	}
 	.notice {
 		margin: 2rem auto;
@@ -311,6 +413,9 @@
 		white-space: nowrap;
 	}
 	@media (max-width: 40rem) {
+		.recent ul {
+			grid-auto-columns: 6.25rem;
+		}
 		.hero {
 			padding: 2.5rem 0 2rem;
 		}
