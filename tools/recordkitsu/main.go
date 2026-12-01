@@ -19,9 +19,12 @@ import (
 	"github.com/Penomatikus/weebs/internal/catalogue/kitsu"
 )
 
+// fixture is the file format the Title Builder tests read.
 type fixture struct {
-	Recorded string            `json:"recorded"`
-	Entries  []catalogue.Entry `json:"entries"`
+	// Recorded is the date of the recording, as YYYY-MM-DD.
+	Recorded string `json:"recorded"`
+	// Entries is what kitsu.Client.FetchGraph returned.
+	Entries []catalogue.Entry `json:"entries"`
 }
 
 func main() {

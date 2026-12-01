@@ -6,69 +6,99 @@ package catalogue
 // Subtype is Kitsu's kind of entry.
 type Subtype string
 
+// The Subtypes Kitsu uses.
 const (
-	SubtypeTV      Subtype = "TV"
-	SubtypeONA     Subtype = "ONA"
-	SubtypeOVA     Subtype = "OVA"
-	SubtypeMovie   Subtype = "movie"
-	SubtypeSpecial Subtype = "special"
-	SubtypeMusic   Subtype = "music"
+	SubtypeTV      Subtype = "TV"      // a broadcast series, usually one season
+	SubtypeONA     Subtype = "ONA"     // a series released online
+	SubtypeOVA     Subtype = "OVA"     // a direct-to-video release
+	SubtypeMovie   Subtype = "movie"   // a film
+	SubtypeSpecial Subtype = "special" // an extra episode or set of episodes
+	SubtypeMusic   Subtype = "music"   // a music video
 )
 
 // Role is how Kitsu relates one entry to another, read as
 // "<destination> is the <role> of <source>".
 type Role string
 
+// The Roles Kitsu uses.
 const (
-	RoleSequel             Role = "sequel"
-	RolePrequel            Role = "prequel"
-	RoleSummary            Role = "summary"
-	RoleAlternativeVersion Role = "alternative_version"
-	RoleAlternativeSetting Role = "alternative_setting"
-	RoleSideStory          Role = "side_story"
-	RoleParentStory        Role = "parent_story"
-	RoleFullStory          Role = "full_story"
-	RoleSpinoff            Role = "spinoff"
-	RoleCharacter          Role = "character"
-	RoleOther              Role = "other"
+	RoleSequel             Role = "sequel"              // continues the story
+	RolePrequel            Role = "prequel"             // comes before in the story
+	RoleSummary            Role = "summary"             // a recap
+	RoleAlternativeVersion Role = "alternative_version" // a recut or retelling of the same story
+	RoleAlternativeSetting Role = "alternative_setting" // the same characters in another setting
+	RoleSideStory          Role = "side_story"          // set alongside the main story
+	RoleParentStory        Role = "parent_story"        // the main story a side story belongs to
+	RoleFullStory          Role = "full_story"          // the full work a summary is drawn from
+	RoleSpinoff            Role = "spinoff"             // a separate work built on this one
+	RoleCharacter          Role = "character"           // shares characters, e.g. crossovers and adverts
+	RoleOther              Role = "other"               // any other connection
 )
 
 // Entry is one Kitsu anime entry.
-//
-// Detailed is true when the adapter also fetched its Episodes and streaming
-// links; for entries only seen as another entry's relation it is false and
-// those fields are empty.
 type Entry struct {
-	ID           string          `json:"id"`
-	Name         string          `json:"name"`
-	Subtype      Subtype         `json:"subtype"`
-	EpisodeCount int             `json:"episodeCount,omitempty"` // 0 when Kitsu doesn't know yet
-	StartDate    string          `json:"startDate,omitempty"`    // YYYY-MM-DD; may be a placeholder for announced entries
-	Status       string          `json:"status,omitempty"`       // finished, current, upcoming, tba, unreleased
-	CoverURL     string          `json:"coverUrl,omitempty"`
-	Relations    []Relation      `json:"relations,omitempty"`
-	Detailed     bool            `json:"detailed,omitempty"`
-	Episodes     []Episode       `json:"episodes,omitempty"`
-	Streaming    []StreamingLink `json:"streaming,omitempty"`
+	// ID is Kitsu's anime id.
+	ID string `json:"id"`
+	// Name is Kitsu's canonical title for the entry.
+	Name string `json:"name"`
+	// Subtype is what kind of entry it is.
+	Subtype Subtype `json:"subtype"`
+	// EpisodeCount is how many episodes Kitsu says it has; 0 when Kitsu
+	// doesn't know yet.
+	EpisodeCount int `json:"episodeCount,omitempty"`
+	// StartDate is when it started airing, as YYYY-MM-DD. It may be a
+	// placeholder for announced entries and is empty when unknown.
+	StartDate string `json:"startDate,omitempty"`
+	// Status is Kitsu's airing status: finished, current, upcoming, tba or
+	// unreleased.
+	Status string `json:"status,omitempty"`
+	// CoverURL is the entry's poster image; empty when Kitsu has none.
+	CoverURL string `json:"coverUrl,omitempty"`
+	// Relations link this entry to other anime entries. They are only
+	// filled for entries on the selected entry's chain; entries seen only
+	// as another entry's relation have none.
+	Relations []Relation `json:"relations,omitempty"`
+	// Detailed is true when Episodes and Streaming were fetched for this
+	// entry. When false they are empty because they were not fetched, not
+	// because Kitsu has none.
+	Detailed bool `json:"detailed,omitempty"`
+	// Episodes are the episodes Kitsu lists for the entry, ordered by
+	// number. They may include Placeholders.
+	Episodes []Episode `json:"episodes,omitempty"`
+	// Streaming lists where the entry can be watched.
+	Streaming []StreamingLink `json:"streaming,omitempty"`
 }
 
 // Relation points from an Entry to another anime entry.
 type Relation struct {
-	Role Role   `json:"role"`
-	ID   string `json:"id"`
+	// Role is what the other entry is to this one.
+	Role Role `json:"role"`
+	// ID is the other entry's Kitsu id.
+	ID string `json:"id"`
 }
 
-// Episode is one Episode as Kitsu lists it under an entry, numbered from 1.
-// Kitsu also lists placeholders for Episodes that haven't aired: those have
-// neither a Title nor an AirDate.
+// Episode is one episode as Kitsu lists it under an entry.
 type Episode struct {
-	Number  int    `json:"number"`
-	Title   string `json:"title,omitempty"`
-	AirDate string `json:"airDate,omitempty"` // YYYY-MM-DD
+	// Number counts from 1 within the entry.
+	Number int `json:"number"`
+	// Title is the episode's title; empty when Kitsu has none.
+	Title string `json:"title,omitempty"`
+	// AirDate is when the episode first aired, as YYYY-MM-DD; empty when
+	// unknown.
+	AirDate string `json:"airDate,omitempty"`
+}
+
+// Placeholder reports whether Kitsu lists the episode without knowing
+// anything about it. Kitsu lists such placeholders for episodes that haven't
+// aired, sometimes hundreds of them.
+func (e Episode) Placeholder() bool {
+	return e.Title == "" && e.AirDate == ""
 }
 
 // StreamingLink is where an entry can be watched.
 type StreamingLink struct {
+	// Site is the streaming service's name, e.g. "Crunchyroll".
 	Site string `json:"site"`
-	URL  string `json:"url"`
+	// URL is the entry's page on that service.
+	URL string `json:"url"`
 }

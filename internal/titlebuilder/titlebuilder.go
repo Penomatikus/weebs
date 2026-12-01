@@ -1,342 +1,379 @@
 // Package titlebuilder assembles a Title from the Catalogue's separate
 // per-season entries. It is a pure function over what the Kitsu adapter
-// fetched (catalogue.Entry values) and is one of weebs' two test seams.
+// fetched and is one of weebs' two test seams.
 //
 // The rules are described in docs/spec.md, "Building Titles from the
 // Catalogue".
 package titlebuilder
 
 import (
+	"cmp"
 	"errors"
 	"fmt"
-	"sort"
+	"slices"
 
 	"github.com/Penomatikus/weebs/internal/catalogue"
 )
 
-// Title is a whole anime: one or more Seasons, or a Movie.
+// Title is a whole anime: one or more Seasons, or a Movie, together with the
+// Related Titles listed under it.
 type Title struct {
 	// ID is the Kitsu id the Title is known by: its first Season's, or the
-	// Movie's own. Selecting any Season of a Title yields the same ID.
-	ID       string
-	Name     string
+	// entry's own for a Movie. Building from any Season of a Title gives the
+	// same ID.
+	ID string
+	// Name is the Kitsu name of the entry ID refers to.
+	Name string
+	// CoverURL is the cover art of the entry ID refers to; empty when Kitsu
+	// has none.
 	CoverURL string
 	// Movie is true for a Title that has no Seasons and is watched in one go.
 	Movie bool
-	// Streaming is where a Movie can be watched. Seasons carry their own.
+	// Streaming lists where a Movie can be watched. It is nil for other
+	// Titles, whose Seasons carry their own.
 	Streaming []catalogue.StreamingLink
-	Seasons   []Season
-	Related   []RelatedTitle
+	// Seasons are ordered by start date. A Movie has none.
+	Seasons []Season
+	// Related are the Related Titles listed under this Title, ordered by
+	// start date.
+	Related []RelatedTitle
 }
 
-// Season is one Catalogue entry's run of Episodes.
+// Season is one Kitsu entry's run of Episodes within a Title.
 type Season struct {
-	ID        string
-	Name      string
-	StartDate string // YYYY-MM-DD; may be a placeholder for announced Seasons
-	CoverURL  string
-	Episodes  []Episode
+	// ID is the Kitsu id of the entry.
+	ID string
+	// Name is the Kitsu name of the entry, e.g. "Attack on Titan Season 2".
+	Name string
+	// StartDate is when the Season starts airing, as YYYY-MM-DD. Announced
+	// Seasons may carry a placeholder date; it is empty when Kitsu has none.
+	StartDate string
+	// CoverURL is the Season's cover art; empty when Kitsu has none.
+	CoverURL string
+	// Episodes are numbered 1..N without gaps. An announced Season has none.
+	Episodes []Episode
+	// Streaming lists where the Season can be watched.
 	Streaming []catalogue.StreamingLink
 }
 
-// Episode is one instalment of a Season, numbered from 1. Title and AirDate
-// are empty when the Catalogue doesn't have them.
+// Episode is one instalment of a Season.
 type Episode struct {
-	Number  int
-	Title   string
+	// Number counts from 1 within the Season.
+	Number int
+	// Title is the Episode's title; empty when the Catalogue has none, in
+	// which case it is shown by number (E1, E2, ...).
+	Title string
+	// AirDate is when the Episode first aired, as YYYY-MM-DD; empty when
+	// unknown.
 	AirDate string
 }
 
 // RelatedTitle points at a Movie, special or OVA connected to a Title. It is
-// a Title in its own right, built separately when someone adds it.
+// a Title in its own right, built with Build when someone adds it.
 type RelatedTitle struct {
-	ID        string
-	Name      string
+	// ID is the Kitsu id of the entry, to pass to Build.
+	ID string
+	// Name is the Kitsu name of the entry.
+	Name string
+	// StartDate is when it was released, as YYYY-MM-DD; empty when unknown.
 	StartDate string
-	CoverURL  string
-	Movie     bool // false: a Title with a single Season
+	// CoverURL is its cover art; empty when Kitsu has none.
+	CoverURL string
+	// Movie is true when it is a Movie, false when it is a Title with a
+	// single Season.
+	Movie bool
 }
 
-// ErrNotFound is returned when the selected entry isn't among the entries.
+// ErrNotFound means the selected entry is not among the entries given to
+// Build.
 var ErrNotFound = errors.New("titlebuilder: selected entry not found")
 
-// ErrNotATitle is returned when the selected entry can't be a Title, such as
-// a music video.
+// ErrNotATitle means the selected entry is something weebs doesn't track as
+// a Title, such as a music video.
 var ErrNotATitle = errors.New("titlebuilder: entry is not a Title")
 
-// Build assembles the Title for the entry with id selectedID from entries,
-// which must hold that entry, its sequel/prequel chain and the chain's
-// direct relations (what kitsu.Client.FetchGraph returns).
+// Build assembles the Title for the entry with id selectedID. entries must
+// hold that entry, its sequel/prequel chain and every entry directly related
+// to the chain, as kitsu.Client.FetchGraph returns them.
+//
+// It returns ErrNotFound when selectedID is not among entries and
+// ErrNotATitle when the entry can't be a Title.
 func Build(selectedID string, entries []catalogue.Entry) (Title, error) {
 	g := newGraph(entries)
-	sel, ok := g.byID[selectedID]
+	selected, ok := g[selectedID]
 	if !ok {
 		return Title{}, fmt.Errorf("%w: %s", ErrNotFound, selectedID)
 	}
 
-	switch {
-	case isSeasonal(sel):
-		return g.buildSeries(sel), nil
-	case isMovie(sel):
-		return Title{
-			ID:        sel.ID,
-			Name:      sel.Name,
-			CoverURL:  sel.CoverURL,
-			Movie:     true,
-			Streaming: sel.Streaming,
-			Related:   g.related([]*catalogue.Entry{sel}, nil),
-		}, nil
-	case sel.Subtype == catalogue.SubtypeOVA || sel.Subtype == catalogue.SubtypeSpecial:
-		return Title{
-			ID:       sel.ID,
-			Name:     sel.Name,
-			CoverURL: sel.CoverURL,
-			Seasons:  []Season{season(sel)},
-			Related:  g.related([]*catalogue.Entry{sel}, nil),
-		}, nil
+	switch formOf(selected) {
+	case series:
+		return g.buildSeries(selected), nil
+	case movie:
+		return g.buildMovie(selected), nil
+	case singleSeason:
+		return g.buildSingleSeason(selected), nil
 	default:
-		return Title{}, fmt.Errorf("%w: %s is %s", ErrNotATitle, selectedID, sel.Subtype)
+		return Title{}, fmt.Errorf("%w: %s is a %s", ErrNotATitle, selectedID, selected.Subtype)
 	}
 }
 
-type graph struct {
-	byID map[string]*catalogue.Entry
+// form is the kind of Title an entry makes when it is selected.
+type form int
+
+const (
+	notATitle    form = iota
+	series            // TV or ONA: one Season of a Title assembled from its chain
+	movie             // a movie, or a special or OVA with a single episode
+	singleSeason      // a special or OVA with several, or not yet known, episodes
+)
+
+func formOf(e *catalogue.Entry) form {
+	switch e.Subtype {
+	case catalogue.SubtypeTV, catalogue.SubtypeONA:
+		return series
+	case catalogue.SubtypeMovie:
+		return movie
+	case catalogue.SubtypeSpecial, catalogue.SubtypeOVA:
+		if e.EpisodeCount == 1 {
+			return movie
+		}
+		return singleSeason
+	default:
+		return notATitle
+	}
 }
 
+// graph indexes the entries Build was given by Kitsu id.
+type graph map[string]*catalogue.Entry
+
 func newGraph(entries []catalogue.Entry) graph {
-	g := graph{byID: make(map[string]*catalogue.Entry, len(entries))}
+	g := make(graph, len(entries))
 	for i := range entries {
-		g.byID[entries[i].ID] = &entries[i]
+		g[entries[i].ID] = &entries[i]
 	}
 	return g
 }
 
-// buildSeries assembles the Title for a selected TV or ONA entry from its
-// chain: the chain's TV and ONA entries are its Seasons, everything else on
-// or next to the chain is a candidate Related Title.
-func (g graph) buildSeries(sel *catalogue.Entry) Title {
-	chain := g.chain(sel)
-	kept := dropRecuts(chain)
+// buildSeries assembles a Title from the chain of a TV or ONA entry: the
+// chain's TV and ONA entries are its Seasons, and the movies, specials and
+// OVAs on or linked to the chain are its Related Titles.
+func (g graph) buildSeries(selected *catalogue.Entry) Title {
+	chain := g.chain(selected)
 
-	var seasons []Season
-	var onChain []*catalogue.Entry // non-Season entries kept on the chain
-	exclude := map[string]bool{}
-	for _, e := range chain {
-		exclude[e.ID] = true // Seasons and recuts are never Related Titles
-	}
-	for _, e := range kept {
-		if isSeasonal(e) {
-			seasons = append(seasons, season(e))
+	var seasons, others []*catalogue.Entry
+	for _, e := range withoutRecuts(chain) {
+		if formOf(e) == series {
+			seasons = append(seasons, e)
 		} else {
-			onChain = append(onChain, e)
+			others = append(others, e)
 		}
 	}
 	if len(seasons) == 0 {
-		// sel itself was the only Season and a recut, e.g. a TV recut whose
-		// chain otherwise holds only the movie it recuts: keep it.
-		seasons = []Season{season(sel)}
+		// The selected entry was the chain's only Season and is itself a
+		// recut, e.g. the TV recut of a movie: keep it as the Season.
+		seasons = []*catalogue.Entry{selected}
 	}
-	sortSeasons(seasons)
-
-	related := g.related(chain, exclude)
-	for _, e := range onChain {
-		if r, ok := relatedTitle(e); ok {
-			related = append(related, r)
-		}
-	}
-	sortRelated(related)
+	slices.SortFunc(seasons, byStartDate)
 
 	first := seasons[0]
 	return Title{
 		ID:       first.ID,
 		Name:     first.Name,
 		CoverURL: first.CoverURL,
-		Seasons:  seasons,
-		Related:  related,
+		Seasons:  mapEntries(seasons, newSeason),
+		Related:  relatedTitles(append(others, g.linked(chain)...)),
 	}
 }
 
-// chain is every entry reachable from sel through sequel and prequel
-// relations, sel included, in the order found.
-func (g graph) chain(sel *catalogue.Entry) []*catalogue.Entry {
-	chain := []*catalogue.Entry{sel}
-	seen := map[string]bool{sel.ID: true}
+// buildMovie makes a Movie of the selected entry.
+func (g graph) buildMovie(selected *catalogue.Entry) Title {
+	return Title{
+		ID:        selected.ID,
+		Name:      selected.Name,
+		CoverURL:  selected.CoverURL,
+		Movie:     true,
+		Streaming: selected.Streaming,
+		Related:   relatedTitles(g.linked([]*catalogue.Entry{selected})),
+	}
+}
+
+// buildSingleSeason makes a Title whose only Season is the selected entry.
+func (g graph) buildSingleSeason(selected *catalogue.Entry) Title {
+	return Title{
+		ID:       selected.ID,
+		Name:     selected.Name,
+		CoverURL: selected.CoverURL,
+		Seasons:  []Season{newSeason(selected)},
+		Related:  relatedTitles(g.linked([]*catalogue.Entry{selected})),
+	}
+}
+
+// chain returns start and every entry reachable from it through sequel and
+// prequel relations, in the order they are found.
+func (g graph) chain(start *catalogue.Entry) []*catalogue.Entry {
+	chain := []*catalogue.Entry{start}
+	onChain := map[string]bool{start.ID: true}
 	for i := 0; i < len(chain); i++ {
 		for _, r := range chain[i].Relations {
 			if r.Role != catalogue.RoleSequel && r.Role != catalogue.RolePrequel {
 				continue
 			}
-			next, ok := g.byID[r.ID]
-			if !ok || seen[r.ID] {
+			next, ok := g[r.ID]
+			if !ok || onChain[r.ID] {
 				continue
 			}
-			seen[r.ID] = true
+			onChain[r.ID] = true
 			chain = append(chain, next)
 		}
 	}
 	return chain
 }
 
-// dropRecuts removes chain entries that are an alternative version of
+// linkRoles are the relations through which an entry can become a Related
+// Title. Recaps (summary), alternative versions and settings, and character
+// crossovers (mostly adverts) are never followed.
+var linkRoles = map[catalogue.Role]bool{
+	catalogue.RoleSideStory: true,
+	catalogue.RoleSpinoff:   true,
+	catalogue.RoleOther:     true,
+}
+
+// linked returns the entries that from links to through linkRoles, other
+// than from's own entries. It may return an entry more than once.
+func (g graph) linked(from []*catalogue.Entry) []*catalogue.Entry {
+	own := map[string]bool{}
+	for _, e := range from {
+		own[e.ID] = true
+	}
+	var out []*catalogue.Entry
+	for _, e := range from {
+		for _, r := range e.Relations {
+			target, ok := g[r.ID]
+			if ok && linkRoles[r.Role] && !own[r.ID] {
+				out = append(out, target)
+			}
+		}
+	}
+	return out
+}
+
+// withoutRecuts drops the chain entries that are an alternative version of
 // another chain entry that started earlier, such as the TV recut of the
-// Mugen Train movie. When start dates are unknown nothing is dropped.
-func dropRecuts(chain []*catalogue.Entry) []*catalogue.Entry {
+// Mugen Train movie.
+func withoutRecuts(chain []*catalogue.Entry) []*catalogue.Entry {
 	onChain := map[string]*catalogue.Entry{}
 	for _, e := range chain {
 		onChain[e.ID] = e
 	}
-	recut := map[string]bool{}
+	// Kitsu usually links alternative versions both ways, but not always.
+	alternatives := map[string][]*catalogue.Entry{}
 	for _, e := range chain {
 		for _, r := range e.Relations {
-			if r.Role != catalogue.RoleAlternativeVersion {
-				continue
-			}
-			other, ok := onChain[r.ID]
-			if !ok {
-				continue
-			}
-			// Kitsu usually links both ways; mark whichever started later.
-			switch {
-			case earlier(other, e):
-				recut[e.ID] = true
-			case earlier(e, other):
-				recut[other.ID] = true
+			if other, ok := onChain[r.ID]; ok && r.Role == catalogue.RoleAlternativeVersion {
+				alternatives[e.ID] = append(alternatives[e.ID], other)
+				alternatives[other.ID] = append(alternatives[other.ID], e)
 			}
 		}
 	}
-	kept := chain[:0:0]
-	for _, e := range chain {
-		if !recut[e.ID] {
-			kept = append(kept, e)
-		}
+
+	isRecut := func(e *catalogue.Entry) bool {
+		return slices.ContainsFunc(alternatives[e.ID], func(original *catalogue.Entry) bool {
+			return startedBefore(original, e)
+		})
 	}
-	return kept
+	return slices.DeleteFunc(slices.Clone(chain), isRecut)
 }
 
-func earlier(a, b *catalogue.Entry) bool {
+// startedBefore reports whether a started before b. It is false when either
+// start date is unknown.
+func startedBefore(a, b *catalogue.Entry) bool {
 	return a.StartDate != "" && b.StartDate != "" && a.StartDate < b.StartDate
 }
 
-// related lists the Related Titles linked from the given entries by side
-// story, spinoff or "other" relations, skipping ids in exclude. Recaps,
-// recuts, alternative settings, character crossovers (mostly adverts),
-// music videos and TV or ONA series are never Related Titles.
-func (g graph) related(from []*catalogue.Entry, exclude map[string]bool) []RelatedTitle {
+// relatedTitles turns the movies, specials and OVAs among candidates into
+// Related Titles, once each and ordered by start date. Everything else, such
+// as music videos and TV or ONA series off the chain, is left out.
+func relatedTitles(candidates []*catalogue.Entry) []RelatedTitle {
 	seen := map[string]bool{}
-	var out []RelatedTitle
-	for _, e := range from {
-		for _, r := range e.Relations {
-			switch r.Role {
-			case catalogue.RoleSideStory, catalogue.RoleSpinoff, catalogue.RoleOther:
-			default:
-				continue
-			}
-			if exclude[r.ID] || seen[r.ID] {
-				continue
-			}
-			target, ok := g.byID[r.ID]
-			if !ok {
-				continue
-			}
-			if rt, ok := relatedTitle(target); ok {
-				seen[r.ID] = true
-				out = append(out, rt)
-			}
+	var keep []*catalogue.Entry
+	for _, e := range candidates {
+		f := formOf(e)
+		if (f == movie || f == singleSeason) && !seen[e.ID] {
+			seen[e.ID] = true
+			keep = append(keep, e)
 		}
 	}
-	sortRelated(out)
-	return out
+	slices.SortFunc(keep, byStartDate)
+	return mapEntries(keep, newRelatedTitle)
 }
 
-func relatedTitle(e *catalogue.Entry) (RelatedTitle, bool) {
-	switch e.Subtype {
-	case catalogue.SubtypeMovie, catalogue.SubtypeSpecial, catalogue.SubtypeOVA:
-	default:
-		return RelatedTitle{}, false
-	}
+func newRelatedTitle(e *catalogue.Entry) RelatedTitle {
 	return RelatedTitle{
 		ID:        e.ID,
 		Name:      e.Name,
 		StartDate: e.StartDate,
 		CoverURL:  e.CoverURL,
-		Movie:     isMovie(e),
-	}, true
-}
-
-func isSeasonal(e *catalogue.Entry) bool {
-	return e.Subtype == catalogue.SubtypeTV || e.Subtype == catalogue.SubtypeONA
-}
-
-// isMovie reports whether e is watched in one go: a movie, or a special or
-// OVA with a single episode.
-func isMovie(e *catalogue.Entry) bool {
-	switch e.Subtype {
-	case catalogue.SubtypeMovie:
-		return true
-	case catalogue.SubtypeSpecial, catalogue.SubtypeOVA:
-		return e.EpisodeCount == 1
+		Movie:     formOf(e) == movie,
 	}
-	return false
 }
 
-func season(e *catalogue.Entry) Season {
+func newSeason(e *catalogue.Entry) Season {
 	return Season{
 		ID:        e.ID,
 		Name:      e.Name,
 		StartDate: e.StartDate,
 		CoverURL:  e.CoverURL,
-		Episodes:  episodes(e),
+		Episodes:  episodesOf(e),
 		Streaming: e.Streaming,
 	}
 }
 
-// episodes numbers a Season's Episodes 1..N, where N is the larger of the
-// entry's episode count and the highest Episode Kitsu has a title or air
-// date for. Kitsu also lists blank placeholders for Episodes that haven't
-// aired (and for announced Seasons with no count); those beyond N are left
-// out.
-func episodes(e *catalogue.Entry) []Episode {
+// episodesOf numbers an entry's Episodes 1..N, where N is the larger of its
+// episode count and the last Episode Kitsu has a title or air date for.
+// Placeholders past N are left out.
+func episodesOf(e *catalogue.Entry) []Episode {
 	known := map[int]catalogue.Episode{}
-	n := e.EpisodeCount
+	last := e.EpisodeCount
 	for _, ep := range e.Episodes {
-		if ep.Number < 1 || (ep.Title == "" && ep.AirDate == "") {
-			continue
-		}
-		if _, dup := known[ep.Number]; !dup {
+		if !ep.Placeholder() {
 			known[ep.Number] = ep
+			last = max(last, ep.Number)
 		}
-		n = max(n, ep.Number)
 	}
-	if n == 0 {
+	if last == 0 {
 		return nil
 	}
-	out := make([]Episode, n)
-	for i := range out {
-		k := known[i+1]
-		out[i] = Episode{Number: i + 1, Title: k.Title, AirDate: k.AirDate}
+
+	episodes := make([]Episode, last)
+	for i := range episodes {
+		n := i + 1
+		episodes[i] = Episode{Number: n, Title: known[n].Title, AirDate: known[n].AirDate}
+	}
+	return episodes
+}
+
+// byStartDate orders entries by start date, unknown dates last, then by id.
+func byStartDate(a, b *catalogue.Entry) int {
+	switch {
+	case a.StartDate == b.StartDate:
+		return cmp.Compare(a.ID, b.ID)
+	case a.StartDate == "":
+		return 1
+	case b.StartDate == "":
+		return -1
+	default:
+		return cmp.Compare(a.StartDate, b.StartDate)
+	}
+}
+
+// mapEntries applies f to each entry; it returns nil for no entries.
+func mapEntries[T any](entries []*catalogue.Entry, f func(*catalogue.Entry) T) []T {
+	if len(entries) == 0 {
+		return nil
+	}
+	out := make([]T, len(entries))
+	for i, e := range entries {
+		out[i] = f(e)
 	}
 	return out
-}
-
-// byStartDate orders by start date, unknown dates last, then by id.
-func byStartDate(aDate, aID, bDate, bID string) bool {
-	if aDate != bDate {
-		if aDate == "" || bDate == "" {
-			return bDate == ""
-		}
-		return aDate < bDate
-	}
-	return aID < bID
-}
-
-func sortSeasons(s []Season) {
-	sort.SliceStable(s, func(i, j int) bool {
-		return byStartDate(s[i].StartDate, s[i].ID, s[j].StartDate, s[j].ID)
-	})
-}
-
-func sortRelated(r []RelatedTitle) {
-	sort.SliceStable(r, func(i, j int) bool {
-		return byStartDate(r[i].StartDate, r[i].ID, r[j].StartDate, r[j].ID)
-	})
 }

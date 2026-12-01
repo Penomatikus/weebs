@@ -4,11 +4,14 @@
 package kitsu
 
 import (
+	"cmp"
 	"context"
 	"encoding/json"
 	"fmt"
+	"maps"
 	"net/http"
 	"net/url"
+	"slices"
 	"strings"
 
 	"github.com/Penomatikus/weebs/internal/catalogue"
@@ -17,13 +20,20 @@ import (
 // DefaultBaseURL is Kitsu's public API.
 const DefaultBaseURL = "https://kitsu.app/api/edge"
 
+// pageLimit is the largest page size Kitsu allows.
+const pageLimit = "20"
+
+// animeFields are the anime attributes every request asks for.
+const animeFields = "canonicalTitle,subtype,episodeCount,startDate,status,posterImage"
+
 // Client talks to the Kitsu API.
 type Client struct {
 	http    *http.Client
 	baseURL string
 }
 
-// New returns a Client for baseURL (usually DefaultBaseURL).
+// New returns a Client that sends requests with httpClient to baseURL
+// (usually DefaultBaseURL).
 func New(httpClient *http.Client, baseURL string) *Client {
 	return &Client{http: httpClient, baseURL: strings.TrimSuffix(baseURL, "/")}
 }
@@ -34,69 +44,84 @@ func New(httpClient *http.Client, baseURL string) *Client {
 // entry directly related to the chain. The selected entry and the chain's
 // TV and ONA entries are Detailed: their Episodes and streaming links are
 // fetched too.
+//
+// The chain comes first in the result, in the order it was walked from the
+// selected entry, followed by the related entries ordered by id.
 func (c *Client) FetchGraph(ctx context.Context, id string) ([]catalogue.Entry, error) {
-	entries := map[string]*catalogue.Entry{}
-
 	selected, err := c.fetchEntry(ctx, id)
 	if err != nil {
 		return nil, err
 	}
-	entries[id] = selected
-
-	var order []string // chain entries in the order they were found
-	queue := []string{id}
-	seen := map[string]bool{id: true}
-	for len(queue) > 0 {
-		cur := queue[0]
-		queue = queue[1:]
-		order = append(order, cur)
-
-		rels, neighbours, err := c.fetchRelations(ctx, cur)
-		if err != nil {
-			return nil, err
-		}
-		entries[cur].Relations = rels
-		for nid, n := range neighbours {
-			if _, ok := entries[nid]; !ok {
-				entries[nid] = n
-			}
-		}
-		for _, r := range rels {
-			if (r.Role == catalogue.RoleSequel || r.Role == catalogue.RolePrequel) && !seen[r.ID] {
-				seen[r.ID] = true
-				queue = append(queue, r.ID)
+	chain, neighbours, err := c.walkChain(ctx, selected)
+	if err != nil {
+		return nil, err
+	}
+	for _, e := range chain {
+		if e == selected || e.Subtype == catalogue.SubtypeTV || e.Subtype == catalogue.SubtypeONA {
+			if err := c.fetchDetails(ctx, e); err != nil {
+				return nil, err
 			}
 		}
 	}
 
-	for _, cid := range order {
-		e := entries[cid]
-		if cid != id && e.Subtype != catalogue.SubtypeTV && e.Subtype != catalogue.SubtypeONA {
-			continue
-		}
-		if e.Episodes, err = c.fetchEpisodes(ctx, cid); err != nil {
-			return nil, err
-		}
-		if e.Streaming, err = c.fetchStreaming(ctx, cid); err != nil {
-			return nil, err
-		}
-		e.Detailed = true
+	out := make([]catalogue.Entry, 0, len(chain)+len(neighbours))
+	for _, e := range chain {
+		out = append(out, *e)
 	}
-
-	out := make([]catalogue.Entry, 0, len(entries))
-	for _, cid := range order {
-		out = append(out, *entries[cid])
-	}
-	for eid, e := range entries {
-		if !seen[eid] {
-			out = append(out, *e)
-		}
+	for _, nid := range slices.Sorted(maps.Keys(neighbours)) {
+		out = append(out, *neighbours[nid])
 	}
 	return out, nil
 }
 
-const animeFields = "canonicalTitle,subtype,episodeCount,startDate,status,posterImage"
+// walkChain follows sequel and prequel relations from start, filling in the
+// Relations of every chain entry. It returns the chain in the order walked
+// and, by id, the entries related to the chain that are not on it.
+func (c *Client) walkChain(ctx context.Context, start *catalogue.Entry) ([]*catalogue.Entry, map[string]*catalogue.Entry, error) {
+	chain := []*catalogue.Entry{start}
+	onChain := map[string]bool{start.ID: true}
+	neighbours := map[string]*catalogue.Entry{}
 
+	for i := 0; i < len(chain); i++ {
+		cur := chain[i]
+		rels, related, err := c.fetchRelations(ctx, cur.ID)
+		if err != nil {
+			return nil, nil, err
+		}
+		cur.Relations = rels
+		for rid, r := range related {
+			if _, known := neighbours[rid]; !known && !onChain[rid] {
+				neighbours[rid] = r
+			}
+		}
+		for _, r := range rels {
+			next, ok := neighbours[r.ID]
+			if ok && (r.Role == catalogue.RoleSequel || r.Role == catalogue.RolePrequel) {
+				onChain[r.ID] = true
+				chain = append(chain, next)
+				delete(neighbours, r.ID)
+			}
+		}
+	}
+	return chain, neighbours, nil
+}
+
+// fetchDetails fills in e's Episodes and streaming links and marks it
+// Detailed.
+func (c *Client) fetchDetails(ctx context.Context, e *catalogue.Entry) error {
+	var err error
+	if e.Episodes, err = c.fetchEpisodes(ctx, e.ID); err != nil {
+		return err
+	}
+	if e.Streaming, err = c.fetchStreaming(ctx, e.ID); err != nil {
+		return err
+	}
+	e.Detailed = true
+	return nil
+}
+
+// animeAttributes are the attributes of a Kitsu anime resource that weebs
+// reads.
 type animeAttributes struct {
 	CanonicalTitle string  `json:"canonicalTitle"`
 	Subtype        string  `json:"subtype"`
@@ -123,10 +148,7 @@ func (a animeAttributes) entry(id string) *catalogue.Entry {
 		e.StartDate = *a.StartDate
 	}
 	if a.PosterImage != nil {
-		e.CoverURL = a.PosterImage.Large
-		if e.CoverURL == "" {
-			e.CoverURL = a.PosterImage.Original
-		}
+		e.CoverURL = cmp.Or(a.PosterImage.Large, a.PosterImage.Original)
 	}
 	return e
 }
@@ -136,7 +158,7 @@ func (c *Client) fetchEntry(ctx context.Context, id string) (*catalogue.Entry, e
 		Data resource `json:"data"`
 	}
 	q := url.Values{"fields[anime]": {animeFields}}
-	if err := c.get(ctx, c.baseURL+"/anime/"+url.PathEscape(id)+"?"+q.Encode(), &doc); err != nil {
+	if err := c.get(ctx, c.animeURL(id, "", q), &doc); err != nil {
 		return nil, err
 	}
 	var a animeAttributes
@@ -146,19 +168,19 @@ func (c *Client) fetchEntry(ctx context.Context, id string) (*catalogue.Entry, e
 	return a.entry(id), nil
 }
 
-// fetchRelations returns the anime relations of entry id and a summary entry
-// for each related anime. Relations to manga are dropped.
+// fetchRelations returns the anime relations of entry id and, by id, a
+// summary entry for each related anime. Relations to manga are dropped.
 func (c *Client) fetchRelations(ctx context.Context, id string) ([]catalogue.Relation, map[string]*catalogue.Entry, error) {
 	q := url.Values{
 		"include":                    {"destination"},
-		"page[limit]":                {"20"},
+		"page[limit]":                {pageLimit},
 		"fields[anime]":              {animeFields},
 		"fields[manga]":              {"canonicalTitle"},
 		"fields[mediaRelationships]": {"role,destination"},
 	}
 	var rels []catalogue.Relation
-	neighbours := map[string]*catalogue.Entry{}
-	err := c.eachPage(ctx, c.baseURL+"/anime/"+url.PathEscape(id)+"/media-relationships?"+q.Encode(), func(p page) error {
+	related := map[string]*catalogue.Entry{}
+	err := c.eachPage(ctx, c.animeURL(id, "media-relationships", q), func(p page) error {
 		for _, inc := range p.Included {
 			if inc.Type != "anime" {
 				continue
@@ -167,40 +189,41 @@ func (c *Client) fetchRelations(ctx context.Context, id string) ([]catalogue.Rel
 			if err := json.Unmarshal(inc.Attributes, &a); err != nil {
 				return fmt.Errorf("anime %s: %w", inc.ID, err)
 			}
-			neighbours[inc.ID] = a.entry(inc.ID)
+			related[inc.ID] = a.entry(inc.ID)
 		}
 		for _, r := range p.Data {
-			var attrs struct {
+			var a struct {
 				Role string `json:"role"`
 			}
-			if err := json.Unmarshal(r.Attributes, &attrs); err != nil {
+			if err := json.Unmarshal(r.Attributes, &a); err != nil {
 				return err
 			}
 			dest, err := r.relationship("destination")
 			if err != nil {
 				return err
 			}
-			if dest.Type != "anime" {
-				continue
+			if dest.Type == "anime" {
+				rels = append(rels, catalogue.Relation{Role: catalogue.Role(a.Role), ID: dest.ID})
 			}
-			rels = append(rels, catalogue.Relation{Role: catalogue.Role(attrs.Role), ID: dest.ID})
 		}
 		return nil
 	})
 	if err != nil {
 		return nil, nil, fmt.Errorf("kitsu: relations of %s: %w", id, err)
 	}
-	return rels, neighbours, nil
+	return rels, related, nil
 }
 
+// fetchEpisodes returns the episodes Kitsu lists for entry id, ordered by
+// number. Episodes without a positive number are dropped.
 func (c *Client) fetchEpisodes(ctx context.Context, id string) ([]catalogue.Episode, error) {
 	q := url.Values{
-		"page[limit]":      {"20"},
+		"page[limit]":      {pageLimit},
 		"sort":             {"number"},
 		"fields[episodes]": {"number,canonicalTitle,airdate"},
 	}
 	var eps []catalogue.Episode
-	err := c.eachPage(ctx, c.baseURL+"/anime/"+url.PathEscape(id)+"/episodes?"+q.Encode(), func(p page) error {
+	err := c.eachPage(ctx, c.animeURL(id, "episodes", q), func(p page) error {
 		for _, r := range p.Data {
 			var a struct {
 				Number         *int    `json:"number"`
@@ -230,11 +253,12 @@ func (c *Client) fetchEpisodes(ctx context.Context, id string) ([]catalogue.Epis
 	return eps, nil
 }
 
+// fetchStreaming returns where entry id can be watched.
 func (c *Client) fetchStreaming(ctx context.Context, id string) ([]catalogue.StreamingLink, error) {
-	q := url.Values{"include": {"streamer"}, "page[limit]": {"20"}}
+	q := url.Values{"include": {"streamer"}, "page[limit]": {pageLimit}}
 	var links []catalogue.StreamingLink
-	err := c.eachPage(ctx, c.baseURL+"/anime/"+url.PathEscape(id)+"/streaming-links?"+q.Encode(), func(p page) error {
-		sites := map[string]string{}
+	err := c.eachPage(ctx, c.animeURL(id, "streaming-links", q), func(p page) error {
+		sites := map[string]string{} // streamer id -> site name
 		for _, inc := range p.Included {
 			var a struct {
 				SiteName string `json:"siteName"`
@@ -265,8 +289,19 @@ func (c *Client) fetchStreaming(ctx context.Context, id string) ([]catalogue.Str
 	return links, nil
 }
 
+// animeURL is the URL of anime id, or of its sub-resource when sub is set,
+// with query q.
+func (c *Client) animeURL(id, sub string, q url.Values) string {
+	u := c.baseURL + "/anime/" + url.PathEscape(id)
+	if sub != "" {
+		u += "/" + sub
+	}
+	return u + "?" + q.Encode()
+}
+
 // JSON:API plumbing.
 
+// resource is one JSON:API resource object.
 type resource struct {
 	ID            string          `json:"id"`
 	Type          string          `json:"type"`
@@ -276,11 +311,14 @@ type resource struct {
 	} `json:"relationships"`
 }
 
+// identifier is a JSON:API resource identifier.
 type identifier struct {
 	ID   string `json:"id"`
 	Type string `json:"type"`
 }
 
+// relationship returns the resource that r's to-one relationship name points
+// at.
 func (r resource) relationship(name string) (identifier, error) {
 	rel, ok := r.Relationships[name]
 	if !ok || rel.Data == nil {
@@ -289,6 +327,7 @@ func (r resource) relationship(name string) (identifier, error) {
 	return *rel.Data, nil
 }
 
+// page is one page of a JSON:API collection.
 type page struct {
 	Data     []resource `json:"data"`
 	Included []resource `json:"included"`
@@ -297,6 +336,8 @@ type page struct {
 	} `json:"links"`
 }
 
+// eachPage calls fn with every page of the collection at u, following next
+// links.
 func (c *Client) eachPage(ctx context.Context, u string, fn func(page) error) error {
 	for u != "" {
 		var p page
@@ -311,6 +352,7 @@ func (c *Client) eachPage(ctx context.Context, u string, fn func(page) error) er
 	return nil
 }
 
+// get decodes the JSON:API document at u into v.
 func (c *Client) get(ctx context.Context, u string, v any) error {
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, u, nil)
 	if err != nil {

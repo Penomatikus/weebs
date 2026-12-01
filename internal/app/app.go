@@ -14,7 +14,9 @@ import (
 
 // Deps are what the App API needs from the outside world.
 type Deps struct {
-	DB    *pgxpool.Pool
+	// DB is the Postgres pool holding weebs' own data.
+	DB *pgxpool.Pool
+	// Clock tells the App the current time.
 	Clock clock.Clock
 }
 
