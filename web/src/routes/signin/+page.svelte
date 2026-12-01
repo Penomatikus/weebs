@@ -65,6 +65,7 @@
 	section {
 		position: relative;
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		place-items: center;
 		min-height: 70dvh;
 	}
@@ -143,5 +144,10 @@
 	.btn {
 		margin-top: 0.5rem;
 		padding: 0.8rem;
+	}
+	@media (max-width: 24rem) {
+		.card {
+			padding: 1.75rem 1.25rem 1.5rem;
+		}
 	}
 </style>

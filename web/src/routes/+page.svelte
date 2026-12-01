@@ -78,29 +78,17 @@
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		justify-items: center;
+		/* The glow around the search bar must not widen the page on phones. */
+		overflow-x: clip;
 		gap: 0.75rem;
 		align-content: center;
 		min-height: 55dvh;
 		padding: 3rem 0;
 		text-align: center;
 	}
-	.hero::before {
-		content: '';
-		position: absolute;
-		inset: 0 10% auto;
-		height: 18rem;
-		z-index: -1;
-		background:
-			radial-gradient(closest-side, rgb(109 74 255 / 0.22), transparent),
-			radial-gradient(closest-side at 70% 40%, rgb(255 79 154 / 0.16), transparent);
-		filter: blur(30px);
-	}
 	.hero.compact {
 		min-height: 0;
 		padding: 0.5rem 0 1.5rem;
-	}
-	.hero.compact::before {
-		display: none;
 	}
 	h1 {
 		margin: 0;
@@ -133,6 +121,18 @@
 		transition:
 			border-color 0.15s,
 			box-shadow 0.15s;
+	}
+	/* A soft violet and pink glow around the search bar, on the start page only. */
+	.hero:not(.compact) form::before {
+		content: '';
+		position: absolute;
+		inset: -3.5rem -12%;
+		z-index: -1;
+		background:
+			radial-gradient(closest-side at 35% 50%, rgb(109 74 255 / 0.3), transparent),
+			radial-gradient(closest-side at 65% 50%, rgb(255 79 154 / 0.22), transparent);
+		filter: blur(30px);
+		pointer-events: none;
 	}
 	form:focus-within {
 		border-color: var(--accent);
@@ -185,8 +185,8 @@
 		padding: 0;
 		margin: 0;
 		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr));
-		gap: 1.75rem 1.25rem;
+		grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+		gap: 2.25rem 1.5rem;
 	}
 	.grid li {
 		animation: rise 0.4s var(--ease) both;
@@ -200,12 +200,12 @@
 	}
 	.grid a {
 		display: grid;
-		gap: 0.2rem;
+		gap: 0.3rem;
 		color: inherit;
 	}
 	.poster {
 		position: relative;
-		margin-bottom: 0.5rem;
+		margin-bottom: 0.6rem;
 		border-radius: var(--radius);
 		overflow: hidden;
 		background: var(--surface-2);
@@ -226,47 +226,54 @@
 		place-items: center;
 		background: var(--gradient);
 		color: rgb(255 255 255 / 0.85);
-		font-size: 3rem;
+		font-size: 4rem;
 		font-weight: 800;
 	}
 	.badge {
 		position: absolute;
-		left: 0.5rem;
-		bottom: 0.5rem;
-		padding: 0.2rem 0.55rem;
+		left: 0.7rem;
+		bottom: 0.7rem;
+		padding: 0.3rem 0.75rem;
 		border-radius: 999px;
 		background: rgb(10 10 16 / 0.65);
 		backdrop-filter: blur(8px);
 		-webkit-backdrop-filter: blur(8px);
 		color: #fff;
-		font-size: 0.75rem;
+		font-size: 0.85rem;
 		font-weight: 600;
 	}
-	.grid a:hover .poster {
-		transform: translateY(-4px);
-		box-shadow: var(--shadow-lg);
+	@media (hover: hover) {
+		.grid a:hover .poster {
+			transform: translateY(-4px);
+			box-shadow: var(--shadow-lg);
+		}
 	}
-	.grid a:hover img {
-		transform: scale(1.04);
+	@media (hover: hover) {
+		.grid a:hover img {
+			transform: scale(1.04);
+		}
 	}
 	.name {
-		font-weight: 600;
+		font-size: 1.125rem;
+		font-weight: 650;
 		line-height: 1.3;
 		display: -webkit-box;
-		-webkit-line-clamp: 2;
-		line-clamp: 2;
+		-webkit-line-clamp: 3;
+		line-clamp: 3;
 		-webkit-box-orient: vertical;
 		overflow: hidden;
 	}
-	.grid a:hover .name {
-		color: var(--accent);
+	@media (hover: hover) {
+		.grid a:hover .name {
+			color: var(--accent);
+		}
 	}
 	.meta {
 		display: flex;
 		gap: 0.4rem;
 		min-width: 0;
 		color: var(--muted);
-		font-size: 0.85rem;
+		font-size: 0.95rem;
 	}
 	.meta span + span::before {
 		content: '·';
@@ -282,8 +289,21 @@
 			padding: 2.5rem 0 2rem;
 		}
 		.grid {
-			grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
-			gap: 1.25rem 0.9rem;
+			/* Two per row on every phone, even 320 px ones. */
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: 1.75rem 0.9rem;
+		}
+		.name {
+			font-size: 1rem;
+		}
+		.meta {
+			font-size: 0.85rem;
+		}
+		.badge {
+			left: 0.5rem;
+			bottom: 0.5rem;
+			padding: 0.25rem 0.6rem;
+			font-size: 0.8rem;
 		}
 	}
 </style>

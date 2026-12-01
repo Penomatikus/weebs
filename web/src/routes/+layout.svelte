@@ -107,6 +107,7 @@
 	.brand {
 		display: flex;
 		align-items: center;
+		min-height: 2.75rem;
 		gap: 0.55rem;
 		color: var(--fg);
 		font-weight: 800;
@@ -187,9 +188,14 @@
 		border-top: 1px solid var(--line);
 		color: var(--muted);
 		font-size: 0.75rem;
+		text-align: center;
+		text-wrap: balance;
 	}
 	@media (max-width: 40rem) {
 		.name {
+			display: none;
+		}
+		.bar:has(.quick) .avatar {
 			display: none;
 		}
 		.bar:has(.quick) .brand span {

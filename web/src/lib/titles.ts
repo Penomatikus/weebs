@@ -84,25 +84,3 @@ export function episodeLabel(e: Episode): string {
 export function year(date?: string): string {
 	return date?.slice(0, 4) ?? '';
 }
-
-/** Loads the cover art of the most popular anime, for the start page's background. */
-export async function getShowcase(f: typeof fetch = fetch): Promise<string[]> {
-	const { covers } = await api<{ covers: string[] }>('/showcase', undefined, f);
-	return covers;
-}
-
-/**
- * Deals covers into `n` columns, round-robin, so neighbouring columns don't
- * start with the same anime. Each column repeats the covers until it has at
- * least `min`, so short lists still fill the screen.
- */
-export function showcaseColumns(covers: string[], n: number, min: number): string[][] {
-	if (covers.length === 0) {
-		return [];
-	}
-	const columns: string[][] = Array.from({ length: n }, () => []);
-	for (let i = 0; columns.some((c) => c.length < min); i++) {
-		columns[i % n].push(covers[i % covers.length]);
-	}
-	return columns;
-}

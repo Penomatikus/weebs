@@ -41,3 +41,14 @@ export function errorMessage(err: unknown): string {
 	}
 	return 'Etwas ist schiefgelaufen. Versuch es noch einmal.';
 }
+
+/**
+ * When a Movie comes out: "Erschienen am 16.10.2020", "Erscheint am …" for a
+ * date after `today`, or "Erscheinungsdatum unbekannt". Dates are YYYY-MM-DD.
+ */
+export function releaseLabel(date: string | undefined, today: string): string {
+	if (!date) {
+		return 'Erscheinungsdatum unbekannt';
+	}
+	return `${date > today ? 'Erscheint' : 'Erschienen'} am ${formatDate(date)}`;
+}

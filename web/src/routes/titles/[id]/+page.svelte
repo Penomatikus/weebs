@@ -1,12 +1,14 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import { episodesLabel, formatDate, seasonsLabel } from '#lib/de.ts';
+	import { episodesLabel, formatDate, releaseLabel, seasonsLabel } from '#lib/de.ts';
 	import { episodeLabel, year, type Season, type StreamingLink } from '#lib/titles.ts';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
 	let title = $derived(data.title);
 	let episodeCount = $derived(title.seasons.reduce((n, s) => n + s.episodes.length, 0));
+	/** Today as YYYY-MM-DD, to tell released Movies from upcoming ones. */
+	const today = new Date().toISOString().slice(0, 10);
 
 	/** "12 Folgen · ab 29.09.2023" for a Season that has Episodes. */
 	function seasonMeta(season: Season): string {
@@ -23,7 +25,9 @@
 </svelte:head>
 
 {#snippet streaming(links: StreamingLink[])}
-	{#if links.length > 0}
+	{#if links.length === 0}
+		<p class="nostream">Kein Streaming-Angebot bekannt</p>
+	{:else}
 		<div class="streaming">
 			<span class="label">Ansehen auf</span>
 			{#each links as l (l.url)}
@@ -63,10 +67,30 @@
 						{#if year(title.startDate)}<span class="chip">seit {year(title.startDate)}</span>{/if}
 					{/if}
 				</div>
-				{@render streaming(title.streaming)}
 			</div>
 		</div>
 	</header>
+
+	{#if title.movie}
+		<section>
+			<h2>Film</h2>
+			<div class="season">
+				<div class="season-head">
+					{#if title.coverUrl}
+						<img class="thumb" src={title.coverUrl} alt="" loading="lazy" />
+					{:else}
+						<div class="thumb nocover">{title.name.slice(0, 1)}</div>
+					{/if}
+					<div class="season-info">
+						<span class="eyebrow">Film</span>
+						<h3>{title.name}</h3>
+						<p class="meta">{releaseLabel(title.startDate, today)}</p>
+						{@render streaming(title.streaming)}
+					</div>
+				</div>
+			</div>
+		</section>
+	{/if}
 
 	{#if title.seasons.length > 0}
 		<section>
@@ -238,9 +262,17 @@
 			border-color 0.15s,
 			color 0.15s;
 	}
-	.site:hover {
-		border-color: var(--accent);
-		color: var(--accent);
+	.nostream {
+		margin: 0;
+		color: var(--muted);
+		font-size: 0.85rem;
+		font-style: italic;
+	}
+	@media (hover: hover) {
+		.site:hover {
+			border-color: var(--accent);
+			color: var(--accent);
+		}
 	}
 	.site svg {
 		width: 0.9rem;
@@ -338,9 +370,11 @@
 	summary::-webkit-details-marker {
 		display: none;
 	}
-	summary:hover {
-		background: var(--accent-soft);
-		color: var(--accent);
+	@media (hover: hover) {
+		summary:hover {
+			background: var(--accent-soft);
+			color: var(--accent);
+		}
 	}
 	summary svg {
 		width: 1rem;
@@ -420,23 +454,37 @@
 			transform 0.25s var(--ease),
 			box-shadow 0.25s var(--ease);
 	}
-	.related a:hover img,
-	.related a:hover .nocover {
-		transform: translateY(-3px);
-		box-shadow: var(--shadow);
+	@media (hover: hover) {
+		.related a:hover img,
+		.related a:hover .nocover {
+			transform: translateY(-3px);
+			box-shadow: var(--shadow);
+		}
 	}
 	.related .name {
 		font-weight: 600;
 		font-size: 0.9rem;
 		line-height: 1.3;
 	}
-	.related a:hover .name {
-		color: var(--accent);
+	@media (hover: hover) {
+		.related a:hover .name {
+			color: var(--accent);
+		}
 	}
 	.related .meta {
 		font-size: 0.8rem;
 	}
+	@media (pointer: coarse) {
+		.site,
+		summary {
+			min-height: 2.5rem;
+		}
+	}
 	@media (max-width: 40rem) {
+		/* Phones scroll the page, not a box inside it. */
+		.episodes {
+			max-height: none;
+		}
 		.hero-body {
 			flex-direction: column;
 			align-items: flex-start;

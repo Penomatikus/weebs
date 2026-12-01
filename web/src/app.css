@@ -133,9 +133,11 @@ input {
 		box-shadow 0.15s var(--ease),
 		opacity 0.15s;
 }
-.btn:hover {
-	transform: translateY(-1px);
-	box-shadow: 0 12px 24px -8px var(--accent);
+@media (hover: hover) {
+	.btn:hover {
+		transform: translateY(-1px);
+		box-shadow: 0 12px 24px -8px var(--accent);
+	}
 }
 .btn:active {
 	transform: translateY(0);
@@ -151,9 +153,11 @@ input {
 	box-shadow: none;
 	border: 1px solid var(--line);
 }
-.btn-ghost:hover {
-	background: var(--surface-2);
-	box-shadow: none;
+@media (hover: hover) {
+	.btn-ghost:hover {
+		background: var(--surface-2);
+		box-shadow: none;
+	}
 }
 
 /* Small rounded labels such as "Film" or "3 Staffeln". */
@@ -172,6 +176,13 @@ input {
 .chip-accent {
 	background: var(--accent-soft);
 	color: var(--accent);
+}
+
+/* Touch screens get targets of at least 44 px for buttons, 40 px for smaller links. */
+@media (pointer: coarse) {
+	.btn {
+		min-height: 2.75rem;
+	}
 }
 
 .sr-only {

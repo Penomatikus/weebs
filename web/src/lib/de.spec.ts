@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { ApiError } from './api';
-import { episodesLabel, errorMessage, formatDate, seasonsLabel } from './de';
+import { episodesLabel, errorMessage, formatDate, releaseLabel, seasonsLabel } from './de';
 
 describe('formatDate', () => {
 	it('formats dates the German way', () => {
@@ -35,5 +35,23 @@ describe('errorMessage', () => {
 		expect(errorMessage(new Error('boom'))).toBe(
 			'Etwas ist schiefgelaufen. Versuch es noch einmal.'
 		);
+	});
+});
+
+describe('releaseLabel', () => {
+	it('says when a Movie came out', () => {
+		expect(releaseLabel('2020-10-16', '2026-12-01')).toBe('Erschienen am 16.10.2020');
+	});
+
+	it('says when an upcoming Movie comes out', () => {
+		expect(releaseLabel('2027-03-05', '2026-12-01')).toBe('Erscheint am 05.03.2027');
+	});
+
+	it('counts today as out', () => {
+		expect(releaseLabel('2026-12-01', '2026-12-01')).toBe('Erschienen am 01.12.2026');
+	});
+
+	it('admits an unknown date', () => {
+		expect(releaseLabel(undefined, '2026-12-01')).toBe('Erscheinungsdatum unbekannt');
 	});
 });
