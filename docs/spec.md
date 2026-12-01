@@ -40,11 +40,13 @@ weebs is a non-commercial hobby project for a small group of friends: no ads, no
 
 When a Title is first added to an Entry, weebs loads it from Kitsu, fills gaps (mainly Episode titles) from TMDB, and saves its own copy. Kitsu lists one entry per season and links them with typed relations; weebs assembles a Title from them as follows:
 
-- Follow the sequel/prequel relations from the selected entry to find the Title's main chain.
-- A **Season** is an episodic entry on that chain: format TV, TV_SHORT or ONA. Separately listed parts of a split season (e.g. *Attack on Titan* Final Season Part 1 and Part 2) are separate Seasons.
-- Recaps and recuts (summary and alternative relations) are ignored. Where the chain forks between a Movie and a recut of it (e.g. *Mugen Train*), follow the Movie and drop the recut.
-- Movies, specials and OVAs connected to the chain become **Related Titles**: a one-episode special is treated as a Movie, a multi-episode OVA as a Title with a single Season.
-- Episodes are numbered from 1 within their Season. When neither source has an Episode's title, it is shown by number (E1, E2, ...).
+- Kitsu's entry subtypes are TV, ONA, OVA, movie, special and music.
+- What the selected entry is decides the kind of Title: a TV or ONA entry gives a Title with Seasons; a movie, or a one-episode special or OVA, gives a Movie; a multi-episode special or OVA gives a Title with a single Season (itself). A music video is not a Title.
+- For a TV or ONA entry, follow the sequel/prequel relations from it to find the Title's chain. The chain can pass through movies and specials (e.g. *Demon Slayer* Season 1 → *Mugen Train* movie → Entertainment District arc), so it is followed through them. Selecting any Season of a Title gives the same Title, known by its first Season.
+- A **Season** is a TV or ONA entry on the chain, ordered by start date. Separately listed parts of a split season (e.g. *Attack on Titan* Final Season Part 1 and Part 2) are separate Seasons. Announced Seasons (e.g. *Dandadan* Season 3) are included, with no Episodes until Kitsu lists some.
+- Recuts are dropped: a chain entry that is an alternative version of another chain entry that started earlier. This keeps the *Mugen Train* movie and drops its later 7-episode TV recut.
+- **Related Titles** are the movies, specials and OVAs on the chain (e.g. *Attack on Titan*'s one-episode "Final Chapters" specials) or linked to it as a side story, spinoff or "other", ordered by start date. Each is a Movie if it is a movie or has one episode, otherwise a Title with a single Season. Recaps (summary), alternative versions and settings, character crossovers (mostly adverts), music videos and TV or ONA series off the chain (e.g. *Attack on Titan: Junior High*) are not Related Titles.
+- Episodes are numbered from 1 within their Season, up to the larger of Kitsu's episode count and the last Episode Kitsu has a title or air date for. Kitsu also lists blank placeholders for Episodes that haven't aired, sometimes hundreds (e.g. *One Piece*); those are left out. When neither source has an Episode's title, it is shown by number (E1, E2, ...).
 - Filling gaps from TMDB means mapping Kitsu's Seasons onto TMDB's differently split seasons (e.g. *Frieren* Season 2 Episode 1 is TMDB S1 E29).
 
 ## Refresh
