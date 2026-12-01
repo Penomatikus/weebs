@@ -287,15 +287,18 @@
     "streaming": [
       {
         "site": "Netflix",
-        "url": "https://www.themoviedb.org/tv/209867-zang-song-nofuriren/watch?locale=DE"
+        "url": "https://www.themoviedb.org/tv/209867-zang-song-nofuriren/watch?locale=DE",
+        "logoUrl": "https://image.tmdb.org/t/p/w92/rK1KljqmbvO9HQa1PBFLILWah72.png"
       },
       {
         "site": "Crunchyroll",
-        "url": "https://www.themoviedb.org/tv/209867-zang-song-nofuriren/watch?locale=DE"
+        "url": "https://www.themoviedb.org/tv/209867-zang-song-nofuriren/watch?locale=DE",
+        "logoUrl": "https://image.tmdb.org/t/p/w92/uFL3c4Cq8M6WoLymlC5Y8bmGytV.png"
       },
       {
         "site": "Joyn",
-        "url": "https://www.themoviedb.org/tv/209867-zang-song-nofuriren/watch?locale=DE"
+        "url": "https://www.themoviedb.org/tv/209867-zang-song-nofuriren/watch?locale=DE",
+        "logoUrl": "https://image.tmdb.org/t/p/w92/fXtgvU410LTT6NjQ4ERdUzoUHQC.png"
       }
     ]
   }

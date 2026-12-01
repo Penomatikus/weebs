@@ -34,6 +34,7 @@ type App struct {
 	secondary SecondaryCatalogue
 	showcase  showcase
 	names     nameIndex
+	logos     logoCache
 }
 
 // New returns an App using deps.

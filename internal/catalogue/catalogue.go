@@ -124,6 +124,8 @@ type StreamingLink struct {
 	Site string `json:"site"`
 	// URL is the entry's page on that service.
 	URL string `json:"url"`
+	// LogoURL is the service's logo; empty when unknown.
+	LogoURL string `json:"logoUrl,omitempty"`
 }
 
 // Show is an anime as TMDB lists it, in German: a TV show, or a movie (which

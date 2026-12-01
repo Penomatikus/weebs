@@ -189,27 +189,33 @@
     "streaming": [
       {
         "site": "Netflix",
-        "url": "https://www.themoviedb.org/tv/240411-dandadan/watch?locale=DE"
+        "url": "https://www.themoviedb.org/tv/240411-dandadan/watch?locale=DE",
+        "logoUrl": "https://image.tmdb.org/t/p/w92/rK1KljqmbvO9HQa1PBFLILWah72.png"
       },
       {
         "site": "Amazon Prime Video",
-        "url": "https://www.themoviedb.org/tv/240411-dandadan/watch?locale=DE"
+        "url": "https://www.themoviedb.org/tv/240411-dandadan/watch?locale=DE",
+        "logoUrl": "https://image.tmdb.org/t/p/w92/gMZdpavHmxFNnLpMHwVxfqeux2g.png"
       },
       {
         "site": "Crunchyroll",
-        "url": "https://www.themoviedb.org/tv/240411-dandadan/watch?locale=DE"
+        "url": "https://www.themoviedb.org/tv/240411-dandadan/watch?locale=DE",
+        "logoUrl": "https://image.tmdb.org/t/p/w92/uFL3c4Cq8M6WoLymlC5Y8bmGytV.png"
       },
       {
         "site": "Aniverse Amazon Channel",
-        "url": "https://www.themoviedb.org/tv/240411-dandadan/watch?locale=DE"
+        "url": "https://www.themoviedb.org/tv/240411-dandadan/watch?locale=DE",
+        "logoUrl": "https://image.tmdb.org/t/p/w92/8grHHOSPOpzOIMPbV1dLXdXl6CS.png"
       },
       {
         "site": "Animation Digital Network",
-        "url": "https://www.themoviedb.org/tv/240411-dandadan/watch?locale=DE"
+        "url": "https://www.themoviedb.org/tv/240411-dandadan/watch?locale=DE",
+        "logoUrl": "https://image.tmdb.org/t/p/w92/lqW5wpRdZQrAPiHv1nZo3j8t4BW.png"
       },
       {
         "site": "Anime Digital Network Amazon Channel",
-        "url": "https://www.themoviedb.org/tv/240411-dandadan/watch?locale=DE"
+        "url": "https://www.themoviedb.org/tv/240411-dandadan/watch?locale=DE",
+        "logoUrl": "https://image.tmdb.org/t/p/w92/xcrhIrntyI8Ljmt8ETGe6AofE8V.png"
       }
     ]
   }

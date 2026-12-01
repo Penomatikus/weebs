@@ -55,12 +55,8 @@
 		{#each soundtrackLinks(name) as l (l.site)}
 			<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- external site -->
 			<a class="site music" href={l.url} target="_blank" rel="noreferrer">
-				<svg viewBox="0 0 24 24" aria-hidden="true">
-					<path d="M9 18V5l11-2v13" /><circle cx="6" cy="18" r="3" /><circle
-						cx="17"
-						cy="16"
-						r="3"
-					/>
+				<svg class="brand" viewBox="0 0 24 24" aria-hidden="true">
+					<path d={l.icon.path} fill="#{l.icon.hex}" />
 				</svg>
 				{l.site}
 			</a>
@@ -77,6 +73,7 @@
 			{#each links as l (`${l.site} ${l.url}`)}
 				<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- external site -->
 				<a class="site" href={l.url} target="_blank" rel="noreferrer">
+					{#if l.logoUrl}<img class="logo" src={l.logoUrl} alt="" loading="lazy" />{/if}
 					{l.site}
 					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
 				</a>
@@ -332,14 +329,21 @@
 		color: inherit;
 		text-decoration: underline;
 	}
+	.site .logo {
+		width: 1.35rem;
+		height: 1.35rem;
+		margin-left: -0.4rem;
+		border-radius: 0.35rem;
+	}
 	.music {
-		padding: 0.3rem 0.75rem 0.3rem 0.6rem;
-		color: var(--muted);
+		padding-right: 0.75rem;
 		font-weight: 500;
 	}
-	.music svg {
-		width: 0.85rem;
-		height: 0.85rem;
+	.site svg.brand {
+		width: 1.1rem;
+		height: 1.1rem;
+		margin-left: -0.2rem;
+		stroke: none;
 	}
 	.nostream {
 		margin: 0;

@@ -354,6 +354,24 @@ func TestSearchLeavesOutSecondaryListingsOfFoundTitlesByName(t *testing.T) {
 	}
 }
 
+func TestTitleHasStreamingServiceLogos(t *testing.T) {
+	a, _, _ := newCatalogueApp()
+
+	// Kitsu's links have no logos; TMDB knows Crunchyroll's.
+	for _, l := range title(t, a, "46474").Seasons[0].Streaming {
+		if l.Site == "Crunchyroll" && !strings.HasPrefix(l.LogoURL, "https://image.tmdb.org/") {
+			t.Errorf("Crunchyroll logo = %q, want TMDB's", l.LogoURL)
+		}
+	}
+
+	withoutTMDB := app.New(app.Deps{Clock: clock.NewFake(time.Now()), Primary: catalogtest.NewKitsu()})
+	for _, l := range title(t, withoutTMDB, "46474").Seasons[0].Streaming {
+		if l.LogoURL != "" {
+			t.Errorf("%s logo = %q without TMDB, want none", l.Site, l.LogoURL)
+		}
+	}
+}
+
 func TestTitleErrors(t *testing.T) {
 	a, kitsu, _ := newCatalogueApp()
 

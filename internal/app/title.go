@@ -25,8 +25,9 @@ type RelatedTitle = titlebuilder.RelatedTitle
 
 // Title returns the Title that the Catalogue entry id belongs to, built live
 // from the primary Catalogue, named, summarised and with Episode titles in
-// German, with runtimes, and with gaps filled from the secondary one. Any
-// Season's id gives the same Title. Nothing is stored.
+// German, with runtimes, with gaps filled from the secondary one, and with
+// the logos of the streaming services it has. Any Season's id gives the same
+// Title. Nothing is stored.
 //
 // A Title the primary Catalogue doesn't list, found by Search with an id from
 // the secondary Catalogue, is built from the secondary Catalogue alone.
@@ -36,6 +37,16 @@ type RelatedTitle = titlebuilder.RelatedTitle
 // for a Title only it lists). When only the secondary Catalogue fails, a
 // Title is built from the primary alone.
 func (a *App) Title(ctx context.Context, id string) (Title, error) {
+	t, err := a.title(ctx, id)
+	if err != nil {
+		return Title{}, err
+	}
+	a.addLogos(ctx, &t)
+	return t, nil
+}
+
+// title builds Title id, without the streaming services' logos.
+func (a *App) title(ctx context.Context, id string) (Title, error) {
 	if ref, ok := parseSecondaryID(id); ok {
 		return a.secondaryTitle(ctx, ref)
 	}

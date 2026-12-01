@@ -8461,27 +8461,33 @@
     "streaming": [
       {
         "site": "Netflix",
-        "url": "https://www.themoviedb.org/tv/37854-wanpisu/watch?locale=DE"
+        "url": "https://www.themoviedb.org/tv/37854-wanpisu/watch?locale=DE",
+        "logoUrl": "https://image.tmdb.org/t/p/w92/rK1KljqmbvO9HQa1PBFLILWah72.png"
       },
       {
         "site": "Disney Plus",
-        "url": "https://www.themoviedb.org/tv/37854-wanpisu/watch?locale=DE"
+        "url": "https://www.themoviedb.org/tv/37854-wanpisu/watch?locale=DE",
+        "logoUrl": "https://image.tmdb.org/t/p/w92/5eZ872CghnHFLB1j8grszbrx0dx.png"
       },
       {
         "site": "Crunchyroll",
-        "url": "https://www.themoviedb.org/tv/37854-wanpisu/watch?locale=DE"
+        "url": "https://www.themoviedb.org/tv/37854-wanpisu/watch?locale=DE",
+        "logoUrl": "https://image.tmdb.org/t/p/w92/uFL3c4Cq8M6WoLymlC5Y8bmGytV.png"
       },
       {
         "site": "Animation Digital Network",
-        "url": "https://www.themoviedb.org/tv/37854-wanpisu/watch?locale=DE"
+        "url": "https://www.themoviedb.org/tv/37854-wanpisu/watch?locale=DE",
+        "logoUrl": "https://image.tmdb.org/t/p/w92/lqW5wpRdZQrAPiHv1nZo3j8t4BW.png"
       },
       {
         "site": "Anime Digital Network Amazon Channel",
-        "url": "https://www.themoviedb.org/tv/37854-wanpisu/watch?locale=DE"
+        "url": "https://www.themoviedb.org/tv/37854-wanpisu/watch?locale=DE",
+        "logoUrl": "https://image.tmdb.org/t/p/w92/xcrhIrntyI8Ljmt8ETGe6AofE8V.png"
       },
       {
         "site": "Joyn",
-        "url": "https://www.themoviedb.org/tv/37854-wanpisu/watch?locale=DE"
+        "url": "https://www.themoviedb.org/tv/37854-wanpisu/watch?locale=DE",
+        "logoUrl": "https://image.tmdb.org/t/p/w92/fXtgvU410LTT6NjQ4ERdUzoUHQC.png"
       }
     ]
   }

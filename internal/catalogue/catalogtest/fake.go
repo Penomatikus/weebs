@@ -307,6 +307,23 @@ func (t *TMDB) FetchMovie(_ context.Context, id int) (catalogue.Show, error) {
 	return catalogue.Show{}, fmt.Errorf("catalogtest: movie %d: %w", id, catalogue.ErrNotFound)
 }
 
+// ProviderLogos returns the logos of the streaming services in the
+// recordings.
+func (t *TMDB) ProviderLogos(_ context.Context) (map[string]string, error) {
+	if t.Down {
+		return nil, ErrDown
+	}
+	logos := map[string]string{}
+	for _, s := range slices.Concat(t.shows, t.movies) {
+		for _, l := range s.Streaming {
+			if l.LogoURL != "" {
+				logos[l.Site] = l.LogoURL
+			}
+		}
+	}
+	return logos, nil
+}
+
 // searchHit is s as TMDB's search lists it.
 func searchHit(s catalogue.Show) catalogue.Show {
 	s.Seasons, s.Runtime, s.Streaming = nil, 0, nil

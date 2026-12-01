@@ -61,7 +61,8 @@
     "streaming": [
       {
         "site": "Netflix",
-        "url": "https://www.themoviedb.org/tv/314271-bass-x-machina/watch?locale=DE"
+        "url": "https://www.themoviedb.org/tv/314271-bass-x-machina/watch?locale=DE",
+        "logoUrl": "https://image.tmdb.org/t/p/w92/rK1KljqmbvO9HQa1PBFLILWah72.png"
       }
     ]
   }

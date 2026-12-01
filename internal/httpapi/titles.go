@@ -56,8 +56,9 @@ type episodeResponse struct {
 }
 
 type streamingResponse struct {
-	Site string `json:"site"`
-	URL  string `json:"url"`
+	Site    string `json:"site"`
+	URL     string `json:"url"`
+	LogoURL string `json:"logoUrl,omitempty"`
 }
 
 type relatedTitleResponse struct {
@@ -186,7 +187,7 @@ func newEpisodeResponse(e app.Episode) episodeResponse {
 }
 
 func newStreamingResponse(l catalogue.StreamingLink) streamingResponse {
-	return streamingResponse{Site: l.Site, URL: l.URL}
+	return streamingResponse{Site: l.Site, URL: l.URL, LogoURL: l.LogoURL}
 }
 
 func newRelatedTitleResponse(r app.RelatedTitle) relatedTitleResponse {

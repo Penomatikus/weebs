@@ -44,6 +44,9 @@ type SecondaryCatalogue interface {
 	// FetchMovie returns movie id with its runtime and where it streams, or
 	// catalogue.ErrNotFound.
 	FetchMovie(ctx context.Context, id int) (catalogue.Show, error)
+	// ProviderLogos returns the logo of every streaming service it knows,
+	// by the service's name.
+	ProviderLogos(ctx context.Context) (map[string]string, error)
 }
 
 // ErrNoTitle means the Catalogue has no Title for the id asked for: it

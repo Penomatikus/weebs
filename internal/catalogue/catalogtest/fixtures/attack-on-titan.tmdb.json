@@ -657,27 +657,33 @@
     "streaming": [
       {
         "site": "Amazon Prime Video",
-        "url": "https://www.themoviedb.org/tv/1429-jin-ji-no-ju-ren/watch?locale=DE"
+        "url": "https://www.themoviedb.org/tv/1429-jin-ji-no-ju-ren/watch?locale=DE",
+        "logoUrl": "https://image.tmdb.org/t/p/w92/gMZdpavHmxFNnLpMHwVxfqeux2g.png"
       },
       {
         "site": "Crunchyroll",
-        "url": "https://www.themoviedb.org/tv/1429-jin-ji-no-ju-ren/watch?locale=DE"
+        "url": "https://www.themoviedb.org/tv/1429-jin-ji-no-ju-ren/watch?locale=DE",
+        "logoUrl": "https://image.tmdb.org/t/p/w92/uFL3c4Cq8M6WoLymlC5Y8bmGytV.png"
       },
       {
         "site": "RTL+",
-        "url": "https://www.themoviedb.org/tv/1429-jin-ji-no-ju-ren/watch?locale=DE"
+        "url": "https://www.themoviedb.org/tv/1429-jin-ji-no-ju-ren/watch?locale=DE",
+        "logoUrl": "https://image.tmdb.org/t/p/w92/er0P3HwuVruKgnOqF8CoNdAAPPD.png"
       },
       {
         "site": "Aniverse Amazon Channel",
-        "url": "https://www.themoviedb.org/tv/1429-jin-ji-no-ju-ren/watch?locale=DE"
+        "url": "https://www.themoviedb.org/tv/1429-jin-ji-no-ju-ren/watch?locale=DE",
+        "logoUrl": "https://image.tmdb.org/t/p/w92/8grHHOSPOpzOIMPbV1dLXdXl6CS.png"
       },
       {
         "site": "Animation Digital Network",
-        "url": "https://www.themoviedb.org/tv/1429-jin-ji-no-ju-ren/watch?locale=DE"
+        "url": "https://www.themoviedb.org/tv/1429-jin-ji-no-ju-ren/watch?locale=DE",
+        "logoUrl": "https://image.tmdb.org/t/p/w92/lqW5wpRdZQrAPiHv1nZo3j8t4BW.png"
       },
       {
         "site": "Anime Digital Network Amazon Channel",
-        "url": "https://www.themoviedb.org/tv/1429-jin-ji-no-ju-ren/watch?locale=DE"
+        "url": "https://www.themoviedb.org/tv/1429-jin-ji-no-ju-ren/watch?locale=DE",
+        "logoUrl": "https://image.tmdb.org/t/p/w92/xcrhIrntyI8Ljmt8ETGe6AofE8V.png"
       }
     ]
   }

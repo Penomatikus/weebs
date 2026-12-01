@@ -1,3 +1,4 @@
+import { siApplemusic, siSpotify, siYoutubemusic } from 'simple-icons';
 import { api } from '#lib/api.ts';
 
 /** One Title found by search. */
@@ -20,6 +21,8 @@ export interface SearchResult {
 export interface StreamingLink {
 	site: string;
 	url: string;
+	/** The service's logo, where TMDB has one. */
+	logoUrl?: string;
 }
 
 /** One instalment of a Season. */
@@ -109,6 +112,8 @@ export function year(date?: string): string {
 export interface SoundtrackLink {
 	site: string;
 	url: string;
+	/** The service's brand icon: an SVG path in a 24×24 box, and its colour. */
+	icon: { path: string; hex: string };
 }
 
 /**
@@ -119,8 +124,12 @@ export interface SoundtrackLink {
 export function soundtrackLinks(name: string): SoundtrackLink[] {
 	const q = encodeURIComponent(`${name} Soundtrack`);
 	return [
-		{ site: 'Spotify', url: `https://open.spotify.com/search/${q}` },
-		{ site: 'Apple Music', url: `https://music.apple.com/de/search?term=${q}` },
-		{ site: 'YouTube Music', url: `https://music.youtube.com/search?q=${q}` }
+		{ site: 'Spotify', url: `https://open.spotify.com/search/${q}`, icon: siSpotify },
+		{ site: 'Apple Music', url: `https://music.apple.com/de/search?term=${q}`, icon: siApplemusic },
+		{
+			site: 'YouTube Music',
+			url: `https://music.youtube.com/search?q=${q}`,
+			icon: siYoutubemusic
+		}
 	];
 }

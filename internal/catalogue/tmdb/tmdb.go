@@ -45,6 +45,9 @@ const maxSearchHits = 10
 // imageBaseURL is where TMDB serves images, at a width fit for posters.
 const imageBaseURL = "https://image.tmdb.org/t/p/w500"
 
+// logoBaseURL is where TMDB serves images, at a width fit for small logos.
+const logoBaseURL = "https://image.tmdb.org/t/p/w92"
+
 // Client talks to the TMDB API.
 type Client struct {
 	http    *http.Client
@@ -254,7 +257,8 @@ type providers struct {
 }
 
 type provider struct {
-	Name string `json:"provider_name"`
+	Name     string `json:"provider_name"`
+	LogoPath string `json:"logo_path"`
 }
 
 // streaming returns the services that stream it in watchRegion with a flat
@@ -269,19 +273,44 @@ func (p providers) streaming() []catalogue.StreamingLink {
 		return nil
 	}
 	var names []string
+	logos := map[string]string{}
 	for _, pr := range slices.Concat(region.Flatrate, region.Free, region.Ads) {
 		if !slices.Contains(names, pr.Name) {
 			names = append(names, pr.Name)
+			logos[pr.Name] = logoURL(pr.LogoPath)
 		}
 	}
 	var links []catalogue.StreamingLink
 	for _, name := range names {
 		variant := slices.ContainsFunc(names, func(base string) bool { return strings.HasPrefix(name, base+" ") })
 		if !variant {
-			links = append(links, catalogue.StreamingLink{Site: name, URL: region.Link})
+			links = append(links, catalogue.StreamingLink{Site: name, URL: region.Link, LogoURL: logos[name]})
 		}
 	}
 	return links
+}
+
+// ProviderLogos returns the logos of every streaming service TMDB knows, in
+// any country, by the service's name, e.g. "Crunchyroll".
+func (c *Client) ProviderLogos(ctx context.Context) (map[string]string, error) {
+	var shows, movies struct {
+		Results []provider `json:"results"`
+	}
+	var showsErr, moviesErr error
+	var wg sync.WaitGroup
+	wg.Go(func() { showsErr = c.get(ctx, "/watch/providers/tv", nil, &shows) })
+	wg.Go(func() { moviesErr = c.get(ctx, "/watch/providers/movie", nil, &movies) })
+	wg.Wait()
+	if err := errors.Join(showsErr, moviesErr); err != nil {
+		return nil, err
+	}
+	logos := map[string]string{}
+	for _, p := range slices.Concat(shows.Results, movies.Results) {
+		if p.LogoPath != "" {
+			logos[p.Name] = logoURL(p.LogoPath)
+		}
+	}
+	return logos, nil
 }
 
 // germanName returns TMDB's German name, or "" when it has none. Without a
@@ -299,6 +328,14 @@ func imageURL(path string) string {
 		return ""
 	}
 	return imageBaseURL + path
+}
+
+// logoURL returns the URL of TMDB's logo at path, or "" when there is none.
+func logoURL(path string) string {
+	if path == "" {
+		return ""
+	}
+	return logoBaseURL + path
 }
 
 // maxAppendedSeasons is how many seasons TMDB returns in one request through

@@ -12,7 +12,8 @@
     "streaming": [
       {
         "site": "RTL+",
-        "url": "https://www.themoviedb.org/movie/635302-ju-chang-ban-gui-mie-no-ren-wu-xian-lie-che-bian/watch?locale=DE"
+        "url": "https://www.themoviedb.org/movie/635302-ju-chang-ban-gui-mie-no-ren-wu-xian-lie-che-bian/watch?locale=DE",
+        "logoUrl": "https://image.tmdb.org/t/p/w92/er0P3HwuVruKgnOqF8CoNdAAPPD.png"
       }
     ]
   }
