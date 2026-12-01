@@ -174,6 +174,8 @@
 		font-size: 0.875rem;
 	}
 	main {
+		flex: 1;
+		width: 100%;
 		max-width: var(--page);
 		margin: 0 auto;
 		padding: 1.5rem 1.25rem 3rem;

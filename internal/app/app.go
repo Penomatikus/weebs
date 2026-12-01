@@ -32,6 +32,7 @@ type App struct {
 	clock     clock.Clock
 	primary   PrimaryCatalogue
 	secondary SecondaryCatalogue
+	showcase  showcase
 }
 
 // New returns an App using deps.

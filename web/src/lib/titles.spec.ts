@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { episodeLabel, getTitle, searchTitles, year } from './titles';
+import { episodeLabel, getShowcase, getTitle, searchTitles, showcaseColumns, year } from './titles';
 
 function expectUrl(want: string): typeof fetch {
 	return (input) => {
@@ -38,5 +38,33 @@ describe('year', () => {
 
 	it('is empty when the date is unknown', () => {
 		expect(year(undefined)).toBe('');
+	});
+});
+
+describe('getShowcase', () => {
+	it('returns the covers', async () => {
+		const f: typeof fetch = () =>
+			Promise.resolve(new Response('{"covers":["a.jpg","b.jpg"]}', { status: 200 }));
+		expect(await getShowcase(f)).toEqual(['a.jpg', 'b.jpg']);
+	});
+});
+
+describe('showcaseColumns', () => {
+	it('deals covers round-robin', () => {
+		expect(showcaseColumns(['a', 'b', 'c', 'd'], 2, 2)).toEqual([
+			['a', 'c'],
+			['b', 'd']
+		]);
+	});
+
+	it('repeats covers until every column is long enough', () => {
+		expect(showcaseColumns(['a', 'b'], 2, 3)).toEqual([
+			['a', 'a', 'a'],
+			['b', 'b', 'b']
+		]);
+	});
+
+	it('has no columns without covers', () => {
+		expect(showcaseColumns([], 3, 5)).toEqual([]);
 	});
 });

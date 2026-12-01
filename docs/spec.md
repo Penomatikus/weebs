@@ -40,6 +40,7 @@ weebs is a non-commercial hobby project for a small group of friends: no ads, no
 - Results show one entry per Title: Kitsu returns one hit per Season, and weebs groups them into their Title (by following each hit's sequel/prequel chain), shown where its best hit ranked. Movies, specials and OVAs are Titles of their own, so they stay separate results even when they belong with a Title.
 - Selecting a result opens the Title's page, which lists its Seasons (with their Episodes) and its Related Titles (Movies, specials, OVAs). Until the Title is in an Entry, the page is built live from Kitsu with gaps filled from TMDB; if TMDB is unavailable, it shows what Kitsu has.
 - Search and Title pages are only for signed-in Users.
+- The start page, before anything is searched, has a slowly moving background of cover art from the most popular anime in Kitsu (its popularity ranking, about 40 entries). weebs fetches that list at most once a day and keeps the last one when Kitsu is unavailable; without any list, the page has no background. Users who ask their system for reduced motion get it standing still.
 - From that page a Group or User adds to their Entry by choosing:
   - **All**: every Season plus every Related Title (each Related Title gets its own Entry);
   - **All seasons**: every Season, no Related Titles;

@@ -29,6 +29,10 @@ const pageLimit = "20"
 // searchLimit is how many hits Search returns.
 const searchLimit = "10"
 
+// popularOffsets are the offsets of the pages of most popular anime Popular
+// fetches: two pages, so 40 entries.
+var popularOffsets = []string{"0", pageLimit}
+
 // animeFields are the anime attributes every request asks for.
 const animeFields = "canonicalTitle,titles,subtype,episodeCount,startDate,status,posterImage"
 
@@ -52,21 +56,52 @@ func (c *Client) Search(ctx context.Context, query string) ([]catalogue.Entry, e
 		"page[limit]":   {searchLimit},
 		"fields[anime]": {animeFields},
 	}
-	var doc struct {
-		Data []resource `json:"data"`
-	}
-	if err := c.get(ctx, c.baseURL+"/anime?"+q.Encode(), &doc); err != nil {
+	p, err := c.getPage(ctx, c.baseURL+"/anime?"+q.Encode())
+	if err != nil {
 		return nil, err
 	}
-	hits := make([]catalogue.Entry, 0, len(doc.Data))
-	for _, r := range doc.Data {
+	return entriesOf(p.Data)
+}
+
+// Popular returns Kitsu's most popular anime, most popular first, without
+// relations or details. Kitsu lists one entry per season, movie, special, ...
+func (c *Client) Popular(ctx context.Context) ([]catalogue.Entry, error) {
+	urls := make([]string, len(popularOffsets))
+	for i, offset := range popularOffsets {
+		q := url.Values{
+			"sort":          {"popularityRank"},
+			"page[limit]":   {pageLimit},
+			"page[offset]":  {offset},
+			"fields[anime]": {animeFields},
+		}
+		urls[i] = c.baseURL + "/anime?" + q.Encode()
+	}
+	pages, err := c.getPages(ctx, urls)
+	if err != nil {
+		return nil, err
+	}
+	var popular []catalogue.Entry
+	for _, p := range pages {
+		entries, err := entriesOf(p.Data)
+		if err != nil {
+			return nil, err
+		}
+		popular = append(popular, entries...)
+	}
+	return popular, nil
+}
+
+// entriesOf turns a page of anime resources into entries.
+func entriesOf(data []resource) ([]catalogue.Entry, error) {
+	entries := make([]catalogue.Entry, 0, len(data))
+	for _, r := range data {
 		var a animeAttributes
 		if err := json.Unmarshal(r.Attributes, &a); err != nil {
 			return nil, fmt.Errorf("kitsu: anime %s: %w", r.ID, err)
 		}
-		hits = append(hits, *a.entry(r.ID))
+		entries = append(entries, *a.entry(r.ID))
 	}
-	return hits, nil
+	return entries, nil
 }
 
 // FetchChain fetches the entry with the given id and every entry reachable

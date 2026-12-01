@@ -33,6 +33,20 @@ func TestTitlesNeedSignIn(t *testing.T) {
 
 	b.expect("GET", "/api/titles?q=dandadan", "", http.StatusUnauthorized, `{"error":"not signed in"}`)
 	b.expect("GET", "/api/titles/48269", "", http.StatusUnauthorized, `{"error":"not signed in"}`)
+	b.expect("GET", "/api/showcase", "", http.StatusUnauthorized, `{"error":"not signed in"}`)
+}
+
+func TestShowcase(t *testing.T) {
+	b := signedInBrowser(t)
+
+	status, body := b.do("GET", "/api/showcase", "")
+
+	got := decode[struct {
+		Covers []string `json:"covers"`
+	}](t, body)
+	if status != http.StatusOK || len(got.Covers) != 6 {
+		t.Fatalf("got %d %s, want the covers of the six fixtures", status, body)
+	}
 }
 
 func TestSearchTitles(t *testing.T) {

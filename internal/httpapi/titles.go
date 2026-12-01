@@ -60,8 +60,13 @@ type relatedTitleResponse struct {
 	Movie     bool   `json:"movie"`
 }
 
-// routeTitles registers search and the Title page. Both need a signed-in
-// User.
+// showcaseResponse is the body of GET /api/showcase.
+type showcaseResponse struct {
+	Covers []string `json:"covers"`
+}
+
+// routeTitles registers search, the Title page and the Showcase. All need a
+// signed-in User.
 func routeTitles(mux *http.ServeMux, a *app.App) {
 	mux.HandleFunc("GET /api/titles", func(w http.ResponseWriter, r *http.Request) {
 		if _, ok := currentUser(w, r, a); !ok {
@@ -87,9 +92,20 @@ func routeTitles(mux *http.ServeMux, a *app.App) {
 		writeJSON(w, http.StatusOK, newTitleResponse(t))
 	})
 
+	mux.HandleFunc("GET /api/showcase", func(w http.ResponseWriter, r *http.Request) {
+		if _, ok := currentUser(w, r, a); !ok {
+			return
+		}
+		covers, err := a.Showcase(r.Context())
+		if err != nil {
+			catalogueError(w, r, err)
+			return
+		}
+		writeJSON(w, http.StatusOK, showcaseResponse{Covers: covers})
+	})
 }
 
-// catalogueError answers for an error from Search or Title.
+// catalogueError answers for an error from Search, Title or Showcase.
 func catalogueError(w http.ResponseWriter, r *http.Request, err error) {
 	switch {
 	case errors.Is(err, app.ErrNoTitle):

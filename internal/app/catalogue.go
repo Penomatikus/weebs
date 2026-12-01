@@ -18,6 +18,9 @@ type PrimaryCatalogue interface {
 	FetchChain(ctx context.Context, id string) ([]catalogue.Entry, error)
 	// FetchGraph returns everything titlebuilder.Build needs for entry id.
 	FetchGraph(ctx context.Context, id string) ([]catalogue.Entry, error)
+	// Popular returns the most popular entries, most popular first, without
+	// relations or details.
+	Popular(ctx context.Context) ([]catalogue.Entry, error)
 }
 
 // SecondaryCatalogue is the App's port to the secondary Catalogue (TMDB),

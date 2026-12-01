@@ -58,6 +58,19 @@ func (k *Kitsu) Search(_ context.Context, query string) ([]catalogue.Entry, erro
 	return hits, nil
 }
 
+// Popular returns the entry each Kitsu fixture was recorded for, in fixture
+// order, as Kitsu lists them: without relations or details.
+func (k *Kitsu) Popular(_ context.Context) ([]catalogue.Entry, error) {
+	if k.Down {
+		return nil, ErrDown
+	}
+	popular := make([]catalogue.Entry, len(k.graphs))
+	for i, g := range k.graphs {
+		popular[i] = summary(g[0])
+	}
+	return popular, nil
+}
+
 // FetchChain returns the recorded chain that entry id is on, without
 // details.
 func (k *Kitsu) FetchChain(_ context.Context, id string) ([]catalogue.Entry, error) {

@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
+	import Showcase from '#lib/Showcase.svelte';
 	import { seasonsLabel } from '#lib/de.ts';
 	import { year } from '#lib/titles.ts';
 	import type { PageProps } from './$types';
@@ -10,6 +11,10 @@
 <svelte:head>
 	<title>{data.query ? `${data.query} · weebs` : 'weebs'}</title>
 </svelte:head>
+
+{#if !data.query}
+	<Showcase />
+{/if}
 
 <section class="hero" class:compact={data.query}>
 	{#if !data.query}
@@ -74,7 +79,9 @@
 		grid-template-columns: minmax(0, 1fr);
 		justify-items: center;
 		gap: 0.75rem;
-		padding: 4.5rem 0 3.5rem;
+		align-content: center;
+		min-height: 55dvh;
+		padding: 3rem 0;
 		text-align: center;
 	}
 	.hero::before {
@@ -89,6 +96,7 @@
 		filter: blur(30px);
 	}
 	.hero.compact {
+		min-height: 0;
 		padding: 0.5rem 0 1.5rem;
 	}
 	.hero.compact::before {
