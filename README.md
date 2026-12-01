@@ -8,11 +8,15 @@ Needs Go, Node 22 and Docker.
 
 ```sh
 make db        # Postgres in Docker, on localhost:54320
-make api       # Go API on :8484
+make api       # local dev build of the Go API on :8484
 make web-dev   # SvelteKit dev server, proxies /api to the Go API
 make test      # all tests (Go tests start their own Postgres container)
-make build     # bin/weebs with the frontend embedded
+make build     # deploy binary bin/weebs with the frontend embedded
 ```
+
+To try it out, run `make db`, `make api` and `make web-dev`, open the URL Vite prints and sign in as **admin** / **password**. That account only exists in local dev builds: `make api` compiles with `-tags dev`, which adds `cmd/weebs/dev.go` to create it on startup. The deploy binary from `make build` is built without that tag, so it contains no trace of the account (a test in `cmd/weebs` checks this). Never deploy a binary built with `-tags dev`.
+
+For editor support of `dev.go`, add `-tags=dev` to gopls' `buildFlags`.
 
 The server reads these environment variables:
 

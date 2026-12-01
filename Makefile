@@ -7,8 +7,8 @@ export DATABASE_URL
 db: ## Start the local Postgres
 	docker compose up -d --wait db
 
-api: ## Run the Go API on :8484 (needs `make db`)
-	go run ./cmd/weebs
+api: ## Run a local dev build of the Go API on :8484 (needs `make db`); sign in as admin / password
+	go run -tags dev ./cmd/weebs
 
 web-dev: ## Run the SvelteKit dev server, proxying /api to :8484
 	cd web && npm run dev
@@ -16,7 +16,7 @@ web-dev: ## Run the SvelteKit dev server, proxying /api to :8484
 web: ## Build the frontend into web/build
 	cd web && npm ci && npm run build
 
-build: web ## Build bin/weebs with the frontend embedded
+build: web ## Build the deploy binary bin/weebs with the frontend embedded (no dev admin)
 	go build -tags frontend -o bin/weebs ./cmd/weebs
 
 test: test-go test-web ## Run all tests
@@ -29,6 +29,7 @@ test-web: ## Type-check and unit-test the frontend
 
 lint: ## go vet, gofmt, prettier and eslint
 	go vet ./...
+	go vet -tags dev ./...
 	test -z "$$(gofmt -l . | grep -v '^web/node_modules/')"
 	cd web && npm run lint
 

@@ -19,6 +19,10 @@ import (
 	"github.com/Penomatikus/weebs/web"
 )
 
+// devSetup prepares a local dev build, e.g. by creating the local admin. It is
+// set only when built with -tags dev (see dev.go) and is nil in deploy builds.
+var devSetup func(context.Context, *app.App) error
+
 func main() {
 	if err := run(); err != nil {
 		slog.Error("weebs stopped", "err", err)
@@ -49,6 +53,11 @@ func run() error {
 	}
 
 	a := app.New(app.Deps{DB: pool, Clock: clock.System{}})
+	if devSetup != nil {
+		if err := devSetup(ctx, a); err != nil {
+			return err
+		}
+	}
 	frontend, err := web.Frontend()
 	if err != nil {
 		return err

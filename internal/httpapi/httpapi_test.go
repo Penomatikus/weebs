@@ -22,13 +22,21 @@ var frontend = fstest.MapFS{
 
 func newServer(t *testing.T) *httptest.Server {
 	t.Helper()
+	srv, _ := newServerWithApp(t)
+	return srv
+}
+
+// newServerWithApp also returns the App behind the server, for setting up
+// what the HTTP API can't, such as Users.
+func newServerWithApp(t *testing.T) (*httptest.Server, *app.App) {
+	t.Helper()
 	a := app.New(app.Deps{
 		DB:    testdb.New(t),
 		Clock: clock.NewFake(time.Date(2026, 11, 30, 12, 0, 0, 0, time.UTC)),
 	})
 	srv := httptest.NewServer(httpapi.New(a, frontend))
 	t.Cleanup(srv.Close)
-	return srv
+	return srv, a
 }
 
 func get(t *testing.T, url string) (int, string) {

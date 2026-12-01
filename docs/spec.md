@@ -6,7 +6,9 @@ weebs is a non-commercial hobby project for a small group of friends: no ads, no
 
 ## Accounts and sign-in
 
-- Users sign in with email and password.
+- Users sign in with their Username or email address (either, ignoring case) and password. A wrong password and an unknown Username or email get the same answer, so sign-in doesn't reveal who has an account.
+- A sign-in lasts 30 days on that device. Signing out only signs out that device.
+- Local dev builds have an extra account, **admin** / **password**, for trying weebs out. It breaks the sign-up rules on purpose and never exists in a deployed weebs.
 - Signing up is only possible through an Invite Link. Opening a valid one while signed out shows a sign-up page asking for a Username, an email address and the password twice. Sign-up is refused if the Username is taken (case-insensitively), the email address already has an account, or the passwords don't match.
 - A Username is 3 to 20 characters long and uses only letters, digits, `_` and `-`. A password is at least 10 characters long, with no other rules. A Group Invite Link makes the new User a Member straight away; someone who already has an account signs in instead and then joins.
 - A Username can't be changed, and a deleted User's Username can never be taken by anyone else. Users see each other only by Username, never by email address.
