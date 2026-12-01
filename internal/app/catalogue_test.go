@@ -5,26 +5,29 @@ import (
 	"errors"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/Penomatikus/weebs/internal/app"
 	"github.com/Penomatikus/weebs/internal/catalogue"
 	"github.com/Penomatikus/weebs/internal/catalogue/catalogtest"
+	"github.com/Penomatikus/weebs/internal/clock"
 )
 
 // newCatalogueApp returns an App on the recorded Catalogue fixtures. Search
 // and Title don't touch weebs' database, so it has none.
 func newCatalogueApp() (*app.App, *catalogtest.Kitsu, *catalogtest.TMDB) {
 	kitsu, tmdb := catalogtest.NewKitsu(), catalogtest.NewTMDB()
-	return app.New(app.Deps{Primary: kitsu, Secondary: tmdb}), kitsu, tmdb
+	clk := clock.NewFake(time.Date(2026, 12, 1, 12, 0, 0, 0, time.UTC))
+	return app.New(app.Deps{Clock: clk, Primary: kitsu, Secondary: tmdb}), kitsu, tmdb
 }
 
 func search(t *testing.T, a *app.App, query string) []app.SearchResult {
 	t.Helper()
-	results, err := a.Search(context.Background(), query)
+	found, err := a.Search(context.Background(), query)
 	if err != nil {
 		t.Fatalf("Search(%q): %v", query, err)
 	}
-	return results
+	return found.Results
 }
 
 // byID returns the results with the given id.

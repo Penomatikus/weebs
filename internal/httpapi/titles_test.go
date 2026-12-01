@@ -91,11 +91,14 @@ func TestSearchTitles(t *testing.T) {
 		Movie   bool   `json:"movie"`
 		Seasons int    `json:"seasons"`
 	}
-	got := decode[[]result](t, body)
-	if status != http.StatusOK || len(got) != 1 || got[0] != (result{ID: "48269", Name: "DAN DA DAN", Seasons: 3}) {
+	got := decode[struct {
+		Results     []result `json:"results"`
+		Suggestions []string `json:"suggestions"`
+	}](t, body)
+	if status != http.StatusOK || len(got.Results) != 1 || got.Results[0] != (result{ID: "48269", Name: "DAN DA DAN", Seasons: 3}) || got.Suggestions == nil {
 		t.Fatalf("got %d %s", status, body)
 	}
-	b.expect("GET", "/api/titles?q=", "", http.StatusOK, `[]`)
+	b.expect("GET", "/api/titles?q=", "", http.StatusOK, `{"results":[],"suggestions":[]}`)
 }
 
 func TestGetTitle(t *testing.T) {

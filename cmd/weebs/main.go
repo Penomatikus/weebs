@@ -65,6 +65,8 @@ func run() error {
 			return err
 		}
 	}
+	// Search suggests names from this list; fetching it takes a while.
+	a.RefreshNamesIfStale(ctx)
 	frontend, err := web.Frontend()
 	if err != nil {
 		return err

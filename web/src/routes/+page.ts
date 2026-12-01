@@ -6,13 +6,14 @@ import type { PageLoad } from './$types';
 export const load: PageLoad = async ({ url, fetch }) => {
 	const query = url.searchParams.get('q')?.trim() ?? '';
 	let results: SearchResult[] = [];
+	let suggestions: string[] = [];
 	let error = '';
 	if (query !== '') {
 		try {
-			results = await searchTitles(query, fetch);
+			({ results, suggestions } = await searchTitles(query, fetch));
 		} catch (err) {
 			error = errorMessage(err);
 		}
 	}
-	return { query, results, error };
+	return { query, results, suggestions, error };
 };

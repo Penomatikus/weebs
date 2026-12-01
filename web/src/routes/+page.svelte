@@ -41,7 +41,20 @@
 {#if data.error}
 	<p class="notice error" role="alert">{data.error}</p>
 {:else if data.query && data.results.length === 0}
-	<p class="notice">Nichts gefunden für „{data.query}“.</p>
+	<div class="notice">
+		<p>Nichts gefunden für „{data.query}“.</p>
+		{#if data.suggestions.length > 0}
+			<p class="suggest">
+				Meintest du
+				{#each data.suggestions as s, i (s)}
+					{#if i > 0}{i === data.suggestions.length - 1 ? ' oder ' : ', '}{/if}<a
+						href="{resolve('/')}?q={encodeURIComponent(s)}"
+					>
+						{s}
+					</a>{/each}?
+			</p>
+		{/if}
+	</div>
 {:else if data.query}
 	<p class="count">
 		{data.results.length === 1 ? '1 Ergebnis' : `${data.results.length} Ergebnisse`} für „{data.query}“
@@ -169,6 +182,19 @@
 		border: 1px solid var(--line);
 		color: var(--muted);
 		text-align: center;
+	}
+	.notice p {
+		margin: 0;
+	}
+	.suggest {
+		margin-top: 0.6rem !important;
+		color: var(--fg);
+		font-size: 1.05rem;
+	}
+	.suggest a {
+		font-weight: 650;
+		text-decoration: underline;
+		text-underline-offset: 3px;
 	}
 	.notice.error {
 		background: var(--danger-soft);

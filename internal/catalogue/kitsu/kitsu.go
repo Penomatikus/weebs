@@ -29,10 +29,6 @@ const pageLimit = "20"
 // searchLimit is how many hits Search returns.
 const searchLimit = "10"
 
-// popularOffsets are the offsets of the pages of most popular anime Popular
-// fetches: two pages, so 40 entries.
-var popularOffsets = []string{"0", pageLimit}
-
 // animeFields are the anime attributes every request asks for.
 const animeFields = "canonicalTitle,titles,abbreviatedTitles,subtype,episodeCount,episodeLength,startDate,status,posterImage"
 
@@ -63,18 +59,20 @@ func (c *Client) Search(ctx context.Context, query string) ([]catalogue.Entry, e
 	return entriesOf(p.Data)
 }
 
-// Popular returns Kitsu's most popular anime, most popular first, without
+// Popular returns Kitsu's n most popular anime, most popular first, without
 // relations or details. Kitsu lists one entry per season, movie, special, ...
-func (c *Client) Popular(ctx context.Context) ([]catalogue.Entry, error) {
-	urls := make([]string, len(popularOffsets))
-	for i, offset := range popularOffsets {
+// The pages are fetched in parallel.
+func (c *Client) Popular(ctx context.Context, n int) ([]catalogue.Entry, error) {
+	size, _ := strconv.Atoi(pageLimit)
+	var urls []string
+	for offset := 0; offset < n; offset += size {
 		q := url.Values{
 			"sort":          {"popularityRank"},
 			"page[limit]":   {pageLimit},
-			"page[offset]":  {offset},
+			"page[offset]":  {strconv.Itoa(offset)},
 			"fields[anime]": {animeFields},
 		}
-		urls[i] = c.baseURL + "/anime?" + q.Encode()
+		urls = append(urls, c.baseURL+"/anime?"+q.Encode())
 	}
 	pages, err := c.getPages(ctx, urls)
 	if err != nil {
@@ -88,7 +86,7 @@ func (c *Client) Popular(ctx context.Context) ([]catalogue.Entry, error) {
 		}
 		popular = append(popular, entries...)
 	}
-	return popular, nil
+	return popular[:min(n, len(popular))], nil
 }
 
 // entriesOf turns a page of anime resources into entries.

@@ -11,6 +11,9 @@ import (
 	"github.com/Penomatikus/weebs/internal/catalogue"
 )
 
+// showcaseSize is how many of the most popular anime the Showcase shows.
+const showcaseSize = 40
+
 // showcaseLifetime is how long the Showcase is kept before the primary
 // Catalogue is asked again.
 const showcaseLifetime = 24 * time.Hour
@@ -36,7 +39,7 @@ func (a *App) Showcase(ctx context.Context) ([]string, error) {
 	if s.covers != nil && a.clock.Now().Sub(s.fetched) < showcaseLifetime {
 		return slices.Clone(s.covers), nil
 	}
-	popular, err := a.primary.Popular(ctx)
+	popular, err := a.primary.Popular(ctx, showcaseSize)
 	if err != nil {
 		if s.covers != nil {
 			slog.WarnContext(ctx, "primary Catalogue failed; keeping the old Showcase", "err", err)

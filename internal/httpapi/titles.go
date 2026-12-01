@@ -68,6 +68,12 @@ type relatedTitleResponse struct {
 	Movie     bool   `json:"movie"`
 }
 
+// searchResponse is the body of GET /api/titles.
+type searchResponse struct {
+	Results     []searchResultResponse `json:"results"`
+	Suggestions []string               `json:"suggestions"`
+}
+
 // showcaseResponse is the body of GET /api/showcase.
 type showcaseResponse struct {
 	Covers []string `json:"covers"`
@@ -80,12 +86,19 @@ func routeTitles(mux *http.ServeMux, a *app.App) {
 		if _, ok := currentUser(w, r, a); !ok {
 			return
 		}
-		results, err := a.Search(r.Context(), r.URL.Query().Get("q"))
+		found, err := a.Search(r.Context(), r.URL.Query().Get("q"))
 		if err != nil {
 			catalogueError(w, r, err)
 			return
 		}
-		writeJSON(w, http.StatusOK, mapSlice(results, newSearchResultResponse))
+		suggestions := found.Suggestions
+		if suggestions == nil {
+			suggestions = []string{}
+		}
+		writeJSON(w, http.StatusOK, searchResponse{
+			Results:     mapSlice(found.Results, newSearchResultResponse),
+			Suggestions: suggestions,
+		})
 	})
 
 	mux.HandleFunc("GET /api/titles/{id}", func(w http.ResponseWriter, r *http.Request) {

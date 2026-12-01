@@ -33,6 +33,7 @@ type App struct {
 	primary   PrimaryCatalogue
 	secondary SecondaryCatalogue
 	showcase  showcase
+	names     nameIndex
 }
 
 // New returns an App using deps.

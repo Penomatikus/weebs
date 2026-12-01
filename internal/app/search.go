@@ -36,6 +36,16 @@ type SearchResult struct {
 	Seasons int
 }
 
+// SearchResults is what Search found.
+type SearchResults struct {
+	// Results are the Titles found, best match first.
+	Results []SearchResult
+	// Suggestions are names of anime the query may have meant to name, when
+	// it found nothing, e.g. "Tokyo Ghoul" for "tokio gul". They are
+	// queries in their own right.
+	Suggestions []string
+}
+
 // Search finds Titles in the primary Catalogue, live, best match first, and
 // names them in German where the secondary Catalogue can. The primary
 // Catalogue lists one hit per Season; hits that are Seasons of the same Title
@@ -49,13 +59,28 @@ type SearchResult struct {
 // by name, are dropped; the rest, anime the primary Catalogue doesn't list,
 // follow the primary Catalogue's results. Nothing is stored.
 //
+// When nothing is found, Search suggests the names of popular anime the
+// query is most like, which may have been misspelled.
+//
 // It returns ErrCatalogueUnavailable when the primary Catalogue fails. When
 // only the secondary Catalogue fails, the results are the primary's alone.
-func (a *App) Search(ctx context.Context, query string) ([]SearchResult, error) {
+func (a *App) Search(ctx context.Context, query string) (SearchResults, error) {
 	query = strings.TrimSpace(query)
 	if query == "" {
-		return nil, nil
+		return SearchResults{}, nil
 	}
+	results, err := a.search(ctx, query)
+	if err != nil {
+		return SearchResults{}, err
+	}
+	if len(results) > 0 {
+		return SearchResults{Results: results}, nil
+	}
+	return SearchResults{Suggestions: a.suggestions(ctx, query)}, nil
+}
+
+// search returns the Titles both Catalogues find for query that it matches.
+func (a *App) search(ctx context.Context, query string) ([]SearchResult, error) {
 	var others []catalogue.Show
 	var wg sync.WaitGroup
 	if a.secondary != nil {

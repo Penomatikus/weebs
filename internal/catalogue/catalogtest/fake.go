@@ -26,6 +26,9 @@ type Kitsu struct {
 	// query, as Kitsu's fuzzy search returns unrelated entries. They should
 	// be movies or specials, which need no chain.
 	FuzzyHits []catalogue.Entry
+	// MorePopular are entries Popular ranks after the recorded ones, as if
+	// Kitsu knew more anime than the fixtures.
+	MorePopular []catalogue.Entry
 
 	graphs [][]catalogue.Entry
 }
@@ -64,16 +67,18 @@ func (k *Kitsu) Search(_ context.Context, query string) ([]catalogue.Entry, erro
 }
 
 // Popular returns the entry each Kitsu fixture was recorded for, in fixture
-// order, as Kitsu lists them: without relations or details.
-func (k *Kitsu) Popular(_ context.Context) ([]catalogue.Entry, error) {
+// order, then MorePopular, at most n, as Kitsu lists them: without relations
+// or details.
+func (k *Kitsu) Popular(_ context.Context, n int) ([]catalogue.Entry, error) {
 	if k.Down {
 		return nil, ErrDown
 	}
-	popular := make([]catalogue.Entry, len(k.graphs))
-	for i, g := range k.graphs {
-		popular[i] = summary(g[0])
+	popular := make([]catalogue.Entry, 0, len(k.graphs)+len(k.MorePopular))
+	for _, g := range k.graphs {
+		popular = append(popular, summary(g[0]))
 	}
-	return popular, nil
+	popular = append(popular, k.MorePopular...)
+	return popular[:min(n, len(popular))], nil
 }
 
 // FetchChain returns the recorded chain that entry id is on, without

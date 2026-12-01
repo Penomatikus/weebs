@@ -77,9 +77,17 @@ export interface Title {
 	related: RelatedTitle[];
 }
 
+/** What a search found. */
+export interface SearchResults {
+	/** The Titles found, best match first. */
+	results: SearchResult[];
+	/** When nothing was found: names the query may have meant, to search for instead. */
+	suggestions: string[];
+}
+
 /** Searches the Catalogue for Titles, best match first. */
-export function searchTitles(query: string, f: typeof fetch = fetch): Promise<SearchResult[]> {
-	return api<SearchResult[]>(`/titles?q=${encodeURIComponent(query)}`, undefined, f);
+export function searchTitles(query: string, f: typeof fetch = fetch): Promise<SearchResults> {
+	return api<SearchResults>(`/titles?q=${encodeURIComponent(query)}`, undefined, f);
 }
 
 /** Loads the Title that Catalogue entry `id` belongs to. */
