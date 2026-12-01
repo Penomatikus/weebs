@@ -22,8 +22,17 @@ type Title struct {
 	// entry's own for a Movie. Building from any Season of a Title gives the
 	// same ID.
 	ID string
-	// Name is the Kitsu name of the entry ID refers to.
+	// Name is what the Title is shown as: the secondary Catalogue's German
+	// name, else the English name of the entry ID refers to, else its
+	// OriginalName.
 	Name string
+	// OriginalName is the Kitsu name of the entry ID refers to, usually
+	// romaji, e.g. "Sousou no Frieren". Search the secondary Catalogue with
+	// it.
+	OriginalName string
+	// StartDate is when the first Season started airing, or the Movie was
+	// released, as YYYY-MM-DD; empty when unknown.
+	StartDate string
 	// CoverURL is the cover art of the entry ID refers to; empty when Kitsu
 	// has none.
 	CoverURL string
@@ -43,7 +52,8 @@ type Title struct {
 type Season struct {
 	// ID is the Kitsu id of the entry.
 	ID string
-	// Name is the Kitsu name of the entry, e.g. "Attack on Titan Season 2".
+	// Name is the English name of the entry if Kitsu has one, else its Kitsu
+	// name, e.g. "Attack on Titan Season 2".
 	Name string
 	// StartDate is when the Season starts airing, as YYYY-MM-DD. Announced
 	// Seasons may carry a placeholder date; it is empty when Kitsu has none.
@@ -73,7 +83,8 @@ type Episode struct {
 type RelatedTitle struct {
 	// ID is the Kitsu id of the entry, to pass to Build.
 	ID string
-	// Name is the Kitsu name of the entry.
+	// Name is the English name of the entry if Kitsu has one, else its Kitsu
+	// name.
 	Name string
 	// StartDate is when it was released, as YYYY-MM-DD; empty when unknown.
 	StartDate string
@@ -96,9 +107,11 @@ var ErrNotATitle = errors.New("titlebuilder: entry is not a Title")
 // hold that entry, its sequel/prequel chain and every entry directly related
 // to the chain, as kitsu.Client.FetchGraph returns them.
 //
-// show is TMDB's listing of the same anime, used to fill gaps in Kitsu's
-// Episodes; nil builds from Kitsu alone. To find it, Build without one first
-// and search TMDB for the Title's Name and its first Season's StartDate.
+// show is TMDB's German listing of the same anime: the TV show for a Title
+// with Seasons, whose episodes give German Episode titles and fill gaps in
+// Kitsu's, or the movie for a Movie. It names the Title in German. nil
+// builds from Kitsu alone. To find it, Build without one first and search
+// TMDB for the Title's OriginalName and StartDate.
 //
 // It returns ErrNotFound when selectedID is not among entries and
 // ErrNotATitle when the entry can't be a Title.
@@ -113,7 +126,7 @@ func Build(selectedID string, entries []catalogue.Entry, show *catalogue.Show) (
 	case series:
 		return g.buildSeries(selected, show), nil
 	case movie:
-		return g.buildMovie(selected), nil
+		return g.buildMovie(selected, show), nil
 	case singleSeason:
 		return g.buildSingleSeason(selected, show), nil
 	default:
@@ -130,6 +143,13 @@ const (
 	movie             // a movie, or a special or OVA with a single episode
 	singleSeason      // a special or OVA with several, or not yet known, episodes
 )
+
+// OnChain reports whether e, when selected, gives a Title assembled from its
+// sequel/prequel chain (a TV or ONA entry). Building any other entry needs
+// only the entry itself and its relations.
+func OnChain(e catalogue.Entry) bool {
+	return formOf(&e) == series
+}
 
 func formOf(e *catalogue.Entry) form {
 	switch e.Subtype {
@@ -179,37 +199,49 @@ func (g graph) buildSeries(selected *catalogue.Entry, show *catalogue.Show) Titl
 	}
 	slices.SortFunc(seasons, byStartDate)
 
-	first := seasons[0]
-	return Title{
-		ID:       first.ID,
-		Name:     first.Name,
-		CoverURL: first.CoverURL,
-		Seasons:  newSeasons(seasons, show),
-		Related:  relatedTitles(append(others, g.linked(chain)...)),
-	}
+	t := newTitle(seasons[0], show)
+	t.Seasons = newSeasons(seasons, show)
+	t.Related = relatedTitles(append(others, g.linked(chain)...))
+	return t
 }
 
 // buildMovie makes a Movie of the selected entry.
-func (g graph) buildMovie(selected *catalogue.Entry) Title {
-	return Title{
-		ID:        selected.ID,
-		Name:      selected.Name,
-		CoverURL:  selected.CoverURL,
-		Movie:     true,
-		Streaming: selected.Streaming,
-		Related:   relatedTitles(g.linked([]*catalogue.Entry{selected})),
-	}
+func (g graph) buildMovie(selected *catalogue.Entry, show *catalogue.Show) Title {
+	t := newTitle(selected, show)
+	t.Movie = true
+	t.Streaming = selected.Streaming
+	t.Related = relatedTitles(g.linked([]*catalogue.Entry{selected}))
+	return t
 }
 
 // buildSingleSeason makes a Title whose only Season is the selected entry.
 func (g graph) buildSingleSeason(selected *catalogue.Entry, show *catalogue.Show) Title {
-	return Title{
-		ID:       selected.ID,
-		Name:     selected.Name,
-		CoverURL: selected.CoverURL,
-		Seasons:  newSeasons([]*catalogue.Entry{selected}, show),
-		Related:  relatedTitles(g.linked([]*catalogue.Entry{selected})),
+	t := newTitle(selected, show)
+	t.Seasons = newSeasons([]*catalogue.Entry{selected}, show)
+	t.Related = relatedTitles(g.linked([]*catalogue.Entry{selected}))
+	return t
+}
+
+// newTitle starts a Title known by entry e, without Seasons or Related
+// Titles.
+func newTitle(e *catalogue.Entry, show *catalogue.Show) Title {
+	name := shownName(e)
+	if show != nil {
+		name = cmp.Or(show.Name, name)
 	}
+	return Title{
+		ID:           e.ID,
+		Name:         name,
+		OriginalName: e.Name,
+		StartDate:    e.StartDate,
+		CoverURL:     e.CoverURL,
+	}
+}
+
+// shownName is how an entry is shown without the secondary Catalogue: its
+// English name if Kitsu has one, else its Kitsu name.
+func shownName(e *catalogue.Entry) string {
+	return cmp.Or(e.EnglishName, e.Name)
 }
 
 // chain returns start and every entry reachable from it through sequel and
@@ -314,7 +346,7 @@ func relatedTitles(candidates []*catalogue.Entry) []RelatedTitle {
 func newRelatedTitle(e *catalogue.Entry) RelatedTitle {
 	return RelatedTitle{
 		ID:        e.ID,
-		Name:      e.Name,
+		Name:      shownName(e),
 		StartDate: e.StartDate,
 		CoverURL:  e.CoverURL,
 		Movie:     formOf(e) == movie,
@@ -329,7 +361,7 @@ func newSeasons(entries []*catalogue.Entry, show *catalogue.Show) []Season {
 	for i, e := range entries {
 		seasons[i] = Season{
 			ID:        e.ID,
-			Name:      e.Name,
+			Name:      shownName(e),
 			StartDate: e.StartDate,
 			CoverURL:  e.CoverURL,
 			Episodes:  episodesOf(e, blocks[i]),
@@ -341,9 +373,10 @@ func newSeasons(entries []*catalogue.Entry, show *catalogue.Show) []Season {
 
 // episodesOf numbers an entry's Episodes 1..N, where N is the larger of its
 // episode count and the last Episode Kitsu has a title or air date for.
-// Placeholders past N are left out. Episode n takes the title and air date
-// Kitsu lacks from tmdb[n-1]; when Kitsu doesn't know the episode count, N
-// also covers all of tmdb, for long runners Kitsu lags behind on.
+// Placeholders past N are left out. Episode n is titled from tmdb[n-1] (in
+// German) when it has a title, else from Kitsu (usually English), and takes
+// the air date Kitsu lacks from it; when Kitsu doesn't know the episode
+// count, N also covers all of tmdb, for long runners Kitsu lags behind on.
 func episodesOf(e *catalogue.Entry, tmdb []catalogue.ShowEpisode) []Episode {
 	known := map[int]catalogue.Episode{}
 	last := e.EpisodeCount
@@ -365,7 +398,7 @@ func episodesOf(e *catalogue.Entry, tmdb []catalogue.ShowEpisode) []Episode {
 		n := i + 1
 		ep := Episode{Number: n, Title: known[n].Title, AirDate: known[n].AirDate}
 		if i < len(tmdb) {
-			ep.Title = cmp.Or(ep.Title, tmdb[i].Title)
+			ep.Title = cmp.Or(tmdb[i].Title, ep.Title)
 			ep.AirDate = cmp.Or(ep.AirDate, tmdb[i].AirDate)
 		}
 		episodes[i] = ep

@@ -53,7 +53,7 @@ A Title that has no Seasons or Episodes; it is watched in one go.
 _Avoid_: Film
 
 **Episode**:
-One instalment of a Season, numbered from 1 within that Season. It is known by its title when the Catalogue has one, otherwise by its number (E1, E2, ...).
+One instalment of a Season, numbered from 1 within that Season. It is known by its title when the Catalogue has one, otherwise by its number (Folge 1, Folge 2, ... in weebs' German UI).
 _Avoid_: Chapter, part
 
 **Catalogue**:

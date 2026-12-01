@@ -1,17 +1,19 @@
 // Package tmdb is the production adapter for the secondary Catalogue, TMDB's
-// API (https://developer.themoviedb.org). weebs uses it only to fill gaps in
-// Kitsu's Episodes; mapping its episodes onto Kitsu's Seasons is the Title
-// Builder's job.
+// API (https://developer.themoviedb.org). weebs uses it for German names and
+// Episode titles and to fill gaps in Kitsu's Episodes; mapping its episodes
+// onto Kitsu's Seasons is the Title Builder's job. Every request asks for
+// German (de-DE).
 package tmdb
 
 import (
 	"context"
 	"encoding/json"
-	"errors"
 	"fmt"
+	"maps"
 	"net/http"
 	"net/url"
 	"regexp"
+	"slices"
 	"strconv"
 	"strings"
 
@@ -24,8 +26,8 @@ const DefaultBaseURL = "https://api.themoviedb.org/3"
 // specialsSeason is the season number TMDB files specials under.
 const specialsSeason = 0
 
-// ErrNoShow means TMDB has no show that matches the one asked for.
-var ErrNoShow = errors.New("tmdb: no matching show")
+// language is the language weebs asks TMDB for.
+const language = "de-DE"
 
 // Client talks to the TMDB API.
 type Client struct {
@@ -41,38 +43,18 @@ func New(httpClient *http.Client, baseURL, token string) *Client {
 	return &Client{http: httpClient, baseURL: strings.TrimSuffix(baseURL, "/"), token: token}
 }
 
-// FindShow returns the show TMDB finds for name whose first episode aired
-// within a day of firstAired (YYYY-MM-DD), with all its regular episodes.
-// Kitsu's romaji names work as name. Matching on the date keeps remakes and
-// live-action adaptations of the same name apart.
+// FindShow returns the TV show TMDB finds for name whose first episode aired
+// within a day of firstAired (YYYY-MM-DD), without episodes. Kitsu's romaji
+// names work as name. Matching on the date keeps remakes and live-action
+// adaptations of the same name apart.
 //
-// It returns ErrNoShow when no search result matches.
+// It returns catalogue.ErrNotFound when no search result matches.
 func (c *Client) FindShow(ctx context.Context, name, firstAired string) (catalogue.Show, error) {
-	show, err := c.searchShow(ctx, name, firstAired)
-	if err != nil {
-		return catalogue.Show{}, err
-	}
-	seasons, err := c.fetchSeasonNumbers(ctx, show.ID)
-	if err != nil {
-		return catalogue.Show{}, err
-	}
-	for _, n := range seasons {
-		eps, err := c.fetchSeason(ctx, show.ID, n)
-		if err != nil {
-			return catalogue.Show{}, err
-		}
-		show.Episodes = append(show.Episodes, eps...)
-	}
-	return show, nil
-}
-
-// searchShow returns the first search result for name that first aired
-// within a day of firstAired, without episodes.
-func (c *Client) searchShow(ctx context.Context, name, firstAired string) (catalogue.Show, error) {
 	var res struct {
 		Results []struct {
 			ID           int    `json:"id"`
 			Name         string `json:"name"`
+			OriginalName string `json:"original_name"`
 			FirstAirDate string `json:"first_air_date"`
 		} `json:"results"`
 	}
@@ -81,10 +63,61 @@ func (c *Client) searchShow(ctx context.Context, name, firstAired string) (catal
 	}
 	for _, r := range res.Results {
 		if catalogue.WithinADay(r.FirstAirDate, firstAired) {
-			return catalogue.Show{ID: r.ID, Name: r.Name, FirstAirDate: r.FirstAirDate}, nil
+			return catalogue.Show{ID: r.ID, Name: germanName(r.Name, r.OriginalName), FirstAirDate: r.FirstAirDate}, nil
 		}
 	}
-	return catalogue.Show{}, fmt.Errorf("%w: %q first aired %s", ErrNoShow, name, firstAired)
+	return catalogue.Show{}, fmt.Errorf("tmdb: no show %q first aired %s: %w", name, firstAired, catalogue.ErrNotFound)
+}
+
+// FindMovie returns the movie TMDB finds for name that was released within a
+// day of released (YYYY-MM-DD), as a Show without episodes.
+//
+// It returns catalogue.ErrNotFound when no search result matches.
+func (c *Client) FindMovie(ctx context.Context, name, released string) (catalogue.Show, error) {
+	var res struct {
+		Results []struct {
+			ID            int    `json:"id"`
+			Title         string `json:"title"`
+			OriginalTitle string `json:"original_title"`
+			ReleaseDate   string `json:"release_date"`
+		} `json:"results"`
+	}
+	if err := c.get(ctx, "/search/movie", url.Values{"query": {name}}, &res); err != nil {
+		return catalogue.Show{}, err
+	}
+	for _, r := range res.Results {
+		if catalogue.WithinADay(r.ReleaseDate, released) {
+			return catalogue.Show{ID: r.ID, Name: germanName(r.Title, r.OriginalTitle), FirstAirDate: r.ReleaseDate}, nil
+		}
+	}
+	return catalogue.Show{}, fmt.Errorf("tmdb: no movie %q released %s: %w", name, released, catalogue.ErrNotFound)
+}
+
+// FetchEpisodes returns the episodes of TV show id's regular seasons, ordered
+// by season and number. Specials (season 0) are left out.
+func (c *Client) FetchEpisodes(ctx context.Context, id int) ([]catalogue.ShowEpisode, error) {
+	seasons, err := c.fetchSeasonNumbers(ctx, id)
+	if err != nil {
+		return nil, err
+	}
+	var eps []catalogue.ShowEpisode
+	for batch := range slices.Chunk(seasons, maxAppendedSeasons) {
+		more, err := c.fetchSeasons(ctx, id, batch)
+		if err != nil {
+			return nil, err
+		}
+		eps = append(eps, more...)
+	}
+	return eps, nil
+}
+
+// germanName returns TMDB's German name, or "" when it has none. Without a
+// German translation TMDB answers with the original name, e.g. Japanese.
+func germanName(name, original string) string {
+	if name == original {
+		return ""
+	}
+	return strings.TrimSpace(name)
 }
 
 // fetchSeasonNumbers returns the numbers of show id's regular seasons, in the
@@ -107,32 +140,63 @@ func (c *Client) fetchSeasonNumbers(ctx context.Context, id int) ([]int, error) 
 	return numbers, nil
 }
 
-// fetchSeason returns the episodes of season n of show id, ordered by number.
-func (c *Client) fetchSeason(ctx context.Context, id, n int) ([]catalogue.ShowEpisode, error) {
-	var res struct {
-		Episodes []struct {
-			EpisodeNumber int     `json:"episode_number"`
-			Name          string  `json:"name"`
-			AirDate       *string `json:"air_date"`
-		} `json:"episodes"`
+// maxAppendedSeasons is how many seasons TMDB returns in one request through
+// append_to_response.
+const maxAppendedSeasons = 20
+
+// seasonBody is a season as TMDB returns it.
+type seasonBody struct {
+	Episodes []struct {
+		EpisodeNumber int     `json:"episode_number"`
+		Name          string  `json:"name"`
+		AirDate       *string `json:"air_date"`
+	} `json:"episodes"`
+}
+
+// fetchSeasons returns the episodes of the given seasons of show id, in the
+// order of numbers and then by episode number, in one request.
+func (c *Client) fetchSeasons(ctx context.Context, id int, numbers []int) ([]catalogue.ShowEpisode, error) {
+	keys := make([]string, len(numbers))
+	for i, n := range numbers {
+		keys[i] = seasonKey(n)
 	}
-	if err := c.get(ctx, showPath(id)+"/season/"+strconv.Itoa(n), nil, &res); err != nil {
+	var res map[string]json.RawMessage
+	q := url.Values{"append_to_response": {strings.Join(keys, ",")}}
+	if err := c.get(ctx, showPath(id), q, &res); err != nil {
 		return nil, err
 	}
-	eps := make([]catalogue.ShowEpisode, 0, len(res.Episodes))
-	for _, e := range res.Episodes {
+	var eps []catalogue.ShowEpisode
+	for i, n := range numbers {
+		var season seasonBody
+		if err := json.Unmarshal(res[keys[i]], &season); err != nil {
+			return nil, fmt.Errorf("tmdb: show %d %s: %w", id, keys[i], err)
+		}
+		eps = append(eps, season.episodes(n)...)
+	}
+	return eps, nil
+}
+
+// episodes returns the season's episodes, as season n.
+func (s seasonBody) episodes(n int) []catalogue.ShowEpisode {
+	eps := make([]catalogue.ShowEpisode, 0, len(s.Episodes))
+	for _, e := range s.Episodes {
 		ep := catalogue.ShowEpisode{Season: n, Number: e.EpisodeNumber, Title: realTitle(e.Name)}
 		if e.AirDate != nil {
 			ep.AirDate = *e.AirDate
 		}
 		eps = append(eps, ep)
 	}
-	return eps, nil
+	return eps
+}
+
+// seasonKey is how append_to_response names season n.
+func seasonKey(n int) string {
+	return "season/" + strconv.Itoa(n)
 }
 
 // standInTitle matches the titles TMDB shows for episodes it has no real
-// title for yet.
-var standInTitle = regexp.MustCompile(`^Episode \d+$`)
+// title for yet, in English or German.
+var standInTitle = regexp.MustCompile(`^(Episode|Folge) \d+$`)
 
 // realTitle returns name, or "" when it is only a stand-in.
 func realTitle(name string) string {
@@ -149,10 +213,12 @@ func showPath(id int) string {
 
 // get decodes the JSON at path with query q into v.
 func (c *Client) get(ctx context.Context, path string, q url.Values, v any) error {
-	u := c.baseURL + path
-	if len(q) > 0 {
-		u += "?" + q.Encode()
+	q = maps.Clone(q)
+	if q == nil {
+		q = url.Values{}
 	}
+	q.Set("language", language)
+	u := c.baseURL + path + "?" + q.Encode()
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, u, nil)
 	if err != nil {
 		return err

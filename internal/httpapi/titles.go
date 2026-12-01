@@ -1,0 +1,161 @@
+package httpapi
+
+import (
+	"errors"
+	"net/http"
+
+	"github.com/Penomatikus/weebs/internal/app"
+	"github.com/Penomatikus/weebs/internal/catalogue"
+)
+
+// searchResultResponse is one result of GET /api/titles.
+type searchResultResponse struct {
+	ID           string `json:"id"`
+	Name         string `json:"name"`
+	OriginalName string `json:"originalName"`
+	CoverURL     string `json:"coverUrl,omitempty"`
+	StartDate    string `json:"startDate,omitempty"`
+	Movie        bool   `json:"movie"`
+	Seasons      int    `json:"seasons"`
+}
+
+// titleResponse is the body of GET /api/titles/{id}.
+type titleResponse struct {
+	ID           string                 `json:"id"`
+	Name         string                 `json:"name"`
+	OriginalName string                 `json:"originalName"`
+	StartDate    string                 `json:"startDate,omitempty"`
+	CoverURL     string                 `json:"coverUrl,omitempty"`
+	Movie        bool                   `json:"movie"`
+	Streaming    []streamingResponse    `json:"streaming"`
+	Seasons      []seasonResponse       `json:"seasons"`
+	Related      []relatedTitleResponse `json:"related"`
+}
+
+type seasonResponse struct {
+	ID        string              `json:"id"`
+	Name      string              `json:"name"`
+	StartDate string              `json:"startDate,omitempty"`
+	CoverURL  string              `json:"coverUrl,omitempty"`
+	Episodes  []episodeResponse   `json:"episodes"`
+	Streaming []streamingResponse `json:"streaming"`
+}
+
+type episodeResponse struct {
+	Number  int    `json:"number"`
+	Title   string `json:"title,omitempty"`
+	AirDate string `json:"airDate,omitempty"`
+}
+
+type streamingResponse struct {
+	Site string `json:"site"`
+	URL  string `json:"url"`
+}
+
+type relatedTitleResponse struct {
+	ID        string `json:"id"`
+	Name      string `json:"name"`
+	StartDate string `json:"startDate,omitempty"`
+	CoverURL  string `json:"coverUrl,omitempty"`
+	Movie     bool   `json:"movie"`
+}
+
+// routeTitles registers search and the Title page. Both need a signed-in
+// User.
+func routeTitles(mux *http.ServeMux, a *app.App) {
+	mux.HandleFunc("GET /api/titles", func(w http.ResponseWriter, r *http.Request) {
+		if _, ok := currentUser(w, r, a); !ok {
+			return
+		}
+		results, err := a.Search(r.Context(), r.URL.Query().Get("q"))
+		if err != nil {
+			catalogueError(w, r, err)
+			return
+		}
+		writeJSON(w, http.StatusOK, mapSlice(results, newSearchResultResponse))
+	})
+
+	mux.HandleFunc("GET /api/titles/{id}", func(w http.ResponseWriter, r *http.Request) {
+		if _, ok := currentUser(w, r, a); !ok {
+			return
+		}
+		t, err := a.Title(r.Context(), r.PathValue("id"))
+		if err != nil {
+			catalogueError(w, r, err)
+			return
+		}
+		writeJSON(w, http.StatusOK, newTitleResponse(t))
+	})
+
+}
+
+// catalogueError answers for an error from Search or Title.
+func catalogueError(w http.ResponseWriter, r *http.Request, err error) {
+	switch {
+	case errors.Is(err, app.ErrNoTitle):
+		writeError(w, http.StatusNotFound, "no such Title")
+	case errors.Is(err, app.ErrCatalogueUnavailable):
+		writeError(w, http.StatusServiceUnavailable, "the Catalogue is unavailable, try again later")
+	default:
+		internalError(w, r, err)
+	}
+}
+
+func newSearchResultResponse(r app.SearchResult) searchResultResponse {
+	return searchResultResponse{
+		ID:           r.ID,
+		Name:         r.Name,
+		OriginalName: r.OriginalName,
+		CoverURL:     r.CoverURL,
+		StartDate:    r.StartDate,
+		Movie:        r.Movie,
+		Seasons:      r.Seasons,
+	}
+}
+
+func newTitleResponse(t app.Title) titleResponse {
+	return titleResponse{
+		ID:           t.ID,
+		Name:         t.Name,
+		OriginalName: t.OriginalName,
+		StartDate:    t.StartDate,
+		CoverURL:     t.CoverURL,
+		Movie:        t.Movie,
+		Streaming:    mapSlice(t.Streaming, newStreamingResponse),
+		Seasons:      mapSlice(t.Seasons, newSeasonResponse),
+		Related:      mapSlice(t.Related, newRelatedTitleResponse),
+	}
+}
+
+func newSeasonResponse(s app.Season) seasonResponse {
+	return seasonResponse{
+		ID:        s.ID,
+		Name:      s.Name,
+		StartDate: s.StartDate,
+		CoverURL:  s.CoverURL,
+		Episodes:  mapSlice(s.Episodes, newEpisodeResponse),
+		Streaming: mapSlice(s.Streaming, newStreamingResponse),
+	}
+}
+
+func newEpisodeResponse(e app.Episode) episodeResponse {
+	return episodeResponse{Number: e.Number, Title: e.Title, AirDate: e.AirDate}
+}
+
+func newStreamingResponse(l catalogue.StreamingLink) streamingResponse {
+	return streamingResponse{Site: l.Site, URL: l.URL}
+}
+
+func newRelatedTitleResponse(r app.RelatedTitle) relatedTitleResponse {
+	return relatedTitleResponse{ID: r.ID, Name: r.Name, StartDate: r.StartDate, CoverURL: r.CoverURL, Movie: r.Movie}
+}
+
+// mapSlice applies f to each element of s. It never returns nil, so empty
+// lists encode as [] rather than null.
+func mapSlice[S, T any](s []S, f func(S) T) []T {
+	out := make([]T, len(s))
+	for i, v := range s {
+		out[i] = f(v)
+	}
+	return out
+}

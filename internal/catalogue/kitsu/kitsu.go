@@ -7,12 +7,15 @@ import (
 	"cmp"
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"maps"
 	"net/http"
 	"net/url"
 	"slices"
+	"strconv"
 	"strings"
+	"sync"
 
 	"github.com/Penomatikus/weebs/internal/catalogue"
 )
@@ -23,8 +26,11 @@ const DefaultBaseURL = "https://kitsu.app/api/edge"
 // pageLimit is the largest page size Kitsu allows.
 const pageLimit = "20"
 
+// searchLimit is how many hits Search returns.
+const searchLimit = "10"
+
 // animeFields are the anime attributes every request asks for.
-const animeFields = "canonicalTitle,subtype,episodeCount,startDate,status,posterImage"
+const animeFields = "canonicalTitle,titles,subtype,episodeCount,startDate,status,posterImage"
 
 // Client talks to the Kitsu API.
 type Client struct {
@@ -38,30 +44,79 @@ func New(httpClient *http.Client, baseURL string) *Client {
 	return &Client{http: httpClient, baseURL: strings.TrimSuffix(baseURL, "/")}
 }
 
+// Search returns the entries Kitsu finds for query, best match first, without
+// relations or details. Kitsu lists one hit per season, movie, special, ...
+func (c *Client) Search(ctx context.Context, query string) ([]catalogue.Entry, error) {
+	q := url.Values{
+		"filter[text]":  {query},
+		"page[limit]":   {searchLimit},
+		"fields[anime]": {animeFields},
+	}
+	var doc struct {
+		Data []resource `json:"data"`
+	}
+	if err := c.get(ctx, c.baseURL+"/anime?"+q.Encode(), &doc); err != nil {
+		return nil, err
+	}
+	hits := make([]catalogue.Entry, 0, len(doc.Data))
+	for _, r := range doc.Data {
+		var a animeAttributes
+		if err := json.Unmarshal(r.Attributes, &a); err != nil {
+			return nil, fmt.Errorf("kitsu: anime %s: %w", r.ID, err)
+		}
+		hits = append(hits, *a.entry(r.ID))
+	}
+	return hits, nil
+}
+
+// FetchChain fetches the entry with the given id and every entry reachable
+// from it through sequel and prequel relations, in the order walked, with
+// their Relations but without details. It is the cheap part of FetchGraph.
+func (c *Client) FetchChain(ctx context.Context, id string) ([]catalogue.Entry, error) {
+	selected, err := c.fetchEntry(ctx, id)
+	if err != nil {
+		return nil, err
+	}
+	chain, _, err := c.walkChain(ctx, selected)
+	if err != nil {
+		return nil, err
+	}
+	out := make([]catalogue.Entry, len(chain))
+	for i, e := range chain {
+		out[i] = *e
+	}
+	return out, nil
+}
+
 // FetchGraph fetches everything the Title Builder needs for the entry with
 // the given id: the entry itself, every entry reachable from it through
 // sequel and prequel relations (its chain), and a summary of every anime
 // entry directly related to the chain. The selected entry and the chain's
 // TV and ONA entries are Detailed: their Episodes and streaming links are
-// fetched too.
+// fetched too. A selected entry that isn't TV or ONA (a movie, special or
+// OVA) makes a Title of its own, so its chain is not walked: it is the only
+// chain entry.
 //
 // The chain comes first in the result, in the order it was walked from the
-// selected entry, followed by the related entries ordered by id.
+// selected entry, followed by the related entries ordered by id. It returns
+// catalogue.ErrNotFound when Kitsu has no entry with that id.
 func (c *Client) FetchGraph(ctx context.Context, id string) ([]catalogue.Entry, error) {
 	selected, err := c.fetchEntry(ctx, id)
 	if err != nil {
 		return nil, err
 	}
-	chain, neighbours, err := c.walkChain(ctx, selected)
+	chain, neighbours, err := c.walk(ctx, selected)
 	if err != nil {
 		return nil, err
 	}
+	var detailed []*catalogue.Entry
 	for _, e := range chain {
-		if e == selected || e.Subtype == catalogue.SubtypeTV || e.Subtype == catalogue.SubtypeONA {
-			if err := c.fetchDetails(ctx, e); err != nil {
-				return nil, err
-			}
+		if e == selected || isSeries(e) {
+			detailed = append(detailed, e)
 		}
+	}
+	if err := c.fetchAllDetails(ctx, detailed); err != nil {
+		return nil, err
 	}
 
 	out := make([]catalogue.Entry, 0, len(chain)+len(neighbours))
@@ -72,6 +127,29 @@ func (c *Client) FetchGraph(ctx context.Context, id string) ([]catalogue.Entry, 
 		out = append(out, *neighbours[nid])
 	}
 	return out, nil
+}
+
+// walk returns what the Title Builder needs around selected. A TV or ONA
+// entry makes a Title from its whole chain, so walk returns that chain and
+// its neighbours. Any other entry makes a Title of its own, so only its own
+// relations are fetched: the chain is just selected.
+func (c *Client) walk(ctx context.Context, selected *catalogue.Entry) ([]*catalogue.Entry, map[string]*catalogue.Entry, error) {
+	if isSeries(selected) {
+		return c.walkChain(ctx, selected)
+	}
+	rels, related, err := c.fetchRelations(ctx, selected.ID)
+	if err != nil {
+		return nil, nil, err
+	}
+	selected.Relations = rels
+	delete(related, selected.ID)
+	return []*catalogue.Entry{selected}, related, nil
+}
+
+// isSeries reports whether e is a TV or ONA entry, the kind that can be a
+// Season.
+func isSeries(e *catalogue.Entry) bool {
+	return e.Subtype == catalogue.SubtypeTV || e.Subtype == catalogue.SubtypeONA
 }
 
 // walkChain follows sequel and prequel relations from start, filling in the
@@ -106,6 +184,27 @@ func (c *Client) walkChain(ctx context.Context, start *catalogue.Entry) ([]*cata
 	return chain, neighbours, nil
 }
 
+// maxParallelDetails caps how many entries' details are fetched at once.
+// Each may fetch several pages in parallel itself.
+const maxParallelDetails = 3
+
+// fetchAllDetails fetches the details of every entry in entries,
+// maxParallelDetails at a time.
+func (c *Client) fetchAllDetails(ctx context.Context, entries []*catalogue.Entry) error {
+	errs := make([]error, len(entries))
+	slots := make(chan struct{}, maxParallelDetails)
+	var wg sync.WaitGroup
+	for i, e := range entries {
+		wg.Go(func() {
+			slots <- struct{}{}
+			defer func() { <-slots }()
+			errs[i] = c.fetchDetails(ctx, e)
+		})
+	}
+	wg.Wait()
+	return errors.Join(errs...)
+}
+
 // fetchDetails fills in e's Episodes and streaming links and marks it
 // Detailed.
 func (c *Client) fetchDetails(ctx context.Context, e *catalogue.Entry) error {
@@ -123,11 +222,12 @@ func (c *Client) fetchDetails(ctx context.Context, e *catalogue.Entry) error {
 // animeAttributes are the attributes of a Kitsu anime resource that weebs
 // reads.
 type animeAttributes struct {
-	CanonicalTitle string  `json:"canonicalTitle"`
-	Subtype        string  `json:"subtype"`
-	EpisodeCount   *int    `json:"episodeCount"`
-	StartDate      *string `json:"startDate"`
-	Status         string  `json:"status"`
+	CanonicalTitle string            `json:"canonicalTitle"`
+	Titles         map[string]string `json:"titles"`
+	Subtype        string            `json:"subtype"`
+	EpisodeCount   *int              `json:"episodeCount"`
+	StartDate      *string           `json:"startDate"`
+	Status         string            `json:"status"`
 	PosterImage    *struct {
 		Large    string `json:"large"`
 		Original string `json:"original"`
@@ -136,10 +236,11 @@ type animeAttributes struct {
 
 func (a animeAttributes) entry(id string) *catalogue.Entry {
 	e := &catalogue.Entry{
-		ID:      id,
-		Name:    a.CanonicalTitle,
-		Subtype: catalogue.Subtype(a.Subtype),
-		Status:  a.Status,
+		ID:          id,
+		Name:        a.CanonicalTitle,
+		EnglishName: cmp.Or(a.Titles["en"], a.Titles["en_us"]),
+		Subtype:     catalogue.Subtype(a.Subtype),
+		Status:      a.Status,
 	}
 	if a.EpisodeCount != nil {
 		e.EpisodeCount = *a.EpisodeCount
@@ -334,22 +435,105 @@ type page struct {
 	Links    struct {
 		Next string `json:"next"`
 	} `json:"links"`
+	Meta struct {
+		// Count is the size of the whole collection; 0 when Kitsu doesn't
+		// say.
+		Count int `json:"count"`
+	} `json:"meta"`
 }
 
-// eachPage calls fn with every page of the collection at u, following next
-// links.
+// maxParallelPages caps how many pages of one collection are fetched at
+// once.
+const maxParallelPages = 6
+
+// eachPage calls fn with every page of the collection at u, in order.
 func (c *Client) eachPage(ctx context.Context, u string, fn func(page) error) error {
-	for u != "" {
-		var p page
-		if err := c.get(ctx, u, &p); err != nil {
-			return err
-		}
+	first, err := c.getPage(ctx, u)
+	if err != nil {
+		return err
+	}
+	rest, err := c.restPages(ctx, u, first)
+	if err != nil {
+		return err
+	}
+	for _, p := range append([]page{first}, rest...) {
 		if err := fn(p); err != nil {
 			return err
 		}
-		u = p.Links.Next
 	}
 	return nil
+}
+
+// restPages fetches the pages after first, the page at u. When Kitsu says
+// how big the collection is, they are fetched in parallel (One Piece has 71
+// pages of episodes); otherwise next links are followed one by one.
+func (c *Client) restPages(ctx context.Context, u string, first page) ([]page, error) {
+	if first.Links.Next == "" {
+		return nil, nil
+	}
+	if first.Meta.Count == 0 || len(first.Data) == 0 {
+		return c.followNext(ctx, first)
+	}
+	urls, err := offsetURLs(u, len(first.Data), first.Meta.Count)
+	if err != nil {
+		return nil, err
+	}
+	return c.getPages(ctx, urls)
+}
+
+// offsetURLs returns the URLs of the pages after the first of the collection
+// at u, given its page size and total count.
+func offsetURLs(u string, size, count int) ([]string, error) {
+	parsed, err := url.Parse(u)
+	if err != nil {
+		return nil, err
+	}
+	var urls []string
+	for offset := size; offset < count; offset += size {
+		q := parsed.Query()
+		q.Set("page[limit]", strconv.Itoa(size))
+		q.Set("page[offset]", strconv.Itoa(offset))
+		parsed.RawQuery = q.Encode()
+		urls = append(urls, parsed.String())
+	}
+	return urls, nil
+}
+
+// getPages fetches the pages at urls, at most maxParallelPages at a time, and
+// returns them in the same order.
+func (c *Client) getPages(ctx context.Context, urls []string) ([]page, error) {
+	pages := make([]page, len(urls))
+	errs := make([]error, len(urls))
+	slots := make(chan struct{}, maxParallelPages)
+	var wg sync.WaitGroup
+	for i, u := range urls {
+		wg.Go(func() {
+			slots <- struct{}{}
+			defer func() { <-slots }()
+			pages[i], errs[i] = c.getPage(ctx, u)
+		})
+	}
+	wg.Wait()
+	return pages, errors.Join(errs...)
+}
+
+// followNext fetches the pages after p one by one through next links.
+func (c *Client) followNext(ctx context.Context, p page) ([]page, error) {
+	var pages []page
+	for u := p.Links.Next; u != ""; u = p.Links.Next {
+		var err error
+		if p, err = c.getPage(ctx, u); err != nil {
+			return nil, err
+		}
+		pages = append(pages, p)
+	}
+	return pages, nil
+}
+
+func (c *Client) getPage(ctx context.Context, u string) (page, error) {
+	var p page
+	err := c.get(ctx, u, &p)
+	return p, err
 }
 
 // get decodes the JSON:API document at u into v.
@@ -365,6 +549,9 @@ func (c *Client) get(ctx context.Context, u string, v any) error {
 		return fmt.Errorf("kitsu: %w", err)
 	}
 	defer res.Body.Close()
+	if res.StatusCode == http.StatusNotFound {
+		return fmt.Errorf("kitsu: GET %s: %w", u, catalogue.ErrNotFound)
+	}
 	if res.StatusCode != http.StatusOK {
 		return fmt.Errorf("kitsu: GET %s: %s", u, res.Status)
 	}

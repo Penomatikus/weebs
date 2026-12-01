@@ -20,8 +20,8 @@ Gotchas:
 
 Two test seams (issue #2, "Implementation Decisions"); everything else is internal and free to restructure:
 
-1. **App API** (`internal/app`): the single public interface, every behaviour reachable through it acting as a given User. It touches the outside world only through ports, each faked in tests: Clock (`internal/clock`), and later Catalogue and Notifier. `internal/httpapi` is a thin JSON transport over it with no behaviour of its own.
-2. **Title Builder**: pure function from Kitsu entries + TMDB data to a Title, tested table-style on recorded fixtures.
+1. **App API** (`internal/app`): the single public interface, every behaviour reachable through it acting as a given User. It touches the outside world only through ports, each faked in tests: Clock (`internal/clock`), the primary and secondary Catalogue (Kitsu and TMDB; fakes in `internal/catalogue/catalogtest`, serving recorded fixtures), and later Notifier. `internal/httpapi` is a thin JSON transport over it with no behaviour of its own.
+2. **Title Builder**: pure function from Kitsu entries + TMDB data to a Title, tested table-style on recorded fixtures (`internal/catalogue/catalogtest/fixtures`, recorded with `tools/recordkitsu` and `make record-tmdb`).
 
 Tests drive a seam and assert on what a User would observe; they never inspect database rows or internals. App API tests use a real database via `testdb.New(t)` and advance a `clock.Fake` for time-dependent behaviour.
 

@@ -1,7 +1,7 @@
 // Command recordkitsu records what the Kitsu adapter fetches for one entry as
-// a Title Builder test fixture:
+// a test fixture (see internal/catalogue/catalogtest):
 //
-//	go run ./tools/recordkitsu -id 48269 -o internal/titlebuilder/testdata/dandadan.json
+//	go run ./tools/recordkitsu -id 48269 -o internal/catalogue/catalogtest/fixtures/dandadan.json
 //
 // It calls the real Kitsu API, so recordings capture Kitsu as it is today.
 package main
@@ -19,7 +19,7 @@ import (
 	"github.com/Penomatikus/weebs/internal/catalogue/kitsu"
 )
 
-// fixture is the file format the Title Builder tests read.
+// fixture is the file format catalogtest reads.
 type fixture struct {
 	// Recorded is the date of the recording, as YYYY-MM-DD.
 	Recorded string `json:"recorded"`

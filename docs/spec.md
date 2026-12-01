@@ -25,11 +25,21 @@ weebs is a non-commercial hobby project for a small group of friends: no ads, no
   - **Change email**: current email, then the new email twice. weebs sends a confirmation link to the new address; the email is only changed when that link is clicked. The link works once, for 60 minutes, and stops working when another change is requested or the new address has been taken in the meantime. Until then the User signs in with the old address. Once the change is confirmed, every other device is signed out and the old address gets a notice that the email was changed. These emails are always sent, whether or not the User has opted in to email notifications.
 - Adding a Favourite stores the Title in weebs' copy of the Catalogue, like adding it to an Entry, so Profiles still show it when the Catalogue is down; it is refreshed weekly but never triggers notifications.
 
+## Language
+
+- weebs is in German: every page, button and message. Users are addressed informally (du).
+- A Title is shown by its German name from TMDB (e.g. *Frieren - Nach dem Ende der Reise*), else by its English name from Kitsu (e.g. *Demon Slayer: Kimetsu no Yaiba*), else by its Kitsu name, which is usually romaji. When the shown name differs from the Kitsu name, the Kitsu name is shown beneath it. Movies are looked up among TMDB's movies, everything else among its TV shows, by Kitsu name and start date as described under "Building Titles from the Catalogue".
+- Seasons and Related Titles on a Title's page show Kitsu's English name, else its Kitsu name: TMDB's seasons don't line up with weebs' Seasons, so they have no German names of their own.
+- Episode titles are German where TMDB has them (see below).
+- Search runs on Kitsu, which knows English, romaji and Japanese names but not German ones: *Frieren* finds Frieren, *Nach dem Ende der Reise* doesn't.
+- The TMDB notice (see Attribution) stays in English, word for word.
+
 ## Search and adding Titles
 
 - Search queries the primary Catalogue (Kitsu) live. Nothing is copied into weebs until a Title is added to an Entry.
-- Results show one entry per Title: Kitsu returns one hit per Season, and weebs groups them into their Title.
-- Selecting a result opens the Title's page, which lists its Seasons and its Related Titles (Movies, specials, OVAs).
+- Results show one entry per Title: Kitsu returns one hit per Season, and weebs groups them into their Title (by following each hit's sequel/prequel chain), shown where its best hit ranked. Movies, specials and OVAs are Titles of their own, so they stay separate results even when they belong with a Title.
+- Selecting a result opens the Title's page, which lists its Seasons (with their Episodes) and its Related Titles (Movies, specials, OVAs). Until the Title is in an Entry, the page is built live from Kitsu with gaps filled from TMDB; if TMDB is unavailable, it shows what Kitsu has.
+- Search and Title pages are only for signed-in Users.
 - From that page a Group or User adds to their Entry by choosing:
   - **All**: every Season plus every Related Title (each Related Title gets its own Entry);
   - **All seasons**: every Season, no Related Titles;
@@ -48,12 +58,12 @@ When a Title is first added to an Entry, weebs loads it from Kitsu, fills gaps (
 - A **Season** is a TV or ONA entry on the chain, ordered by start date. Separately listed parts of a split season (e.g. *Attack on Titan* Final Season Part 1 and Part 2) are separate Seasons. Announced Seasons (e.g. *Dandadan* Season 3) are included, with no Episodes until Kitsu lists some.
 - Recuts are dropped: a chain entry that is an alternative version of another chain entry that started earlier. This keeps the *Mugen Train* movie and drops its later 7-episode TV recut.
 - **Related Titles** are the movies, specials and OVAs on the chain (e.g. *Attack on Titan*'s one-episode "Final Chapters" specials) or linked to it as a side story, spinoff or "other", ordered by start date. Each is a Movie if it is a movie or has one episode, otherwise a Title with a single Season. Recaps (summary), alternative versions and settings, character crossovers (mostly adverts), music videos and TV or ONA series off the chain (e.g. *Attack on Titan: Junior High*) are not Related Titles.
-- Episodes are numbered from 1 within their Season, up to the larger of Kitsu's episode count and the last Episode Kitsu has a title or air date for. Kitsu also lists blank placeholders for Episodes that haven't aired, sometimes hundreds (e.g. *One Piece*); those are left out. When neither source has an Episode's title, it is shown by number (E1, E2, ...).
+- Episodes are numbered from 1 within their Season, up to the larger of Kitsu's episode count and the last Episode Kitsu has a title or air date for. Kitsu also lists blank placeholders for Episodes that haven't aired, sometimes hundreds (e.g. *One Piece*); those are left out. When neither source has an Episode's title, it is shown by number (Folge 1, Folge 2, ...).
 - Filling gaps from TMDB means mapping Kitsu's Seasons onto TMDB's differently split seasons (e.g. *Frieren* Season 2 Episode 1 is TMDB S1 E29; *Attack on Titan* Final Season Parts 1 and 2 are one TMDB season; TMDB keeps *Demon Slayer*'s dropped TV recut as a season of its own). It works as follows:
   - weebs finds the TMDB show by searching for the Title's Kitsu name and taking the result whose first episode aired within a day of the first Season's start. If none does, the Title is built from Kitsu alone rather than risk filling it from the wrong show (a remake or live-action adaptation of the same name).
   - TMDB's regular seasons are read as one run of episodes in order; its specials (season 0) are not used.
   - Each Season starts at the first TMDB episode that aired within a day of the Season's start or of its first Episode (the two sources often date the same broadcast a day apart), and its Episodes map onto TMDB's in order from there, up to where the next Season starts. A Season with no such episode, e.g. an announced one, gets nothing from TMDB.
-  - TMDB only fills what Kitsu lacks: an Episode's title or air date. Its stand-in titles ("Episode 12") don't count as titles.
+  - TMDB is asked in German. Its Episode titles win over Kitsu's (which are mostly English); Kitsu's are used where TMDB has none. For air dates TMDB only fills what Kitsu lacks. TMDB's stand-in titles ("Episode 12", "Folge 12") don't count as titles.
   - When Kitsu knows a Season's episode count, TMDB never changes it. When it doesn't (a Season still airing, e.g. *One Piece*), the Season also gets the Episodes TMDB lists after Kitsu's last known one, up to where the next Season starts.
 
 ## Refresh

@@ -1,0 +1,43 @@
+import { ApiError } from '#lib/api.ts';
+
+/** German wording and formats used across the app. */
+
+const dateFormat = new Intl.DateTimeFormat('de-DE', {
+	day: '2-digit',
+	month: '2-digit',
+	year: 'numeric'
+});
+
+/** Formats a YYYY-MM-DD date as e.g. 29.09.2023; '' when unknown. */
+export function formatDate(date?: string): string {
+	if (!date) {
+		return '';
+	}
+	const d = new Date(`${date}T00:00:00Z`);
+	return Number.isNaN(d.getTime()) ? date : dateFormat.format(d);
+}
+
+/** "1 Staffel", "3 Staffeln". */
+export function seasonsLabel(n: number): string {
+	return n === 1 ? '1 Staffel' : `${n} Staffeln`;
+}
+
+/** "1 Folge", "12 Folgen". */
+export function episodesLabel(n: number): string {
+	return n === 1 ? '1 Folge' : `${n} Folgen`;
+}
+
+/** A message for the User about a failed API call. */
+export function errorMessage(err: unknown): string {
+	if (err instanceof ApiError) {
+		switch (err.status) {
+			case 401:
+				return 'Bitte melde dich an.';
+			case 404:
+				return 'Diesen Titel gibt es nicht.';
+			case 503:
+				return 'Der Katalog ist gerade nicht erreichbar. Versuch es später noch einmal.';
+		}
+	}
+	return 'Etwas ist schiefgelaufen. Versuch es noch einmal.';
+}

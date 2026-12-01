@@ -1,0 +1,209 @@
+package app_test
+
+import (
+	"context"
+	"errors"
+	"testing"
+
+	"github.com/Penomatikus/weebs/internal/app"
+	"github.com/Penomatikus/weebs/internal/catalogue/catalogtest"
+)
+
+// newCatalogueApp returns an App on the recorded Catalogue fixtures. Search
+// and Title don't touch weebs' database, so it has none.
+func newCatalogueApp() (*app.App, *catalogtest.Kitsu, *catalogtest.TMDB) {
+	kitsu, tmdb := catalogtest.NewKitsu(), catalogtest.NewTMDB()
+	return app.New(app.Deps{Primary: kitsu, Secondary: tmdb}), kitsu, tmdb
+}
+
+func search(t *testing.T, a *app.App, query string) []app.SearchResult {
+	t.Helper()
+	results, err := a.Search(context.Background(), query)
+	if err != nil {
+		t.Fatalf("Search(%q): %v", query, err)
+	}
+	return results
+}
+
+// byID returns the results with the given id.
+func byID(results []app.SearchResult, id string) []app.SearchResult {
+	var out []app.SearchResult
+	for _, r := range results {
+		if r.ID == id {
+			out = append(out, r)
+		}
+	}
+	return out
+}
+
+func TestSearchMergesSeasonsIntoTheirTitle(t *testing.T) {
+	a, _, _ := newCatalogueApp()
+
+	results := search(t, a, "dandadan")
+
+	if len(results) != 1 {
+		t.Fatalf("got %d results, want Dandadan's three Season hits as one: %+v", len(results), results)
+	}
+	got := results[0]
+	if got.ID != "48269" || got.Name != "DAN DA DAN" || got.OriginalName != "Dandadan" || got.Seasons != 3 || got.StartDate != "2024-10-03" || got.Movie || got.CoverURL == "" {
+		t.Errorf("result = %+v", got)
+	}
+}
+
+func TestSearchKeepsMoviesAndSpinoffsSeparate(t *testing.T) {
+	a, _, _ := newCatalogueApp()
+
+	results := search(t, a, "attack on titan")
+
+	if aot := byID(results, "7442"); len(aot) != 1 || aot[0].Seasons != 6 {
+		t.Errorf("Attack on Titan results = %+v, want one with 6 Seasons", aot)
+	}
+	for _, season := range []string{"8671", "13569", "41982", "42422", "44240"} {
+		if len(byID(results, season)) != 0 {
+			t.Errorf("Season %s is a result of its own", season)
+		}
+	}
+	if jh := byID(results, "11315"); len(jh) != 1 {
+		t.Errorf("Junior High (an off-chain TV series) results = %+v, want its own", jh)
+	}
+	if fc := byID(results, "46038"); len(fc) != 1 || !fc[0].Movie {
+		t.Errorf("Final Chapters Part 1 results = %+v, want a Movie of its own", fc)
+	}
+	if mv := byID(results, "46301"); len(mv) != 0 {
+		t.Errorf("music video is a result: %+v", mv)
+	}
+}
+
+func TestSearchFindsTitleFromALaterSeasonOrRecut(t *testing.T) {
+	a, _, _ := newCatalogueApp()
+
+	results := search(t, a, "kimetsu no yaiba")
+
+	if ds := byID(results, "41370"); len(ds) != 1 || ds[0].Seasons != 4 {
+		t.Errorf("Demon Slayer results = %+v, want one with 4 Seasons", ds)
+	}
+	if recut := byID(results, "45249"); len(recut) != 0 {
+		t.Errorf("the dropped TV recut is a result: %+v", recut)
+	}
+	if movie := byID(results, "42586"); len(movie) != 1 || !movie[0].Movie || movie[0].StartDate != "2020-10-16" {
+		t.Errorf("Mugen Train results = %+v, want a Movie released 2020-10-16", movie)
+	}
+}
+
+func TestSearchNamesTitlesInGerman(t *testing.T) {
+	a, _, _ := newCatalogueApp()
+
+	frieren := byID(search(t, a, "frieren"), "46474")
+	if len(frieren) != 1 || frieren[0].Name != "Frieren - Nach dem Ende der Reise" || frieren[0].OriginalName != "Sousou no Frieren" {
+		t.Errorf("Frieren results = %+v, want TMDB's German name", frieren)
+	}
+	movie := byID(search(t, a, "kimetsu no yaiba"), "42586")
+	if len(movie) != 1 || movie[0].Name != "Demon Slayer: Kimetsu no Yaiba - Mugen Train" {
+		t.Errorf("Mugen Train results = %+v, want TMDB's German movie name", movie)
+	}
+}
+
+func TestSearchWithoutSecondaryCatalogueUsesEnglishNames(t *testing.T) {
+	a, _, tmdb := newCatalogueApp()
+	tmdb.Down = true
+
+	frieren := byID(search(t, a, "frieren"), "46474")
+	if len(frieren) != 1 || frieren[0].Name != "Frieren: Beyond Journey’s End" {
+		t.Errorf("Frieren results = %+v, want Kitsu's English name", frieren)
+	}
+}
+
+func TestSearchWithBlankQueryDoesNotAskTheCatalogue(t *testing.T) {
+	a, kitsu, _ := newCatalogueApp()
+	kitsu.Down = true
+
+	if results := search(t, a, "   "); results != nil {
+		t.Errorf("results = %+v, want none", results)
+	}
+}
+
+func TestSearchFailsWhenCatalogueIsDown(t *testing.T) {
+	a, kitsu, _ := newCatalogueApp()
+	kitsu.Down = true
+
+	if _, err := a.Search(context.Background(), "dandadan"); !errors.Is(err, app.ErrCatalogueUnavailable) {
+		t.Errorf("err = %v, want ErrCatalogueUnavailable", err)
+	}
+}
+
+func title(t *testing.T, a *app.App, id string) app.Title {
+	t.Helper()
+	got, err := a.Title(context.Background(), id)
+	if err != nil {
+		t.Fatalf("Title(%s): %v", id, err)
+	}
+	return got
+}
+
+func TestTitleFromAnySeason(t *testing.T) {
+	a, _, _ := newCatalogueApp()
+
+	got := title(t, a, "49240") // Frieren Season 2
+
+	if got.ID != "46474" || len(got.Seasons) != 3 {
+		t.Fatalf("Title = %s with %d Seasons, want 46474 with 3", got.ID, len(got.Seasons))
+	}
+	if got.Name != "Frieren - Nach dem Ende der Reise" || got.OriginalName != "Sousou no Frieren" {
+		t.Errorf("Title is named %q (original %q), want TMDB's German name", got.Name, got.OriginalName)
+	}
+	want := app.Episode{Number: 1, Title: "Lasst uns aufbrechen", AirDate: "2026-01-16"}
+	if ep := got.Seasons[1].Episodes[0]; ep != want {
+		t.Errorf("Season 2 E1 = %+v, want %+v", ep, want)
+	}
+}
+
+func TestTitleFillsGapsFromSecondaryCatalogue(t *testing.T) {
+	a, _, _ := newCatalogueApp()
+
+	got := title(t, a, "12")
+
+	eps := got.Seasons[0].Episodes
+	if len(eps) != 1180 || eps[1179].Title == "" {
+		t.Fatalf("One Piece has %d Episodes, want TMDB's 1180 with titles", len(eps))
+	}
+}
+
+func TestTitleWithoutSecondaryCatalogueUsesPrimaryAlone(t *testing.T) {
+	down, _, tmdb := newCatalogueApp()
+	tmdb.Down = true
+	none := app.New(app.Deps{Primary: catalogtest.NewKitsu()})
+
+	for name, a := range map[string]*app.App{"secondary down": down, "no secondary": none} {
+		t.Run(name, func(t *testing.T) {
+			got := title(t, a, "12")
+			if n := len(got.Seasons[0].Episodes); n != 1106 {
+				t.Errorf("One Piece has %d Episodes, want Kitsu's 1106", n)
+			}
+		})
+	}
+}
+
+func TestTitleOfMovie(t *testing.T) {
+	a, _, _ := newCatalogueApp()
+
+	got := title(t, a, "42586")
+
+	if !got.Movie || got.Seasons != nil || got.Name != "Demon Slayer: Kimetsu no Yaiba - Mugen Train" {
+		t.Errorf("Mugen Train = %q, Movie %v, %d Seasons", got.Name, got.Movie, len(got.Seasons))
+	}
+}
+
+func TestTitleErrors(t *testing.T) {
+	a, kitsu, _ := newCatalogueApp()
+
+	for _, id := range []string{"999999", "46301"} { // unknown; a music video
+		if _, err := a.Title(context.Background(), id); !errors.Is(err, app.ErrNoTitle) {
+			t.Errorf("Title(%s) err = %v, want ErrNoTitle", id, err)
+		}
+	}
+
+	kitsu.Down = true
+	if _, err := a.Title(context.Background(), "48269"); !errors.Is(err, app.ErrCatalogueUnavailable) {
+		t.Errorf("Catalogue down: err = %v, want ErrCatalogueUnavailable", err)
+	}
+}

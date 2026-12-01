@@ -8,7 +8,7 @@ db: ## Start the local Postgres
 	docker compose up -d --wait db
 
 api: ## Run a local dev build of the Go API on :8484 (needs `make db`); sign in as admin / password
-	go run -tags dev ./cmd/weebs
+	set -a && { [ ! -f .env ] || . ./.env; } && set +a && go run -tags dev ./cmd/weebs
 
 web-dev: ## Run the SvelteKit dev server, proxying /api to :8484
 	cd web && npm run dev
@@ -33,5 +33,5 @@ lint: ## go vet, gofmt, prettier and eslint
 	test -z "$$(gofmt -l . | grep -v '^web/node_modules/')"
 	cd web && npm run lint
 
-record-tmdb: ## Record a TMDB fixture: make record-tmdb QUERY="Sousou no Frieren" DATE=2023-09-29 OUT=path.json
-	set -a && . ./.env && set +a && go run ./tools/recordtmdb -query "$(QUERY)" -date "$(DATE)" -o "$(OUT)"
+record-tmdb: ## Record a TMDB fixture: make record-tmdb QUERY="Sousou no Frieren" DATE=2023-09-29 OUT=path.json [MOVIE=1]
+	set -a && . ./.env && set +a && go run ./tools/recordtmdb -query "$(QUERY)" -date "$(DATE)" $(if $(MOVIE),-movie) -o "$(OUT)"

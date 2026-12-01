@@ -4,6 +4,7 @@
     {
       "id": "46474",
       "name": "Sousou no Frieren",
+      "englishName": "Frieren: Beyond Journey’s End",
       "subtype": "TV",
       "episodeCount": 28,
       "startDate": "2023-09-29",
@@ -184,6 +185,7 @@
     {
       "id": "49240",
       "name": "Sousou no Frieren 2nd Season",
+      "englishName": "Frieren: Beyond Journey's End Season 2",
       "subtype": "TV",
       "episodeCount": 10,
       "startDate": "2026-01-16",
@@ -262,6 +264,7 @@
     {
       "id": "50629",
       "name": "Sousou no Frieren 3rd Season",
+      "englishName": "Frieren: Beyond Journey's End Season 3",
       "subtype": "TV",
       "startDate": "2027-10-31",
       "status": "unreleased",
@@ -329,6 +332,7 @@
     {
       "id": "48113",
       "name": "Yuusha",
+      "englishName": "The Brave",
       "subtype": "music",
       "episodeCount": 1,
       "startDate": "2023-09-29",
@@ -338,6 +342,7 @@
     {
       "id": "48642",
       "name": "Haru",
+      "englishName": "Sunny",
       "subtype": "music",
       "episodeCount": 1,
       "startDate": "2024-03-05",

@@ -20,11 +20,12 @@ For editor support of `dev.go`, add `-tags=dev` to gopls' `buildFlags`.
 
 The server reads these environment variables:
 
-| Variable       | Default | Meaning                                  |
-| -------------- | ------- | ---------------------------------------- |
-| `DATABASE_URL` | none    | Postgres connection URL (required)       |
-| `WEEBS_ADDR`   | `:8484` | Address the HTTP server listens on       |
+| Variable           | Default | Meaning                                                              |
+| ------------------ | ------- | -------------------------------------------------------------------- |
+| `DATABASE_URL`     | none    | Postgres connection URL (required)                                   |
+| `WEEBS_ADDR`       | `:8484` | Address the HTTP server listens on                                   |
+| `WEEBS_TMDB_TOKEN` | none    | TMDB API Read Access Token; without it, Titles come from Kitsu alone |
 
-`WEEBS_TMDB_TOKEN` (TMDB API Read Access Token) goes in the git-ignored `.env`; for now only `make record-tmdb` reads it.
+Locally, put `WEEBS_TMDB_TOKEN` in the git-ignored `.env` at the repo root: `make api` and `make record-tmdb` load it.
 
 The Makefile sets `DATABASE_URL` to the local Docker database.

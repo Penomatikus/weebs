@@ -4,7 +4,14 @@
 // Builder turns these into Titles; the Kitsu and TMDB adapters fetch them.
 package catalogue
 
-import "time"
+import (
+	"errors"
+	"time"
+)
+
+// ErrNotFound means the Catalogue has no such entry, or no Show matching the
+// one asked for.
+var ErrNotFound = errors.New("catalogue: not found")
 
 // Subtype is Kitsu's kind of entry.
 type Subtype string
@@ -42,8 +49,12 @@ const (
 type Entry struct {
 	// ID is Kitsu's anime id.
 	ID string `json:"id"`
-	// Name is Kitsu's canonical title for the entry.
+	// Name is Kitsu's canonical title for the entry, usually romaji, e.g.
+	// "Kimetsu no Yaiba".
 	Name string `json:"name"`
+	// EnglishName is the entry's English title, e.g. "Demon Slayer: Kimetsu
+	// no Yaiba"; empty when Kitsu has none.
+	EnglishName string `json:"englishName,omitempty"`
 	// Subtype is what kind of entry it is.
 	Subtype Subtype `json:"subtype"`
 	// EpisodeCount is how many episodes Kitsu says it has; 0 when Kitsu
@@ -106,18 +117,22 @@ type StreamingLink struct {
 	URL string `json:"url"`
 }
 
-// Show is an anime as TMDB lists it. TMDB splits seasons its own way (merged
-// cours, arc splits), so a Show's episodes are kept as one run in airing
-// order, and the Title Builder maps Kitsu's Seasons onto it by air date.
+// Show is an anime as TMDB lists it, in German: a TV show, or a movie (which
+// has no episodes). TMDB splits seasons its own way (merged cours, arc
+// splits), so a TV show's episodes are kept as one run in airing order, and
+// the Title Builder maps Kitsu's Seasons onto it by air date.
 type Show struct {
-	// ID is TMDB's TV show id.
+	// ID is TMDB's TV show or movie id.
 	ID int `json:"id"`
-	// Name is TMDB's name for the show.
-	Name string `json:"name"`
-	// FirstAirDate is when its first episode aired, as YYYY-MM-DD.
+	// Name is TMDB's German name, e.g. "Frieren - Nach dem Ende der Reise";
+	// empty when TMDB has no German name.
+	Name string `json:"name,omitempty"`
+	// FirstAirDate is when its first episode aired, or the movie was
+	// released, as YYYY-MM-DD.
 	FirstAirDate string `json:"firstAirDate,omitempty"`
 	// Episodes are the episodes of TMDB's regular seasons, ordered by season
-	// and number. Specials (TMDB's season 0) are left out.
+	// and number. Specials (TMDB's season 0) are left out. A movie, or a
+	// show found without fetching its episodes, has none.
 	Episodes []ShowEpisode `json:"episodes,omitempty"`
 }
 
@@ -128,8 +143,8 @@ type ShowEpisode struct {
 	// Number is TMDB's episode number. It usually counts from 1 within the
 	// season, but some shows number all their episodes in one run.
 	Number int `json:"number"`
-	// Title is the episode's title; empty when TMDB has none, or only a
-	// stand-in such as "Episode 12".
+	// Title is the episode's German title; empty when TMDB has none, or
+	// only a stand-in such as "Folge 12".
 	Title string `json:"title,omitempty"`
 	// AirDate is when the episode first aired, as YYYY-MM-DD; empty when
 	// unknown.

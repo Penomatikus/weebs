@@ -10,6 +10,7 @@ import (
 	"time"
 
 	"github.com/Penomatikus/weebs/internal/app"
+	"github.com/Penomatikus/weebs/internal/catalogue/catalogtest"
 	"github.com/Penomatikus/weebs/internal/clock"
 	"github.com/Penomatikus/weebs/internal/httpapi"
 	"github.com/Penomatikus/weebs/internal/testdb"
@@ -31,8 +32,10 @@ func newServer(t *testing.T) *httptest.Server {
 func newServerWithApp(t *testing.T) (*httptest.Server, *app.App) {
 	t.Helper()
 	a := app.New(app.Deps{
-		DB:    testdb.New(t),
-		Clock: clock.NewFake(time.Date(2026, 11, 30, 12, 0, 0, 0, time.UTC)),
+		DB:        testdb.New(t),
+		Clock:     clock.NewFake(time.Date(2026, 11, 30, 12, 0, 0, 0, time.UTC)),
+		Primary:   catalogtest.NewKitsu(),
+		Secondary: catalogtest.NewTMDB(),
 	})
 	srv := httptest.NewServer(httpapi.New(a, frontend))
 	t.Cleanup(srv.Close)

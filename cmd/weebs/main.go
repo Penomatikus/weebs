@@ -13,6 +13,8 @@ import (
 	"time"
 
 	"github.com/Penomatikus/weebs/internal/app"
+	"github.com/Penomatikus/weebs/internal/catalogue/kitsu"
+	"github.com/Penomatikus/weebs/internal/catalogue/tmdb"
 	"github.com/Penomatikus/weebs/internal/clock"
 	"github.com/Penomatikus/weebs/internal/db"
 	"github.com/Penomatikus/weebs/internal/httpapi"
@@ -52,7 +54,12 @@ func run() error {
 		return err
 	}
 
-	a := app.New(app.Deps{DB: pool, Clock: clock.System{}})
+	a := app.New(app.Deps{
+		DB:        pool,
+		Clock:     clock.System{},
+		Primary:   kitsu.New(catalogueHTTP, kitsu.DefaultBaseURL),
+		Secondary: secondaryCatalogue(os.Getenv("WEEBS_TMDB_TOKEN")),
+	})
 	if devSetup != nil {
 		if err := devSetup(ctx, a); err != nil {
 			return err
@@ -85,4 +92,17 @@ func run() error {
 	shutdownCtx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 	defer cancel()
 	return srv.Shutdown(shutdownCtx)
+}
+
+// catalogueHTTP is the HTTP client for the Catalogue's APIs.
+var catalogueHTTP = &http.Client{Timeout: 20 * time.Second}
+
+// secondaryCatalogue returns TMDB as the secondary Catalogue, or nil when no
+// token is set, in which case Titles are built from Kitsu alone.
+func secondaryCatalogue(token string) app.SecondaryCatalogue {
+	if token == "" {
+		slog.Warn("WEEBS_TMDB_TOKEN is not set; Titles are built from Kitsu alone")
+		return nil
+	}
+	return tmdb.New(catalogueHTTP, tmdb.DefaultBaseURL, token)
 }

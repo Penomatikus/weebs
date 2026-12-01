@@ -1,0 +1,93 @@
+package httpapi_test
+
+import (
+	"context"
+	"encoding/json"
+	"net/http"
+	"testing"
+)
+
+// signedInBrowser returns a browser signed in as a fresh User.
+func signedInBrowser(t *testing.T) *browser {
+	t.Helper()
+	srv, a := newServerWithApp(t)
+	if _, err := a.CreateUser(context.Background(), "Frieren", "frieren@example.com", "zoltraak-123"); err != nil {
+		t.Fatal(err)
+	}
+	b := newBrowser(t, srv.URL)
+	b.expect("POST", "/api/session", `{"login":"Frieren","password":"zoltraak-123"}`, http.StatusOK, `{"username":"Frieren"}`)
+	return b
+}
+
+func decode[T any](t *testing.T, body string) T {
+	t.Helper()
+	var v T
+	if err := json.Unmarshal([]byte(body), &v); err != nil {
+		t.Fatalf("decode %s: %v", body, err)
+	}
+	return v
+}
+
+func TestTitlesNeedSignIn(t *testing.T) {
+	b := newBrowser(t, newServer(t).URL)
+
+	b.expect("GET", "/api/titles?q=dandadan", "", http.StatusUnauthorized, `{"error":"not signed in"}`)
+	b.expect("GET", "/api/titles/48269", "", http.StatusUnauthorized, `{"error":"not signed in"}`)
+}
+
+func TestSearchTitles(t *testing.T) {
+	b := signedInBrowser(t)
+
+	status, body := b.do("GET", "/api/titles?q=dandadan", "")
+
+	type result struct {
+		ID      string `json:"id"`
+		Name    string `json:"name"`
+		Movie   bool   `json:"movie"`
+		Seasons int    `json:"seasons"`
+	}
+	got := decode[[]result](t, body)
+	if status != http.StatusOK || len(got) != 1 || got[0] != (result{ID: "48269", Name: "DAN DA DAN", Seasons: 3}) {
+		t.Fatalf("got %d %s", status, body)
+	}
+	b.expect("GET", "/api/titles?q=", "", http.StatusOK, `[]`)
+}
+
+func TestGetTitle(t *testing.T) {
+	b := signedInBrowser(t)
+
+	status, body := b.do("GET", "/api/titles/49240", "")
+
+	type episode struct {
+		Number  int    `json:"number"`
+		Title   string `json:"title"`
+		AirDate string `json:"airDate"`
+	}
+	got := decode[struct {
+		ID           string `json:"id"`
+		Name         string `json:"name"`
+		OriginalName string `json:"originalName"`
+		Seasons      []struct {
+			ID       string    `json:"id"`
+			Episodes []episode `json:"episodes"`
+		} `json:"seasons"`
+		Related []struct{} `json:"related"`
+	}](t, body)
+	if status != http.StatusOK || got.ID != "46474" || got.Name != "Frieren - Nach dem Ende der Reise" ||
+		got.OriginalName != "Sousou no Frieren" || len(got.Seasons) != 3 || got.Related == nil {
+		t.Fatalf("got %d %s", status, body)
+	}
+	want := episode{Number: 1, Title: "Lasst uns aufbrechen", AirDate: "2026-01-16"}
+	if ep := got.Seasons[1].Episodes[0]; ep != want {
+		t.Errorf("Season 2 E1 = %+v, want %+v", ep, want)
+	}
+	if s3 := got.Seasons[2]; s3.Episodes == nil || len(s3.Episodes) != 0 {
+		t.Errorf("announced Season 3 episodes = %v, want []", s3.Episodes)
+	}
+}
+
+func TestGetUnknownTitle(t *testing.T) {
+	b := signedInBrowser(t)
+
+	b.expect("GET", "/api/titles/999999", "", http.StatusNotFound, `{"error":"no such Title"}`)
+}

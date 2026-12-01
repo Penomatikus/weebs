@@ -1,9 +1,10 @@
 {
-  "recorded": "2026-11-30",
+  "recorded": "2026-12-01",
   "entries": [
     {
       "id": "41370",
       "name": "Kimetsu no Yaiba",
+      "englishName": "Demon Slayer: Kimetsu no Yaiba",
       "subtype": "TV",
       "episodeCount": 26,
       "startDate": "2019-04-06",
@@ -198,6 +199,7 @@
     {
       "id": "42586",
       "name": "Kimetsu no Yaiba: Mugen Ressha-hen",
+      "englishName": "Demon Slayer -Kimetsu no Yaiba- The Movie: Mugen Train",
       "subtype": "movie",
       "episodeCount": 1,
       "startDate": "2020-10-16",
@@ -221,6 +223,7 @@
     {
       "id": "44081",
       "name": "Kimetsu no Yaiba: Yuukaku-hen",
+      "englishName": "Demon Slayer: Kimetsu no Yaiba - Entertainment District Arc",
       "subtype": "TV",
       "episodeCount": 11,
       "startDate": "2021-12-05",
@@ -316,6 +319,7 @@
     {
       "id": "45249",
       "name": "Kimetsu no Yaiba: Mugen Ressha-hen",
+      "englishName": "Demon Slayer: Kimetsu no Yaiba - Mugen Train Arc",
       "subtype": "TV",
       "episodeCount": 7,
       "startDate": "2021-10-10",
@@ -391,6 +395,7 @@
     {
       "id": "45866",
       "name": "Kimetsu no Yaiba: Katanakaji no Sato-hen",
+      "englishName": "Demon Slayer: Kimetsu no Yaiba - Swordsmith Village Arc",
       "subtype": "TV",
       "episodeCount": 11,
       "startDate": "2023-04-09",
@@ -478,6 +483,7 @@
     {
       "id": "47635",
       "name": "Kimetsu no Yaiba: Hashira Geiko-hen",
+      "englishName": "Demon Slayer: Kimetsu no Yaiba - Hashira Training Arc",
       "subtype": "TV",
       "episodeCount": 8,
       "startDate": "2024-05-12",
@@ -546,6 +552,7 @@
     {
       "id": "49001",
       "name": "Kimetsu no Yaiba: Mugenjou-hen Movie 1 - Akaza Sairai",
+      "englishName": "Demon Slayer: Kimetsu no Yaiba - Infinity Castle - Part 1: Akaza Returns",
       "subtype": "movie",
       "episodeCount": 1,
       "startDate": "2025-07-18",
@@ -565,6 +572,7 @@
     {
       "id": "50005",
       "name": "Kimetsu no Yaiba: Mugenjou-hen Movie 2",
+      "englishName": "Demon Slayer: Kimetsu no Yaiba Infinity Castle Part 2",
       "subtype": "movie",
       "episodeCount": 1,
       "status": "tba",
@@ -577,51 +585,6 @@
       ]
     },
     {
-      "id": "47122",
-      "name": "Kimetsu no Yaiba: Jougen Shuuketsu, Soshite Katanakaji no Sato e",
-      "subtype": "movie",
-      "episodeCount": 1,
-      "startDate": "2023-02-03",
-      "status": "finished",
-      "coverUrl": "https://media.kitsu.app/anime/47122/poster_image/large-95c13abcdb57f63a499117f7b7019c13.jpeg"
-    },
-    {
-      "id": "44388",
-      "name": "Kimetsu no Yaiba: Kyoudai no Kizuna",
-      "subtype": "movie",
-      "episodeCount": 1,
-      "startDate": "2019-03-29",
-      "status": "finished",
-      "coverUrl": "https://media.kitsu.app/anime/poster_images/44388/large.jpg"
-    },
-    {
-      "id": "45254",
-      "name": "Kimetsu no Yaiba: Tsuzumi Yashiki Hen",
-      "subtype": "special",
-      "episodeCount": 1,
-      "startDate": "2021-09-18",
-      "status": "finished",
-      "coverUrl": "https://media.kitsu.app/anime/45254/poster_image/large-b5aa910429297118926689ab04a7d7fc.jpeg"
-    },
-    {
-      "id": "45253",
-      "name": "Kimetsu no Yaiba: Asakusa Hen",
-      "subtype": "special",
-      "episodeCount": 1,
-      "startDate": "2021-09-12",
-      "status": "finished",
-      "coverUrl": "https://media.kitsu.app/anime/45253/poster_image/large-8545b969b0447d0e125ad46fd911a9f5.jpeg"
-    },
-    {
-      "id": "49645",
-      "name": "Kimetsu no Yaiba x MLB Tokyo Series presented by Guggenheim",
-      "subtype": "ONA",
-      "episodeCount": 1,
-      "startDate": "2025-03-05",
-      "status": "finished",
-      "coverUrl": "https://media.kitsu.app/anime/49645/poster_image/large-6466e3d9cdf5c520947200e8c4fda4bc.jpeg"
-    },
-    {
       "id": "44063",
       "name": "Kimetsu Gakuen: Valentine-hen",
       "subtype": "ONA",
@@ -631,17 +594,19 @@
       "coverUrl": "https://media.kitsu.app/anime/poster_images/44063/large.jpg"
     },
     {
-      "id": "44390",
-      "name": "Kimetsu no Yaiba: Hashira Gou Kaigi - Chouyashiki Hen",
+      "id": "44388",
+      "name": "Kimetsu no Yaiba: Kyoudai no Kizuna",
+      "englishName": "Demon Slayer: Kimetsu no Yaiba Sibling`s Bond",
       "subtype": "movie",
       "episodeCount": 1,
-      "startDate": "2020-12-20",
+      "startDate": "2019-03-29",
       "status": "finished",
-      "coverUrl": "https://media.kitsu.app/anime/44390/poster_image/large-019354f5fb17ab07ff2d323a2bef6cee.jpeg"
+      "coverUrl": "https://media.kitsu.app/anime/poster_images/44388/large.jpg"
     },
     {
       "id": "44389",
       "name": "Kimetsu no Yaiba: Natagumo Yama Hen",
+      "englishName": "Demon Slayer: Kimetsu no Yaiba - Mt. Natagumo Arc",
       "subtype": "movie",
       "episodeCount": 1,
       "startDate": "2020-10-17",
@@ -649,13 +614,63 @@
       "coverUrl": "https://media.kitsu.app/anime/44389/poster_image/large-1773b16d0369f249daa0cde4db2b2501.jpeg"
     },
     {
+      "id": "44390",
+      "name": "Kimetsu no Yaiba: Hashira Gou Kaigi - Chouyashiki Hen",
+      "englishName": "Demon Slayer: Kimetsu no Yaiba - The Hashira Meeting Arc",
+      "subtype": "movie",
+      "episodeCount": 1,
+      "startDate": "2020-12-20",
+      "status": "finished",
+      "coverUrl": "https://media.kitsu.app/anime/44390/poster_image/large-019354f5fb17ab07ff2d323a2bef6cee.jpeg"
+    },
+    {
+      "id": "45253",
+      "name": "Kimetsu no Yaiba: Asakusa Hen",
+      "englishName": "Demon Slayer: Kimetsu no Yaiba - Asakusa Arc",
+      "subtype": "special",
+      "episodeCount": 1,
+      "startDate": "2021-09-12",
+      "status": "finished",
+      "coverUrl": "https://media.kitsu.app/anime/45253/poster_image/large-8545b969b0447d0e125ad46fd911a9f5.jpeg"
+    },
+    {
+      "id": "45254",
+      "name": "Kimetsu no Yaiba: Tsuzumi Yashiki Hen",
+      "englishName": "Demon Slayer: Kimetsu no Yaiba - Tsuzumi Mansion Arc",
+      "subtype": "special",
+      "episodeCount": 1,
+      "startDate": "2021-09-18",
+      "status": "finished",
+      "coverUrl": "https://media.kitsu.app/anime/45254/poster_image/large-b5aa910429297118926689ab04a7d7fc.jpeg"
+    },
+    {
       "id": "45828",
       "name": "Kimetsu Gakuen Monogatari: Kimetsu no Utage Tokubetsu-hen",
+      "englishName": "Kimetsu Gakuen Monogatari: Demon's Banquet Special Arc",
       "subtype": "special",
       "episodeCount": 3,
       "startDate": "2020-08-26",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/45828/poster_image/large-d97df919b31dc567b0851c92c768423d.jpeg"
+    },
+    {
+      "id": "47122",
+      "name": "Kimetsu no Yaiba: Jougen Shuuketsu, Soshite Katanakaji no Sato e",
+      "englishName": "Demon Slayer: Kimetsu no Yaiba -To the Swordsmith Village-",
+      "subtype": "movie",
+      "episodeCount": 1,
+      "startDate": "2023-02-03",
+      "status": "finished",
+      "coverUrl": "https://media.kitsu.app/anime/47122/poster_image/large-95c13abcdb57f63a499117f7b7019c13.jpeg"
+    },
+    {
+      "id": "49645",
+      "name": "Kimetsu no Yaiba x MLB Tokyo Series presented by Guggenheim",
+      "subtype": "ONA",
+      "episodeCount": 1,
+      "startDate": "2025-03-05",
+      "status": "finished",
+      "coverUrl": "https://media.kitsu.app/anime/49645/poster_image/large-6466e3d9cdf5c520947200e8c4fda4bc.jpeg"
     }
   ]
 }

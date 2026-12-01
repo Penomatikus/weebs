@@ -1,36 +1,18 @@
 package titlebuilder_test
 
 import (
-	"encoding/json"
 	"errors"
 	"fmt"
-	"os"
-	"path/filepath"
 	"reflect"
 	"testing"
 
-	"github.com/Penomatikus/weebs/internal/catalogue"
+	"github.com/Penomatikus/weebs/internal/catalogue/catalogtest"
 	"github.com/Penomatikus/weebs/internal/titlebuilder"
 )
 
-// Fixtures are recorded from the real Kitsu API with tools/recordkitsu.
-func load(t *testing.T, name string) []catalogue.Entry {
-	t.Helper()
-	data, err := os.ReadFile(filepath.Join("testdata", name+".json"))
-	if err != nil {
-		t.Fatal(err)
-	}
-	var f struct {
-		Entries []catalogue.Entry `json:"entries"`
-	}
-	if err := json.Unmarshal(data, &f); err != nil {
-		t.Fatal(err)
-	}
-	return f.Entries
-}
-
 // shape is the part of a Title the table compares: Seasons as "id:episodes"
-// and Related Titles as "id" (single-Season Title) or "id:movie".
+// and Related Titles as "id" (single-Season Title) or "id:movie". Without
+// TMDB, a Title's Name is Kitsu's English name.
 type shape struct {
 	ID      string
 	Name    string
@@ -67,7 +49,7 @@ var (
 		Related: []string{"7889", "7694", "8674", "42250:movie", "13718", "42247", "45959", "46038:movie", "47132:movie"},
 	}
 	demonSlayer = shape{
-		ID: "41370", Name: "Kimetsu no Yaiba",
+		ID: "41370", Name: "Demon Slayer: Kimetsu no Yaiba",
 		// The chain runs through the Mugen Train movie; its 7-episode TV
 		// recut (45249) is dropped. Kimetsu Gakuen (an off-chain ONA) and
 		// recaps are left out; the unannounced Movie 2 has no date, so it
@@ -89,7 +71,7 @@ func TestBuild(t *testing.T) {
 		{"movie in the middle of the chain", "demon-slayer", "41370", demonSlayer},
 		{"selecting the recut gives the same Title", "demon-slayer", "45249", demonSlayer},
 		{"announced Season has no Episodes yet", "dandadan", "48269", shape{
-			ID: "48269", Name: "Dandadan",
+			ID: "48269", Name: "DAN DA DAN",
 			Seasons: []string{"48269:12", "49425:12", "50163:0"},
 		}},
 		{"long runner stops at the last known Episode", "one-piece", "12", shape{
@@ -113,7 +95,7 @@ func TestBuild(t *testing.T) {
 			Related: []string{"8674", "13718"},
 		}},
 		{"selected movie is a Movie", "demon-slayer", "42586", shape{
-			ID: "42586", Name: "Kimetsu no Yaiba: Mugen Ressha-hen", Movie: true,
+			ID: "42586", Name: "Demon Slayer -Kimetsu no Yaiba- The Movie: Mugen Train", Movie: true,
 		}},
 		{"selected one-episode special is a Movie", "attack-on-titan", "46038", shape{
 			ID: "46038", Name: "Attack on Titan: The Final Season - Final Chapters Part 1", Movie: true,
@@ -121,7 +103,7 @@ func TestBuild(t *testing.T) {
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			title, err := titlebuilder.Build(tt.selected, load(t, tt.fixture), nil)
+			title, err := titlebuilder.Build(tt.selected, catalogtest.Entries(t, tt.fixture), nil)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -133,7 +115,7 @@ func TestBuild(t *testing.T) {
 }
 
 func TestBuildEpisodes(t *testing.T) {
-	dandadan, err := titlebuilder.Build("48269", load(t, "dandadan"), nil)
+	dandadan, err := titlebuilder.Build("48269", catalogtest.Entries(t, "dandadan"), nil)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -145,7 +127,7 @@ func TestBuildEpisodes(t *testing.T) {
 		t.Errorf("Dandadan S3 = %s with %d Episodes, want announced for 2027-12-31 with none", s3.StartDate, len(s3.Episodes))
 	}
 
-	onePiece, err := titlebuilder.Build("12", load(t, "one-piece"), nil)
+	onePiece, err := titlebuilder.Build("12", catalogtest.Entries(t, "one-piece"), nil)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -159,7 +141,7 @@ func TestBuildEpisodes(t *testing.T) {
 		}
 	}
 
-	movie, err := titlebuilder.Build("42586", load(t, "demon-slayer"), nil)
+	movie, err := titlebuilder.Build("42586", catalogtest.Entries(t, "demon-slayer"), nil)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -169,7 +151,7 @@ func TestBuildEpisodes(t *testing.T) {
 }
 
 func TestBuildStreaming(t *testing.T) {
-	title, err := titlebuilder.Build("48269", load(t, "dandadan"), nil)
+	title, err := titlebuilder.Build("48269", catalogtest.Entries(t, "dandadan"), nil)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -182,7 +164,7 @@ func TestBuildStreaming(t *testing.T) {
 }
 
 func TestBuildErrors(t *testing.T) {
-	entries := load(t, "attack-on-titan")
+	entries := catalogtest.Entries(t, "attack-on-titan")
 	if _, err := titlebuilder.Build("999999", entries, nil); !errors.Is(err, titlebuilder.ErrNotFound) {
 		t.Errorf("unknown entry: err = %v, want ErrNotFound", err)
 	}

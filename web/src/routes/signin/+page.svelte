@@ -2,6 +2,7 @@
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { ApiError } from '#lib/api.ts';
+	import { errorMessage } from '#lib/de.ts';
 	import { signIn } from '#lib/session.ts';
 
 	let login = $state('');
@@ -19,8 +20,8 @@
 		} catch (err) {
 			error =
 				err instanceof ApiError && err.status === 401
-					? 'Wrong username, email or password.'
-					: 'Something went wrong. Please try again.';
+					? 'Benutzername, E-Mail oder Passwort ist falsch.'
+					: errorMessage(err);
 		} finally {
 			busy = false;
 		}
@@ -28,18 +29,18 @@
 </script>
 
 <svelte:head>
-	<title>Sign in · weebs</title>
+	<title>Anmelden · weebs</title>
 </svelte:head>
 
-<main>
-	<h1>Sign in</h1>
+<section>
+	<h1>Anmelden</h1>
 	<form onsubmit={submit}>
 		<label>
-			Username or email
+			Benutzername oder E-Mail
 			<input bind:value={login} name="login" autocomplete="username" required />
 		</label>
 		<label>
-			Password
+			Passwort
 			<input
 				bind:value={password}
 				name="password"
@@ -51,16 +52,14 @@
 		{#if error}
 			<p role="alert">{error}</p>
 		{/if}
-		<button disabled={busy}>Sign in</button>
+		<button disabled={busy}>Anmelden</button>
 	</form>
-</main>
+</section>
 
 <style>
-	main {
+	section {
 		max-width: 22rem;
-		margin: 4rem auto;
-		padding: 0 1rem;
-		font-family: system-ui, sans-serif;
+		margin: 3rem auto;
 	}
 	form {
 		display: grid;
