@@ -96,3 +96,23 @@ export function episodeLabel(e: Episode): string {
 export function year(date?: string): string {
 	return date?.slice(0, 4) ?? '';
 }
+
+/** A music service's search for a soundtrack. */
+export interface SoundtrackLink {
+	site: string;
+	url: string;
+}
+
+/**
+ * Searches for the soundtrack of the Season or Movie called `name` on music
+ * services. weebs has no soundtrack data, so these open each service's
+ * search rather than the album itself.
+ */
+export function soundtrackLinks(name: string): SoundtrackLink[] {
+	const q = encodeURIComponent(`${name} Soundtrack`);
+	return [
+		{ site: 'Spotify', url: `https://open.spotify.com/search/${q}` },
+		{ site: 'Apple Music', url: `https://music.apple.com/de/search?term=${q}` },
+		{ site: 'YouTube Music', url: `https://music.youtube.com/search?q=${q}` }
+	];
+}

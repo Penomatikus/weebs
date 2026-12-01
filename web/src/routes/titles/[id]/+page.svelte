@@ -2,7 +2,13 @@
 	import { resolve } from '$app/paths';
 	import Summary from '#lib/Summary.svelte';
 	import { durationLabel, episodesLabel, formatDate, releaseLabel, seasonsLabel } from '#lib/de.ts';
-	import { episodeLabel, year, type Season, type StreamingLink } from '#lib/titles.ts';
+	import {
+		episodeLabel,
+		soundtrackLinks,
+		year,
+		type Season,
+		type StreamingLink
+	} from '#lib/titles.ts';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -23,6 +29,14 @@
 		return parts.join(' · ');
 	}
 
+	/**
+	 * What to search music services for: the Season's name, or the Title's
+	 * where TMDB only has a generic one such as "Staffel 1".
+	 */
+	function soundtrackName(season: Season): string {
+		return /^Staffel \d+$/.test(season.name) ? title.name : season.name;
+	}
+
 	/** "Erschienen am 16.10.2020 · 1h 57min" for a Movie. */
 	function movieMeta(): string {
 		return [releaseLabel(title.startDate, today), durationLabel(title.runtime)]
@@ -34,6 +48,25 @@
 <svelte:head>
 	<title>{title.name} · weebs</title>
 </svelte:head>
+
+{#snippet soundtrack(name: string)}
+	<div class="streaming">
+		<span class="label">Soundtrack</span>
+		{#each soundtrackLinks(name) as l (l.site)}
+			<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- external site -->
+			<a class="site music" href={l.url} target="_blank" rel="noreferrer">
+				<svg viewBox="0 0 24 24" aria-hidden="true">
+					<path d="M9 18V5l11-2v13" /><circle cx="6" cy="18" r="3" /><circle
+						cx="17"
+						cy="16"
+						r="3"
+					/>
+				</svg>
+				{l.site}
+			</a>
+		{/each}
+	</div>
+{/snippet}
 
 {#snippet streaming(links: StreamingLink[])}
 	{#if links.length === 0}
@@ -108,6 +141,7 @@
 					<div class="season-more">
 						{#if title.summary}<Summary text={title.summary} />{/if}
 						{@render streaming(title.streaming)}
+						{@render soundtrack(title.name)}
 					</div>
 				</div>
 			</div>
@@ -141,6 +175,7 @@
 							<div class="season-more">
 								{#if season.summary}<Summary text={season.summary} />{/if}
 								{@render streaming(season.streaming)}
+								{@render soundtrack(soundtrackName(season))}
 							</div>
 						</div>
 						{#if season.episodes.length > 0}
@@ -296,6 +331,15 @@
 	.credit a {
 		color: inherit;
 		text-decoration: underline;
+	}
+	.music {
+		padding: 0.3rem 0.75rem 0.3rem 0.6rem;
+		color: var(--muted);
+		font-weight: 500;
+	}
+	.music svg {
+		width: 0.85rem;
+		height: 0.85rem;
 	}
 	.nostream {
 		margin: 0;

@@ -29,6 +29,7 @@ weebs is a non-commercial hobby project for a small group of friends: no ads, no
 
 - weebs is in German: every page, button and message. Users are addressed informally (du).
 - A Title is shown by its German name from TMDB (e.g. *Frieren - Nach dem Ende der Reise*), else by its English name from Kitsu (e.g. *Demon Slayer: Kimetsu no Yaiba*), else by its Kitsu name, which is usually romaji. When the shown name differs from the Kitsu name, the Kitsu name is shown beneath it. Movies are looked up among TMDB's movies, everything else among its TV shows, by Kitsu name and start date as described under "Building Titles from the Catalogue".
+- Each Season and Movie links to a search for its soundtrack on Spotify, Apple Music and YouTube Music ("<name> Soundtrack"; for Seasons TMDB only names "Staffel 1", the Title's name). weebs has no soundtrack data of its own, so these open the services' search, not the album.
 - Seasons and Related Titles on a Title's page show Kitsu's English name, else its Kitsu name: TMDB's seasons don't line up with weebs' Seasons, so they have no German names of their own.
 - Episode titles are German where TMDB has them (see below).
 - Runtimes are shown in minutes up to an hour and in hours and minutes beyond: "24min", "1h 25min", "2h".

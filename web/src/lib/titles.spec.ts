@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { episodeLabel, getTitle, searchTitles, year } from './titles';
+import { episodeLabel, getTitle, searchTitles, soundtrackLinks, year } from './titles';
 
 function expectUrl(want: string): typeof fetch {
 	return (input) => {
@@ -38,5 +38,15 @@ describe('year', () => {
 
 	it('is empty when the date is unknown', () => {
 		expect(year(undefined)).toBe('');
+	});
+});
+
+describe('soundtrackLinks', () => {
+	it('searches each music service for the soundtrack', () => {
+		const links = soundtrackLinks('Frieren: Beyond Journey’s End Season 2');
+		expect(links.map((l) => l.site)).toEqual(['Spotify', 'Apple Music', 'YouTube Music']);
+		expect(links[0].url).toBe(
+			'https://open.spotify.com/search/Frieren%3A%20Beyond%20Journey%E2%80%99s%20End%20Season%202%20Soundtrack'
+		);
 	});
 });
