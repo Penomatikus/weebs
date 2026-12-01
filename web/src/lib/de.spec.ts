@@ -1,6 +1,13 @@
 import { describe, it, expect } from 'vitest';
 import { ApiError } from './api';
-import { episodesLabel, errorMessage, formatDate, releaseLabel, seasonsLabel } from './de';
+import {
+	durationLabel,
+	episodesLabel,
+	errorMessage,
+	formatDate,
+	releaseLabel,
+	seasonsLabel
+} from './de';
 
 describe('formatDate', () => {
 	it('formats dates the German way', () => {
@@ -53,5 +60,21 @@ describe('releaseLabel', () => {
 
 	it('admits an unknown date', () => {
 		expect(releaseLabel(undefined, '2026-12-01')).toBe('Erscheinungsdatum unbekannt');
+	});
+});
+
+describe('durationLabel', () => {
+	it('shows short runtimes in minutes', () => {
+		expect(durationLabel(24)).toBe('24 Min.');
+	});
+
+	it('shows long runtimes in hours and minutes', () => {
+		expect(durationLabel(117)).toBe('1 Std. 57 Min.');
+		expect(durationLabel(120)).toBe('2 Std.');
+	});
+
+	it('is empty when unknown', () => {
+		expect(durationLabel(undefined)).toBe('');
+		expect(durationLabel(0)).toBe('');
 	});
 });

@@ -3,6 +3,7 @@ package app_test
 import (
 	"context"
 	"errors"
+	"strings"
 	"testing"
 
 	"github.com/Penomatikus/weebs/internal/app"
@@ -190,6 +191,33 @@ func TestTitleOfMovie(t *testing.T) {
 
 	if !got.Movie || got.Seasons != nil || got.Name != "Demon Slayer: Kimetsu no Yaiba - Mugen Train" {
 		t.Errorf("Mugen Train = %q, Movie %v, %d Seasons", got.Name, got.Movie, len(got.Seasons))
+	}
+}
+
+func TestTitleSummarisesInGermanWithRuntimes(t *testing.T) {
+	a, _, _ := newCatalogueApp()
+
+	frieren := title(t, a, "46474")
+	mugen := title(t, a, "42586")
+
+	if s := frieren.Seasons[0]; !strings.HasPrefix(s.Summary, "Nach dem Sieg über den Dämonenkönig") || s.EpisodeRuntime != 25 {
+		t.Errorf("Frieren S1 = %.60q, %d minutes; want TMDB's German summary and 25", s.Summary, s.EpisodeRuntime)
+	}
+	if !strings.HasPrefix(mugen.Summary, "Tanjirō und seine Gefährten") || mugen.Runtime != 117 {
+		t.Errorf("Mugen Train = %.60q, %d minutes; want TMDB's German summary and 117", mugen.Summary, mugen.Runtime)
+	}
+}
+
+func TestTitleWithoutSecondaryCatalogueHasNoSummaries(t *testing.T) {
+	a, _, tmdb := newCatalogueApp()
+	tmdb.Down = true
+
+	frieren := title(t, a, "46474")
+
+	// Kitsu's summaries are English, so there are none; its episode length
+	// stands in for TMDB's runtimes.
+	if s := frieren.Seasons[0]; s.Summary != "" || s.EpisodeRuntime != 24 {
+		t.Errorf("Frieren S1 = %.60q, %d minutes; want no summary and Kitsu's 24", s.Summary, s.EpisodeRuntime)
 	}
 }
 

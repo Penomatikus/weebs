@@ -24,9 +24,9 @@ type Episode = titlebuilder.Episode
 type RelatedTitle = titlebuilder.RelatedTitle
 
 // Title returns the Title that the Catalogue entry id belongs to, built live
-// from the primary Catalogue, named and with Episode titles in German and
-// gaps filled from the secondary one. Any Season's id gives the same Title.
-// Nothing is stored.
+// from the primary Catalogue, named, summarised and with Episode titles in
+// German, with runtimes, and with gaps filled from the secondary one. Any
+// Season's id gives the same Title. Nothing is stored.
 //
 // It returns ErrNoTitle when there is no such Title and
 // ErrCatalogueUnavailable when the primary Catalogue fails. When only the
@@ -44,8 +44,10 @@ func (a *App) Title(ctx context.Context, id string) (Title, error) {
 	if show == nil {
 		return t, nil
 	}
-	if !t.Movie {
-		show.Episodes = a.fetchEpisodes(ctx, t, show.ID)
+	if t.Movie {
+		show.Runtime = a.fetchRuntime(ctx, t, show.ID)
+	} else {
+		show.Seasons = a.fetchSeasons(ctx, t, show.ID)
 	}
 	return titlebuilder.Build(id, entries, show)
 }
@@ -72,14 +74,24 @@ func (a *App) findSecondary(ctx context.Context, t Title) *catalogue.Show {
 	return &show
 }
 
-// fetchEpisodes returns the episodes of the secondary Catalogue's show id for
+// fetchSeasons returns the seasons of the secondary Catalogue's show id for
 // t, or none when it fails.
-func (a *App) fetchEpisodes(ctx context.Context, t Title, id int) []catalogue.ShowEpisode {
-	eps, err := a.secondary.FetchEpisodes(ctx, id)
+func (a *App) fetchSeasons(ctx context.Context, t Title, id int) []catalogue.ShowSeason {
+	seasons, err := a.secondary.FetchSeasons(ctx, id)
 	if err != nil {
 		secondaryFailed(ctx, t, err)
 	}
-	return eps
+	return seasons
+}
+
+// fetchRuntime returns the runtime of the secondary Catalogue's movie id for
+// t, or 0 when it fails.
+func (a *App) fetchRuntime(ctx context.Context, t Title, id int) int {
+	runtime, err := a.secondary.FetchRuntime(ctx, id)
+	if err != nil {
+		secondaryFailed(ctx, t, err)
+	}
+	return runtime
 }
 
 func secondaryFailed(ctx context.Context, t Title, err error) {

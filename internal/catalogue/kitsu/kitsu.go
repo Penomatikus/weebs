@@ -34,7 +34,7 @@ const searchLimit = "10"
 var popularOffsets = []string{"0", pageLimit}
 
 // animeFields are the anime attributes every request asks for.
-const animeFields = "canonicalTitle,titles,subtype,episodeCount,startDate,status,posterImage"
+const animeFields = "canonicalTitle,titles,subtype,episodeCount,episodeLength,startDate,status,posterImage"
 
 // Client talks to the Kitsu API.
 type Client struct {
@@ -261,6 +261,7 @@ type animeAttributes struct {
 	Titles         map[string]string `json:"titles"`
 	Subtype        string            `json:"subtype"`
 	EpisodeCount   *int              `json:"episodeCount"`
+	EpisodeLength  *int              `json:"episodeLength"`
 	StartDate      *string           `json:"startDate"`
 	Status         string            `json:"status"`
 	PosterImage    *struct {
@@ -279,6 +280,9 @@ func (a animeAttributes) entry(id string) *catalogue.Entry {
 	}
 	if a.EpisodeCount != nil {
 		e.EpisodeCount = *a.EpisodeCount
+	}
+	if a.EpisodeLength != nil {
+		e.EpisodeLength = *a.EpisodeLength
 	}
 	if a.StartDate != nil {
 		e.StartDate = *a.StartDate

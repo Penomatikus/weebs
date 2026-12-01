@@ -3,151 +3,182 @@
   "show": {
     "id": 240411,
     "name": "DAN DA DAN",
+    "overview": "Um zu beweisen, dass Geister und Aliens wirklich existieren, begeben sich zwei Jugendliche auf ein Abenteuer voller übernatürlicher Bedrohungen, aber auch echter Gefühle.",
     "firstAirDate": "2024-10-04",
-    "episodes": [
+    "seasons": [
       {
-        "season": 1,
         "number": 1,
-        "title": "Wenn das mal nicht der Anfang einer Liebe ist",
-        "airDate": "2024-10-04"
-      },
-      {
-        "season": 1,
-        "number": 2,
-        "title": "Wenn das mal kein Alien ist",
-        "airDate": "2024-10-11"
-      },
-      {
-        "season": 1,
-        "number": 3,
-        "title": "Wenn sich da mal nicht die Omas prügeln",
-        "airDate": "2024-10-18"
-      },
-      {
-        "season": 1,
-        "number": 4,
-        "title": "Lass uns die Turbo-Oma plattmachen",
-        "airDate": "2024-10-25"
-      },
-      {
-        "season": 1,
-        "number": 5,
-        "title": "Wo sind meine Eier?",
-        "airDate": "2024-11-01"
-      },
-      {
-        "season": 1,
-        "number": 6,
-        "title": "Die böse Frau ist da",
-        "airDate": "2024-11-08"
-      },
-      {
-        "season": 1,
-        "number": 7,
-        "title": "In einer besseren Welt",
-        "airDate": "2024-11-15"
-      },
-      {
-        "season": 1,
-        "number": 8,
-        "title": "Irgendwie bin ich schlecht drauf",
-        "airDate": "2024-11-22"
-      },
-      {
-        "season": 1,
-        "number": 9,
-        "title": "Fusion! Serpo-Dover-Demon-Nessie",
-        "airDate": "2024-11-29"
-      },
-      {
-        "season": 1,
-        "number": 10,
-        "title": "Habt ihr die Rinderentführung gesehen?",
-        "airDate": "2024-12-06"
-      },
-      {
-        "season": 1,
-        "number": 11,
-        "title": "Die erste Liebe",
-        "airDate": "2024-12-13"
-      },
-      {
-        "season": 1,
-        "number": 12,
-        "title": "Auf zum verfluchten Haus",
-        "airDate": "2024-12-20"
-      },
-      {
-        "season": 1,
-        "number": 13,
-        "title": "Das ist also die Legende von der Riesenschlange",
-        "airDate": "2025-07-04"
-      },
-      {
-        "season": 1,
-        "number": 14,
-        "title": "Der Böse Blick",
-        "airDate": "2025-07-11"
-      },
-      {
-        "season": 1,
-        "number": 15,
-        "title": "Du wirst bitterböse dafür bezahlen",
-        "airDate": "2025-07-18"
-      },
-      {
-        "season": 1,
-        "number": 16,
-        "title": "Das ist doch viel zu gefährlich",
-        "airDate": "2025-07-25"
-      },
-      {
-        "season": 1,
-        "number": 17,
-        "title": "Lasst uns alle zusammen übernachten",
-        "airDate": "2025-08-01"
-      },
-      {
-        "season": 1,
-        "number": 18,
-        "title": "Er gehört jetzt zur Familie",
-        "airDate": "2025-08-08"
-      },
-      {
-        "season": 1,
-        "number": 19,
-        "title": "Das ist irgendwie ganz schön verwirrend",
-        "airDate": "2025-08-15"
-      },
-      {
-        "season": 1,
-        "number": 20,
-        "title": "Hau rein, Okarun!",
-        "airDate": "2025-08-22"
-      },
-      {
-        "season": 1,
-        "number": 21,
-        "title": "Ich möchte das Haus wiederaufbauen",
-        "airDate": "2025-08-29"
-      },
-      {
-        "season": 1,
-        "number": 22,
-        "title": "Die geheime Kunst der Beliebtheit",
-        "airDate": "2025-09-05"
-      },
-      {
-        "season": 1,
-        "number": 23,
-        "title": "Na, wenn das mal kein Kaijū ist!",
-        "airDate": "2025-09-12"
-      },
-      {
-        "season": 1,
-        "number": 24,
-        "title": "Das scheppert! Weltraum-Kaiju vs. Riesenrobo!",
-        "airDate": "2025-09-19"
+        "overview": "Die Schülerin Momo Ayase glaubt an Geister, ihr schüchterner Mitschüler Ken Takakura dagegen an Aliens – als die beiden Beweise für ihre Theorien suchen, landen sie prompt mitten im echten Kampf gegen übernatürliche Mächte. Gemeinsam mit ihrer Mitschülerin Aira Shiratori und Momos spiritueller Großmutter Seiko stürzen sie sich in rasante Abenteuer, um Ken von seinem  Fluch zu erlösen.",
+        "episodes": [
+          {
+            "season": 1,
+            "number": 1,
+            "title": "Wenn das mal nicht der Anfang einer Liebe ist",
+            "airDate": "2024-10-04",
+            "runtime": 24
+          },
+          {
+            "season": 1,
+            "number": 2,
+            "title": "Wenn das mal kein Alien ist",
+            "airDate": "2024-10-11",
+            "runtime": 24
+          },
+          {
+            "season": 1,
+            "number": 3,
+            "title": "Wenn sich da mal nicht die Omas prügeln",
+            "airDate": "2024-10-18",
+            "runtime": 24
+          },
+          {
+            "season": 1,
+            "number": 4,
+            "title": "Lass uns die Turbo-Oma plattmachen",
+            "airDate": "2024-10-25",
+            "runtime": 24
+          },
+          {
+            "season": 1,
+            "number": 5,
+            "title": "Wo sind meine Eier?",
+            "airDate": "2024-11-01",
+            "runtime": 24
+          },
+          {
+            "season": 1,
+            "number": 6,
+            "title": "Die böse Frau ist da",
+            "airDate": "2024-11-08",
+            "runtime": 24
+          },
+          {
+            "season": 1,
+            "number": 7,
+            "title": "In einer besseren Welt",
+            "airDate": "2024-11-15",
+            "runtime": 24
+          },
+          {
+            "season": 1,
+            "number": 8,
+            "title": "Irgendwie bin ich schlecht drauf",
+            "airDate": "2024-11-22",
+            "runtime": 24
+          },
+          {
+            "season": 1,
+            "number": 9,
+            "title": "Fusion! Serpo-Dover-Demon-Nessie",
+            "airDate": "2024-11-29",
+            "runtime": 24
+          },
+          {
+            "season": 1,
+            "number": 10,
+            "title": "Habt ihr die Rinderentführung gesehen?",
+            "airDate": "2024-12-06",
+            "runtime": 24
+          },
+          {
+            "season": 1,
+            "number": 11,
+            "title": "Die erste Liebe",
+            "airDate": "2024-12-13",
+            "runtime": 24
+          },
+          {
+            "season": 1,
+            "number": 12,
+            "title": "Auf zum verfluchten Haus",
+            "airDate": "2024-12-20",
+            "runtime": 24
+          },
+          {
+            "season": 1,
+            "number": 13,
+            "title": "Das ist also die Legende von der Riesenschlange",
+            "airDate": "2025-07-04",
+            "runtime": 24
+          },
+          {
+            "season": 1,
+            "number": 14,
+            "title": "Der Böse Blick",
+            "airDate": "2025-07-11",
+            "runtime": 24
+          },
+          {
+            "season": 1,
+            "number": 15,
+            "title": "Du wirst bitterböse dafür bezahlen",
+            "airDate": "2025-07-18",
+            "runtime": 24
+          },
+          {
+            "season": 1,
+            "number": 16,
+            "title": "Das ist doch viel zu gefährlich",
+            "airDate": "2025-07-25",
+            "runtime": 24
+          },
+          {
+            "season": 1,
+            "number": 17,
+            "title": "Lasst uns alle zusammen übernachten",
+            "airDate": "2025-08-01",
+            "runtime": 24
+          },
+          {
+            "season": 1,
+            "number": 18,
+            "title": "Er gehört jetzt zur Familie",
+            "airDate": "2025-08-08",
+            "runtime": 24
+          },
+          {
+            "season": 1,
+            "number": 19,
+            "title": "Das ist irgendwie ganz schön verwirrend",
+            "airDate": "2025-08-15",
+            "runtime": 24
+          },
+          {
+            "season": 1,
+            "number": 20,
+            "title": "Hau rein, Okarun!",
+            "airDate": "2025-08-22",
+            "runtime": 24
+          },
+          {
+            "season": 1,
+            "number": 21,
+            "title": "Ich möchte das Haus wiederaufbauen",
+            "airDate": "2025-08-29",
+            "runtime": 24
+          },
+          {
+            "season": 1,
+            "number": 22,
+            "title": "Die geheime Kunst der Beliebtheit",
+            "airDate": "2025-09-05",
+            "runtime": 24
+          },
+          {
+            "season": 1,
+            "number": 23,
+            "title": "Na, wenn das mal kein Kaijū ist!",
+            "airDate": "2025-09-12",
+            "runtime": 24
+          },
+          {
+            "season": 1,
+            "number": 24,
+            "title": "Das scheppert! Weltraum-Kaiju vs. Riesenrobo!",
+            "airDate": "2025-09-19",
+            "runtime": 24
+          }
+        ]
       }
     ]
   }

@@ -27,18 +27,22 @@ type titleResponse struct {
 	StartDate    string                 `json:"startDate,omitempty"`
 	CoverURL     string                 `json:"coverUrl,omitempty"`
 	Movie        bool                   `json:"movie"`
+	Summary      string                 `json:"summary,omitempty"`
+	Runtime      int                    `json:"runtime,omitempty"`
 	Streaming    []streamingResponse    `json:"streaming"`
 	Seasons      []seasonResponse       `json:"seasons"`
 	Related      []relatedTitleResponse `json:"related"`
 }
 
 type seasonResponse struct {
-	ID        string              `json:"id"`
-	Name      string              `json:"name"`
-	StartDate string              `json:"startDate,omitempty"`
-	CoverURL  string              `json:"coverUrl,omitempty"`
-	Episodes  []episodeResponse   `json:"episodes"`
-	Streaming []streamingResponse `json:"streaming"`
+	ID             string              `json:"id"`
+	Name           string              `json:"name"`
+	StartDate      string              `json:"startDate,omitempty"`
+	CoverURL       string              `json:"coverUrl,omitempty"`
+	Summary        string              `json:"summary,omitempty"`
+	EpisodeRuntime int                 `json:"episodeRuntime,omitempty"`
+	Episodes       []episodeResponse   `json:"episodes"`
+	Streaming      []streamingResponse `json:"streaming"`
 }
 
 type episodeResponse struct {
@@ -137,6 +141,8 @@ func newTitleResponse(t app.Title) titleResponse {
 		StartDate:    t.StartDate,
 		CoverURL:     t.CoverURL,
 		Movie:        t.Movie,
+		Summary:      t.Summary,
+		Runtime:      t.Runtime,
 		Streaming:    mapSlice(t.Streaming, newStreamingResponse),
 		Seasons:      mapSlice(t.Seasons, newSeasonResponse),
 		Related:      mapSlice(t.Related, newRelatedTitleResponse),
@@ -145,12 +151,14 @@ func newTitleResponse(t app.Title) titleResponse {
 
 func newSeasonResponse(s app.Season) seasonResponse {
 	return seasonResponse{
-		ID:        s.ID,
-		Name:      s.Name,
-		StartDate: s.StartDate,
-		CoverURL:  s.CoverURL,
-		Episodes:  mapSlice(s.Episodes, newEpisodeResponse),
-		Streaming: mapSlice(s.Streaming, newStreamingResponse),
+		ID:             s.ID,
+		Name:           s.Name,
+		StartDate:      s.StartDate,
+		CoverURL:       s.CoverURL,
+		Summary:        s.Summary,
+		EpisodeRuntime: s.EpisodeRuntime,
+		Episodes:       mapSlice(s.Episodes, newEpisodeResponse),
+		Streaming:      mapSlice(s.Streaming, newStreamingResponse),
 	}
 }
 

@@ -6,6 +6,7 @@
       "name": "One Piece",
       "englishName": "One Piece",
       "subtype": "TV",
+      "episodeLength": 24,
       "startDate": "1999-10-20",
       "status": "current",
       "coverUrl": "https://media.kitsu.app/anime/poster_images/12/large.jpg",
@@ -6466,6 +6467,7 @@
       "englishName": "One Piece Special: Open Upon the Great Sea! A Father's Huge",
       "subtype": "special",
       "episodeCount": 1,
+      "episodeLength": 46,
       "startDate": "2003-04-06",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/poster_images/1113/large.jpg"
@@ -6476,6 +6478,7 @@
       "englishName": "One Piece Special: Protect! The Last Great Performance",
       "subtype": "special",
       "episodeCount": 1,
+      "episodeLength": 45,
       "startDate": "2003-12-14",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/poster_images/1114/large.jpg"
@@ -6486,6 +6489,7 @@
       "englishName": "One Piece - Episode of Sabo: Bond of Three Brothers - A Miraculous Reunion and an Inherited Will",
       "subtype": "special",
       "episodeCount": 1,
+      "episodeLength": 106,
       "startDate": "2015-08-22",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/11292/poster_image/large-a83fb42f3a707b1513d4efa5a7016372.jpeg"
@@ -6495,6 +6499,7 @@
       "name": "One Piece Film: Gold",
       "subtype": "movie",
       "episodeCount": 1,
+      "episodeLength": 120,
       "startDate": "2016-07-23",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/poster_images/11351/large.jpg"
@@ -6504,6 +6509,7 @@
       "name": "One Piece: Adventure of Nebulandia",
       "subtype": "special",
       "episodeCount": 1,
+      "episodeLength": 106,
       "startDate": "2015-12-19",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/poster_images/11551/large.jpg"
@@ -6513,6 +6519,7 @@
       "name": "One Piece: Long Ring Long Land-hen",
       "subtype": "special",
       "episodeCount": 1,
+      "episodeLength": 75,
       "startDate": "2015-12-11",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/poster_images/13048/large.jpg"
@@ -6523,6 +6530,7 @@
       "englishName": "One Piece: Episode of East Blue",
       "subtype": "special",
       "episodeCount": 1,
+      "episodeLength": 106,
       "startDate": "2017-08-26",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/13623/poster_image/large-efb9e89c74214b17fd8957483967177b.jpeg"
@@ -6532,6 +6540,7 @@
       "name": "One Piece: Nenmatsu Tokubetsu Kikaku! Mugiwara no Luffy Oyabun Torimonochou",
       "subtype": "special",
       "episodeCount": 1,
+      "episodeLength": 42,
       "startDate": "2005-12-18",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/poster_images/1819/large.jpg"
@@ -6542,6 +6551,7 @@
       "englishName": "One Piece The Movie: Episode of Alabasta - The Desert Princess and the Pirates",
       "subtype": "movie",
       "episodeCount": 1,
+      "episodeLength": 90,
       "startDate": "2007-03-03",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/poster_images/1906/large.jpg"
@@ -6552,6 +6562,7 @@
       "englishName": "One Piece: Django's Dance Carnival",
       "subtype": "movie",
       "episodeCount": 1,
+      "episodeLength": 6,
       "startDate": "2001-03-03",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/poster_images/2162/large.jpg"
@@ -6561,6 +6572,7 @@
       "name": "One Piece: Yume no Soccer Ou!",
       "subtype": "movie",
       "episodeCount": 1,
+      "episodeLength": 5,
       "startDate": "2002-03-02",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/poster_images/2163/large.jpg"
@@ -6570,6 +6582,7 @@
       "name": "One Piece: Mezase! Kaizoku Yakyuu Ou",
       "subtype": "movie",
       "episodeCount": 1,
+      "episodeLength": 5,
       "startDate": "2004-03-06",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/poster_images/2260/large.jpg"
@@ -6579,6 +6592,7 @@
       "name": "One Piece: Straw Hat Theater",
       "subtype": "special",
       "episodeCount": 5,
+      "episodeLength": 3,
       "startDate": "2006-10-01",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/poster_images/2443/large.jpg"
@@ -6588,6 +6602,7 @@
       "name": "One Piece Movie 9: Episode of Chopper Plus - Fuyu ni Saku, Kiseki no Sakura",
       "subtype": "movie",
       "episodeCount": 1,
+      "episodeLength": 113,
       "startDate": "2008-03-01",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/poster_images/3300/large.jpg"
@@ -6598,6 +6613,7 @@
       "englishName": "One Piece Film: Strong World",
       "subtype": "movie",
       "episodeCount": 1,
+      "episodeLength": 115,
       "startDate": "2009-12-12",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/poster_images/3492/large.jpg"
@@ -6608,6 +6624,7 @@
       "englishName": "One Piece: Romance Dawn Story",
       "subtype": "OVA",
       "episodeCount": 1,
+      "episodeLength": 33,
       "startDate": "2008-11-24",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/poster_images/4014/large.jpg"
@@ -6618,6 +6635,7 @@
       "englishName": "One Piece: Stampede",
       "subtype": "movie",
       "episodeCount": 1,
+      "episodeLength": 100,
       "startDate": "2019-08-09",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/42061/poster_image/large-6f1b1bdf6ab3b64a5115d4bdea387c39.jpeg"
@@ -6627,6 +6645,7 @@
       "name": "One Piece Movie 1",
       "subtype": "movie",
       "episodeCount": 1,
+      "episodeLength": 50,
       "startDate": "2000-03-04",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/poster_images/421/large.jpg"
@@ -6637,6 +6656,7 @@
       "englishName": "One Piece: Clockwork Island Adventure",
       "subtype": "movie",
       "episodeCount": 1,
+      "episodeLength": 55,
       "startDate": "2001-03-03",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/422/poster_image/large-d9a96ac46603d1695fbf80291e95b4f1.jpeg"
@@ -6647,6 +6667,7 @@
       "englishName": "One Piece: Chopper Kingdom of Strange Animal Island",
       "subtype": "movie",
       "episodeCount": 1,
+      "episodeLength": 55,
       "startDate": "2002-03-02",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/poster_images/423/large.jpg"
@@ -6657,6 +6678,7 @@
       "englishName": "One Piece: Dead End",
       "subtype": "movie",
       "episodeCount": 1,
+      "episodeLength": 95,
       "startDate": "2003-03-01",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/poster_images/424/large.jpg"
@@ -6667,6 +6689,7 @@
       "englishName": "One Piece: The Curse of the Sacred Sword",
       "subtype": "movie",
       "episodeCount": 1,
+      "episodeLength": 95,
       "startDate": "2004-03-06",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/poster_images/425/large.jpg"
@@ -6677,6 +6700,7 @@
       "englishName": "One Piece: Baron Omatsuri and the Secret Island",
       "subtype": "movie",
       "episodeCount": 1,
+      "episodeLength": 91,
       "startDate": "2005-03-05",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/poster_images/426/large.jpg"
@@ -6686,6 +6710,7 @@
       "name": "One Piece Movie 7: Karakuri-jou no Mecha Kyohei",
       "subtype": "movie",
       "episodeCount": 1,
+      "episodeLength": 94,
       "startDate": "2006-03-04",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/poster_images/427/large.jpg"
@@ -6696,6 +6721,7 @@
       "englishName": "One Piece: Defeat the Pirate Ganzack!",
       "subtype": "OVA",
       "episodeCount": 1,
+      "episodeLength": 28,
       "startDate": "1998-07-26",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/poster_images/428/large.jpg"
@@ -6705,6 +6731,7 @@
       "name": "A-ra-shi: Reborn",
       "subtype": "music",
       "episodeCount": 1,
+      "episodeLength": 3,
       "startDate": "2020-01-03",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/poster_images/43425/large.jpg"
@@ -6725,6 +6752,7 @@
       "englishName": "One Piece Film: Red",
       "subtype": "movie",
       "episodeCount": 1,
+      "episodeLength": 115,
       "startDate": "2022-08-06",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/45513/poster_image/large-2fc5266064bf6306a4e6282c3a78da03.jpeg"
@@ -6735,6 +6763,7 @@
       "englishName": "One Piece Special Episode: Barto's Secret Room",
       "subtype": "special",
       "episodeCount": 4,
+      "episodeLength": 23,
       "startDate": "2021-12-26",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/45690/poster_image/large-2d9a623d32c63c30f0466587ba0c72c0.jpeg"
@@ -6745,6 +6774,7 @@
       "englishName": "Look Plus One Piece Special Movie",
       "subtype": "ONA",
       "episodeCount": 1,
+      "episodeLength": 1,
       "startDate": "2019-07-29",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/45799/poster_image/large-76ee3822b5d0d88b5ee0ebeece9ad79f.jpeg"
@@ -6755,6 +6785,7 @@
       "englishName": "One Piece: Understanding the Land of Wano So Far in 5 Minutes",
       "subtype": "ONA",
       "episodeCount": 2,
+      "episodeLength": 5,
       "startDate": "2020-06-22",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/45869/poster_image/large-bc8b852007caaa999be61fc01dfa3b8d.jpeg"
@@ -6765,6 +6796,7 @@
       "englishName": "One Piece: A Comprehensive Anatomy! The Legend of Kozuki Oden!",
       "subtype": "special",
       "episodeCount": 1,
+      "episodeLength": 24,
       "startDate": "2022-06-26",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/46215/poster_image/large-1c709ae796ce262a29f3053b6ff25409.jpeg"
@@ -6775,6 +6807,7 @@
       "englishName": "One Piece New Year Special: Special Report - Secret of the Straw Hat Pirates!",
       "subtype": "special",
       "episodeCount": 1,
+      "episodeLength": 84,
       "startDate": "2006-01-03",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/46228/poster_image/large-af8fac36919bdc3c9333db0f100998b0.jpeg"
@@ -6785,6 +6818,7 @@
       "englishName": "One Piece: The Captain's Log of the Legend! Red-Haired Shanks!",
       "subtype": "special",
       "episodeCount": 1,
+      "episodeLength": 24,
       "startDate": "2022-08-28",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/46447/poster_image/large-e862d1d92c72b4b35cf2bda6f718fa8f.jpeg"
@@ -6795,6 +6829,7 @@
       "englishName": "The Great Tongari Island Treasure Hunting Adventure",
       "subtype": "movie",
       "episodeCount": 1,
+      "episodeLength": 10,
       "startDate": "2016-11-01",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/46584/poster_image/large-24d67a52808eb1006aed6ddcc3cc8aff.jpeg"
@@ -6805,6 +6840,7 @@
       "englishName": "One Piece: A Comprehensive Anatomy! Fierce Fight! The Five from the New Generation",
       "subtype": "special",
       "episodeCount": 1,
+      "episodeLength": 24,
       "startDate": "2022-10-09",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/46629/poster_image/large-186ba968c43917491f360c7ff617a653.jpeg"
@@ -6814,6 +6850,7 @@
       "name": "One Piece Water Spectacle",
       "subtype": "movie",
       "episodeCount": 1,
+      "episodeLength": 7,
       "startDate": "2016-11-19",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/47206/poster_image/large-ad872411be5a59f35efad598ce180dbf.jpeg"
@@ -6823,6 +6860,7 @@
       "name": "One Piece Water Spectacle 2",
       "subtype": "movie",
       "episodeCount": 1,
+      "episodeLength": 7,
       "startDate": "2017-11-25",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/47207/poster_image/large-335d7edb38b25e04bdf26ab57a33b523.jpeg"
@@ -6833,6 +6871,7 @@
       "englishName": "One Piece: Recapping Fierce Fights! The Countercharge Alliance vs. Big Mom",
       "subtype": "special",
       "episodeCount": 1,
+      "episodeLength": 24,
       "startDate": "2023-06-17",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/47642/poster_image/large-f04a2b141d5ea2f634c23f50fe177cf4.jpeg"
@@ -6843,6 +6882,7 @@
       "englishName": "One Piece: Recapping Fierce Fights! Straw Hats vs. Tobi Roppo",
       "subtype": "special",
       "episodeCount": 1,
+      "episodeLength": 24,
       "startDate": "2022-12-24",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/47643/poster_image/large-11c2ac68eeedfe7370bf6ee5f640b4d5.jpeg"
@@ -6853,6 +6893,7 @@
       "englishName": "Future Island",
       "subtype": "music",
       "episodeCount": 1,
+      "episodeLength": 3,
       "startDate": "2023-07-16",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/47763/poster_image/large-7778d48cd2d1b758d6c90d0fd6cb8324.jpeg"
@@ -6863,6 +6904,7 @@
       "englishName": "Future Island PV",
       "subtype": "music",
       "episodeCount": 1,
+      "episodeLength": 2,
       "startDate": "2023-07-03",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/47765/poster_image/large-49ee6970d254b5a74a3e428dc477ba12.jpeg"
@@ -6872,6 +6914,7 @@
       "name": "One Piece Characters Log",
       "subtype": "special",
       "episodeCount": 9,
+      "episodeLength": 24,
       "startDate": "2016-06-19",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/47841/poster_image/large-2019413286932c5aa21932b4b722e320.jpeg"
@@ -6882,6 +6925,7 @@
       "englishName": "One Piece: Recapping Fierce Fights! Zoro vs. a Lead Performer!",
       "subtype": "special",
       "episodeCount": 1,
+      "episodeLength": 24,
       "startDate": "2023-05-14",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/48291/poster_image/large-975b7054255fdd1257f484252928bd07.jpeg"
@@ -6892,6 +6936,7 @@
       "englishName": "One Piece: The Log of the Rivalry! The Straw Hats vs. Cipher Pol",
       "subtype": "special",
       "episodeCount": 1,
+      "episodeLength": 24,
       "startDate": "2024-04-14",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/48726/poster_image/large-118cfbfe4e4460dccfce52fe2ff3a2f9.jpeg"
@@ -6902,6 +6947,7 @@
       "englishName": "One Piece: A Project to Fully Enjoy! `Surgeon of Death` Trafalgar Law",
       "subtype": "special",
       "episodeCount": 1,
+      "episodeLength": 24,
       "startDate": "2024-02-04",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/48727/poster_image/large-cea5f03cc855ca0f0e131739bdaee61f.jpeg"
@@ -6911,6 +6957,7 @@
       "name": "One Piece x Kawaisouni: Kono Boushi wo Omae ni Azukeru",
       "subtype": "ONA",
       "episodeCount": 1,
+      "episodeLength": 1,
       "startDate": "2024-03-04",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/48738/poster_image/large-4f3aa431b1eef228b003ad37bbac8311.jpeg"
@@ -6921,6 +6968,7 @@
       "englishName": "One Piece: Departure to the Starry Sky",
       "subtype": "movie",
       "episodeCount": 1,
+      "episodeLength": 30,
       "startDate": "2007-04-21",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/48887/poster_image/large-ebc2cde828420e58e6e14904e536ffb9.jpeg"
@@ -6930,6 +6978,7 @@
       "name": "One Piece: The Planetarium",
       "subtype": "movie",
       "episodeCount": 1,
+      "episodeLength": 30,
       "startDate": "2013-07-13",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/48888/poster_image/large-d4aa55f900f37e6b66384bbaf30595a6.jpeg"
@@ -6940,6 +6989,7 @@
       "englishName": "One Piece: Making History! The Turbulent Old and New Four Emperors!",
       "subtype": "special",
       "episodeCount": 1,
+      "episodeLength": 24,
       "startDate": "2024-06-15",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/48969/poster_image/large-2b4cab2d1e5fd6aeb6f6a39723324a9a.jpeg"
@@ -6950,6 +7000,7 @@
       "englishName": "One Piece: The Log of the Turbulent Revolution - The Revolutionary Army Maneuvers in Secret!",
       "subtype": "special",
       "episodeCount": 1,
+      "episodeLength": 24,
       "startDate": "2024-08-24",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/49133/poster_image/large-5dc4d8aa4bbe74807a2087be93f5990e.jpeg"
@@ -6960,6 +7011,7 @@
       "englishName": "One Piece: A Very Special Feature! Momonosuke's Road to Becoming a Great Shogun",
       "subtype": "special",
       "episodeCount": 1,
+      "episodeLength": 24,
       "startDate": "2024-12-24",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/49212/poster_image/large-bbd4c34f3d97fb932928763d3c3a374b.jpeg"
@@ -6970,6 +7022,7 @@
       "englishName": "One Piece: Unwavering Justice! The Navy's Proud Log!",
       "subtype": "special",
       "episodeCount": 1,
+      "episodeLength": 24,
       "startDate": "2024-09-28",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/49229/poster_image/large-a1e96df012df1883dc233d4ae4207b05.jpeg"
@@ -6980,6 +7033,7 @@
       "englishName": "One Piece Fan Letter",
       "subtype": "special",
       "episodeCount": 1,
+      "episodeLength": 25,
       "startDate": "2024-10-20",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/49259/poster_image/large-3e71b2e44d971f1f6255c8e2d0b07130.jpeg"
@@ -6990,6 +7044,7 @@
       "englishName": "One Piece Log: Fish-Man Island Saga",
       "subtype": "TV",
       "episodeCount": 21,
+      "episodeLength": 24,
       "startDate": "2024-11-03",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/49281/poster_image/large-2ee33f09c51dbb77049da24acc6ea752.jpeg"
@@ -6999,6 +7054,7 @@
       "name": "Luffy, Law",
       "subtype": "movie",
       "episodeCount": 1,
+      "episodeLength": 5,
       "startDate": "2025-01-19",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/49504/poster_image/large-2b6143a157fb52dd2cfb07ae16abe44a.jpeg"
@@ -7027,6 +7083,7 @@
       "name": "One Piece Egghead Arc Recap",
       "subtype": "special",
       "episodeCount": 1,
+      "episodeLength": 80,
       "startDate": "2025-04-05",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/49878/poster_image/large-7a2d5d8c387fead8110f4a0f35dc73b9.jpeg"
@@ -7037,6 +7094,7 @@
       "englishName": "One Piece: Dr. Chopper's Adventure Checkup - The Ballad of a Father and Daughter",
       "subtype": "special",
       "episodeCount": 1,
+      "episodeLength": 24,
       "startDate": "2025-05-11",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/49911/poster_image/large-4bd7c3c52f5244a8f23ba18b786cba28.jpeg"
@@ -7047,6 +7105,7 @@
       "englishName": "One Piece: Dr. Chopper's Adventure Checkup - Good Friends at a Crossroad",
       "subtype": "special",
       "episodeCount": 1,
+      "episodeLength": 24,
       "startDate": "2025-06-22",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/50022/poster_image/large-76dc9d6eaa8a3968b3b31320fdd82383.jpeg"
@@ -7056,6 +7115,7 @@
       "name": "ONE PIECE HEROINES",
       "subtype": "special",
       "episodeCount": 1,
+      "episodeLength": 23,
       "startDate": "2026-07-05",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/50089/poster_image/large-99c567e4657590e0409f2e9685333985.jpeg"
@@ -7066,6 +7126,7 @@
       "englishName": "One Piece: Dr. Chopper's Adventure Checkup - The Proud Dream of the Giants",
       "subtype": "special",
       "episodeCount": 1,
+      "episodeLength": 24,
       "startDate": "2025-08-31",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/50130/poster_image/large-003f32b3e215ae0d505b02efffa93e3f.jpeg"
@@ -7076,6 +7137,7 @@
       "englishName": "One Piece: Dr. Chopper's Adventure Checkup - Traitors Masquerade",
       "subtype": "special",
       "episodeCount": 1,
+      "episodeLength": 24,
       "startDate": "2025-10-12",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/50262/poster_image/large-20c444331ae8aab7614fcd83e9ad5279.jpeg"
@@ -7086,6 +7148,7 @@
       "englishName": "One Piece: Dr. Chopper's Adventure Checkup - The Last Records That a Genius Left Behind",
       "subtype": "special",
       "episodeCount": 1,
+      "episodeLength": 24,
       "startDate": "2025-11-23",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/50372/poster_image/large-baa9ba2b2083b2c44765ddee540afc13.jpeg"
@@ -7114,6 +7177,7 @@
       "englishName": "LEGO ONE PIECE",
       "subtype": "ONA",
       "episodeCount": 2,
+      "episodeLength": 32,
       "startDate": "2026-09-29",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/50656/poster_image/large-5a3c45a7657eaa6ce2d725e1d6e6f0ca.jpeg"
@@ -7132,6 +7196,7 @@
       "name": "Star Wars x One Piece",
       "subtype": "special",
       "episodeCount": 1,
+      "episodeLength": 1,
       "startDate": "2015-12-19",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/50720/poster_image/large-438a23d454bda9c94512b35da08ec9be.jpeg"
@@ -7151,6 +7216,7 @@
       "englishName": "Angel \u0026 Devil",
       "subtype": "music",
       "episodeCount": 1,
+      "episodeLength": 3,
       "startDate": "2025-05-09",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/50722/poster_image/large-88a7f967df35c5b6b4a46179f5aadb29.jpeg"
@@ -7181,6 +7247,7 @@
       "englishName": "Fortnite Treasure Hunters",
       "subtype": "OVA",
       "episodeCount": 1,
+      "episodeLength": 2,
       "startDate": "2026-11-01",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/51182/poster_image/large-7065685818fae13a067c0d7dff40ba9c.jpeg"
@@ -7191,6 +7258,7 @@
       "englishName": "One Piece Recap",
       "subtype": "OVA",
       "episodeCount": 1,
+      "episodeLength": 29,
       "startDate": "2010-03-17",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/poster_images/5225/large.jpg"
@@ -7200,6 +7268,7 @@
       "name": "One Piece Film: Strong World Episode 0",
       "subtype": "OVA",
       "episodeCount": 1,
+      "episodeLength": 18,
       "startDate": "2010-04-01",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/poster_images/5469/large.jpg"
@@ -7209,6 +7278,7 @@
       "name": "One Piece 3D: Mugiwara Chase",
       "subtype": "movie",
       "episodeCount": 1,
+      "episodeLength": 30,
       "startDate": "2011-03-19",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/poster_images/5987/large.jpg"
@@ -7218,6 +7288,7 @@
       "name": "One Piece 3D: Gekisou! Trap Coaster",
       "subtype": "movie",
       "episodeCount": 1,
+      "episodeLength": 12,
       "startDate": "2011-12-01",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/poster_images/6641/large.jpg"
@@ -7228,6 +7299,7 @@
       "englishName": "One Piece Film: Z",
       "subtype": "movie",
       "episodeCount": 1,
+      "episodeLength": 107,
       "startDate": "2012-12-15",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/6827/poster_image/large-2b5d167494084a7e7cdec7283d53841f.jpeg"
@@ -7238,6 +7310,7 @@
       "englishName": "One Piece: Episode of Nami - Tears of a Navigator and the Bonds of Friends",
       "subtype": "special",
       "episodeCount": 1,
+      "episodeLength": 106,
       "startDate": "2012-08-25",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/poster_images/7240/large.jpg"
@@ -7247,6 +7320,7 @@
       "name": "One Piece: Episode of Luffy - Hand Island no Bouken",
       "subtype": "special",
       "episodeCount": 1,
+      "episodeLength": 102,
       "startDate": "2012-12-15",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/poster_images/7390/large.jpg"
@@ -7256,6 +7330,7 @@
       "name": "One Piece: Romance Dawn",
       "subtype": "OVA",
       "episodeCount": 1,
+      "episodeLength": 30,
       "startDate": "2012-12-20",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/poster_images/7402/large.jpg"
@@ -7265,6 +7340,7 @@
       "name": "One Piece: Glorious Island",
       "subtype": "special",
       "episodeCount": 2,
+      "episodeLength": 5,
       "startDate": "2012-12-23",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/poster_images/7434/large.jpg"
@@ -7274,6 +7350,7 @@
       "name": "One Piece: Episode of Merry - Mou Hitori no Nakama no Monogatari",
       "subtype": "special",
       "episodeCount": 1,
+      "episodeLength": 106,
       "startDate": "2013-08-24",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/poster_images/7894/large.jpg"
@@ -7284,6 +7361,7 @@
       "englishName": "One Piece 3D2Y: Overcome Ace’s Death! Luffy’s Vow to his Friends",
       "subtype": "special",
       "episodeCount": 1,
+      "episodeLength": 107,
       "startDate": "2014-08-30",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/poster_images/8718/large.jpg"
@@ -7293,6 +7371,7 @@
       "name": "One Piece: Umi no Heso no Daibouken-hen",
       "subtype": "special",
       "episodeCount": 1,
+      "episodeLength": 49,
       "startDate": "2000-12-20",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/poster_images/979/large.jpg"

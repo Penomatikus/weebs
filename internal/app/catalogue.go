@@ -24,17 +24,21 @@ type PrimaryCatalogue interface {
 }
 
 // SecondaryCatalogue is the App's port to the secondary Catalogue (TMDB),
-// which names Titles and Episodes in German and fills gaps in the primary's
-// Episodes. The production adapter is tmdb.Client; tests use catalogtest.TMDB.
+// which names Titles and Episodes in German, summarises them in German, gives
+// runtimes and fills gaps in the primary's Episodes. The production adapter is tmdb.Client; tests use catalogtest.TMDB.
 type SecondaryCatalogue interface {
 	// FindShow returns the TV show named like name whose first episode aired
-	// within a day of firstAired, without episodes, or catalogue.ErrNotFound.
+	// within a day of firstAired, without seasons, or catalogue.ErrNotFound.
 	FindShow(ctx context.Context, name, firstAired string) (catalogue.Show, error)
 	// FindMovie returns the movie named like name released within a day of
-	// released, or catalogue.ErrNotFound.
+	// released, without its runtime, or catalogue.ErrNotFound.
 	FindMovie(ctx context.Context, name, released string) (catalogue.Show, error)
-	// FetchEpisodes returns the episodes of TV show id, in airing order.
-	FetchEpisodes(ctx context.Context, id int) ([]catalogue.ShowEpisode, error)
+	// FetchSeasons returns the regular seasons of TV show id with their
+	// episodes, ordered by number.
+	FetchSeasons(ctx context.Context, id int) ([]catalogue.ShowSeason, error)
+	// FetchRuntime returns how long movie id runs, in minutes; 0 when
+	// unknown.
+	FetchRuntime(ctx context.Context, id int) (int, error)
 }
 
 // ErrNoTitle means the Catalogue has no Title for the id asked for: it

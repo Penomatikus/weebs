@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import { episodesLabel, formatDate, releaseLabel, seasonsLabel } from '#lib/de.ts';
+	import Summary from '#lib/Summary.svelte';
+	import { durationLabel, episodesLabel, formatDate, releaseLabel, seasonsLabel } from '#lib/de.ts';
 	import { episodeLabel, year, type Season, type StreamingLink } from '#lib/titles.ts';
 	import type { PageProps } from './$types';
 
@@ -10,13 +11,23 @@
 	/** Today as YYYY-MM-DD, to tell released Movies from upcoming ones. */
 	const today = new Date().toISOString().slice(0, 10);
 
-	/** "12 Folgen · ab 29.09.2023" for a Season that has Episodes. */
+	/** "12 Folgen · je 24min · ab 29.09.2023" for a Season that has Episodes. */
 	function seasonMeta(season: Season): string {
 		const parts = [episodesLabel(season.episodes.length)];
+		if (season.episodeRuntime) {
+			parts.push(`je ${durationLabel(season.episodeRuntime)}`);
+		}
 		if (season.startDate) {
 			parts.push(`ab ${formatDate(season.startDate)}`);
 		}
 		return parts.join(' · ');
+	}
+
+	/** "Erschienen am 16.10.2020 · 1 Std. 57 Min." for a Movie. */
+	function movieMeta(): string {
+		return [releaseLabel(title.startDate, today), durationLabel(title.runtime)]
+			.filter(Boolean)
+			.join(' · ');
 	}
 </script>
 
@@ -61,6 +72,7 @@
 					{#if title.movie}
 						<span class="chip chip-accent">Film</span>
 						{#if title.startDate}<span class="chip">{formatDate(title.startDate)}</span>{/if}
+						{#if title.runtime}<span class="chip">{durationLabel(title.runtime)}</span>{/if}
 					{:else}
 						<span class="chip chip-accent">{seasonsLabel(title.seasons.length)}</span>
 						{#if episodeCount > 0}<span class="chip">{episodesLabel(episodeCount)}</span>{/if}
@@ -84,7 +96,10 @@
 					<div class="season-info">
 						<span class="eyebrow">Film</span>
 						<h3>{title.name}</h3>
-						<p class="meta">{releaseLabel(title.startDate, today)}</p>
+						<p class="meta">{movieMeta()}</p>
+					</div>
+					<div class="season-more">
+						{#if title.summary}<Summary text={title.summary} />{/if}
 						{@render streaming(title.streaming)}
 					</div>
 				</div>
@@ -115,6 +130,9 @@
 										{seasonMeta(season)}
 									{/if}
 								</p>
+							</div>
+							<div class="season-more">
+								{#if season.summary}<Summary text={season.summary} />{/if}
 								{@render streaming(season.streaming)}
 							</div>
 						</div>
@@ -305,10 +323,19 @@
 		border: 1px solid var(--line);
 		box-shadow: var(--shadow-sm);
 	}
+	/* Cover beside the name and dates; the summary and streaming sites below
+	   those, and on phones across the whole card. */
 	.season-head {
-		display: flex;
-		gap: 1rem;
-		align-items: flex-start;
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr);
+		gap: 0.6rem 1rem;
+		align-items: start;
+	}
+	.season-more {
+		grid-column: 2;
+		display: grid;
+		gap: 0.6rem;
+		min-width: 0;
 	}
 	.thumb {
 		flex: none;
@@ -481,6 +508,9 @@
 		}
 	}
 	@media (max-width: 40rem) {
+		.season-more {
+			grid-column: 1 / -1;
+		}
 		/* Phones scroll the page, not a box inside it. */
 		.episodes {
 			max-height: none;

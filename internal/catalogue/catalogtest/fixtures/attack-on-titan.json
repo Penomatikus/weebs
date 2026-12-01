@@ -7,6 +7,7 @@
       "englishName": "Attack on Titan",
       "subtype": "TV",
       "episodeCount": 25,
+      "episodeLength": 24,
       "startDate": "2013-04-07",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/poster_images/7442/large.jpg",
@@ -221,6 +222,7 @@
       "englishName": "Attack on Titan Season 2",
       "subtype": "TV",
       "episodeCount": 12,
+      "episodeLength": 24,
       "startDate": "2017-04-01",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/poster_images/8671/large.jpg",
@@ -334,6 +336,7 @@
       "englishName": "Attack on Titan Season 3",
       "subtype": "TV",
       "episodeCount": 12,
+      "episodeLength": 23,
       "startDate": "2018-07-23",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/poster_images/13569/large.jpg",
@@ -447,6 +450,7 @@
       "englishName": "Attack on Titan Season 3 Part 2",
       "subtype": "TV",
       "episodeCount": 10,
+      "episodeLength": 23,
       "startDate": "2019-04-29",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/poster_images/41982/large.jpg",
@@ -537,6 +541,7 @@
       "englishName": "Attack on Titan: The Final Season",
       "subtype": "TV",
       "episodeCount": 16,
+      "episodeLength": 23,
       "startDate": "2020-12-07",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/poster_images/42422/large.jpg",
@@ -670,6 +675,7 @@
       "englishName": "Attack on Titan: The Final Season Part 2",
       "subtype": "TV",
       "episodeCount": 12,
+      "episodeLength": 24,
       "startDate": "2022-01-09",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/44240/poster_image/large-f9a99744efe27cadaa9782cb4399b10b.jpeg",
@@ -767,6 +773,7 @@
       "englishName": "Attack on Titan: The Final Season - Final Chapters Part 1",
       "subtype": "special",
       "episodeCount": 1,
+      "episodeLength": 60,
       "startDate": "2023-03-03",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/46038/poster_image/large-1ea5c5a1d7cb07795bee8f22be9a95ef.jpeg",
@@ -791,6 +798,7 @@
       "englishName": "Attack on Titan: The Final Season - Final Chapters Part 2",
       "subtype": "special",
       "episodeCount": 1,
+      "episodeLength": 85,
       "startDate": "2023-11-04",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/47132/poster_image/large-598e9e524a14ed67c6ba18dae0d58a96.jpeg",
@@ -811,6 +819,7 @@
       "englishName": "Attack on Titan: Junior High",
       "subtype": "TV",
       "episodeCount": 12,
+      "episodeLength": 17,
       "startDate": "2015-10-04",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/11315/poster_image/large-c817c03ca36217fe0228529676ccc0ba.jpeg"
@@ -821,6 +830,7 @@
       "englishName": "Attack on Titan: Lost Girls",
       "subtype": "OVA",
       "episodeCount": 3,
+      "episodeLength": 25,
       "startDate": "2017-12-08",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/13718/poster_image/large-129a9435f2f2e87c7a5295876b242511.jpeg"
@@ -831,6 +841,7 @@
       "englishName": "Attack on Titan: Roar of Awakening",
       "subtype": "movie",
       "episodeCount": 1,
+      "episodeLength": 120,
       "startDate": "2018-01-13",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/poster_images/41487/large.jpg"
@@ -841,6 +852,7 @@
       "englishName": "Attack on Titan Season 3 Specials",
       "subtype": "special",
       "episodeCount": 7,
+      "episodeLength": 2,
       "startDate": "2018-10-17",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/poster_images/42247/large.jpg"
@@ -860,6 +872,7 @@
       "englishName": "Attack on Titan: Chronicle",
       "subtype": "movie",
       "episodeCount": 1,
+      "episodeLength": 120,
       "startDate": "2020-07-17",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/43212/poster_image/large-7c1604c1d38a89302ba4a5cffb104bd2.jpeg"
@@ -870,6 +883,7 @@
       "englishName": "Attack on Titan: The Final Season PV",
       "subtype": "ONA",
       "episodeCount": 1,
+      "episodeLength": 2,
       "startDate": "2020-05-29",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/poster_images/44404/large.jpg"
@@ -880,6 +894,7 @@
       "englishName": "Attack on Titan Final Season Specials",
       "subtype": "special",
       "episodeCount": 16,
+      "episodeLength": 1,
       "startDate": "2021-07-07",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/45959/poster_image/large-258c2a57392b45f5b3c478aa78534756.jpeg"
@@ -899,6 +914,7 @@
       "englishName": "My War",
       "subtype": "music",
       "episodeCount": 1,
+      "episodeLength": 4,
       "startDate": "2022-04-03",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/46301/poster_image/large-ce7c312b7f2aa8e87b6d6e3b218bcd3e.jpeg"
@@ -909,6 +925,7 @@
       "englishName": "Attack on Titan in 10 Minutes",
       "subtype": "ONA",
       "episodeCount": 1,
+      "episodeLength": 12,
       "startDate": "2018-07-02",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/47129/poster_image/large-a48501d6638180e874e57fdc37cf084c.jpeg"
@@ -919,6 +936,7 @@
       "englishName": "Attack on Titan in 15 Minutes",
       "subtype": "ONA",
       "episodeCount": 1,
+      "episodeLength": 15,
       "startDate": "2020-12-02",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/47130/poster_image/large-8bd325b637a683b8272f0d7a68760b15.jpeg"
@@ -929,6 +947,7 @@
       "englishName": "Attack on Titan in 20 Minutes",
       "subtype": "ONA",
       "episodeCount": 1,
+      "episodeLength": 20,
       "startDate": "2021-12-27",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/47131/poster_image/large-251ac29e700d69709501e47aa66588ff.jpeg"
@@ -939,6 +958,7 @@
       "englishName": "Attack on Titan in 25 Minutes",
       "subtype": "ONA",
       "episodeCount": 1,
+      "episodeLength": 25,
       "startDate": "2023-02-18",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/47259/poster_image/large-35139e66435a563946abf051f67a253c.jpeg"
@@ -948,6 +968,7 @@
       "name": "Akatsuki no Requiem",
       "subtype": "music",
       "episodeCount": 1,
+      "episodeLength": 4,
       "startDate": "2018-09-19",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/47661/poster_image/large-103c23c54ea58e9e2937c112a57a9821.jpeg"
@@ -958,6 +979,7 @@
       "englishName": "Attack on Titan: The Last Attack",
       "subtype": "movie",
       "episodeCount": 1,
+      "episodeLength": 145,
       "startDate": "2024-11-08",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/49129/poster_image/large-ef4e163fb7b6d793fcfb309419716686.jpeg"
@@ -968,6 +990,7 @@
       "englishName": "Attack on Titan OVA",
       "subtype": "OVA",
       "episodeCount": 3,
+      "episodeLength": 23,
       "startDate": "2013-12-09",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/7694/poster_image/large-57e6c29b65e84e981140584c4db45520.jpeg"
@@ -978,6 +1001,7 @@
       "englishName": "Attack on Titan: Since That Day",
       "subtype": "special",
       "episodeCount": 1,
+      "episodeLength": 24,
       "startDate": "2013-07-07",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/poster_images/7838/large.jpg"
@@ -988,6 +1012,7 @@
       "englishName": "Attack on Titan Chibi Theatre: Fly, Cadets, Fly!",
       "subtype": "special",
       "episodeCount": 9,
+      "episodeLength": 10,
       "startDate": "2013-07-17",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/poster_images/7889/large.jpg"
@@ -998,6 +1023,7 @@
       "englishName": "Attack on Titan: Crimson Bow and Arrow",
       "subtype": "movie",
       "episodeCount": 1,
+      "episodeLength": 119,
       "startDate": "2014-11-22",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/8672/poster_image/large-2e70ca8857f7db0e6d7de929a667eb9d.jpeg"
@@ -1008,6 +1034,7 @@
       "englishName": "Attack on Titan: Wings of Freedom",
       "subtype": "movie",
       "episodeCount": 1,
+      "episodeLength": 120,
       "startDate": "2015-06-27",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/8673/poster_image/large-71e8cfc1234a041e456b8e6eb3b13adf.jpeg"
@@ -1018,6 +1045,7 @@
       "englishName": "Attack on Titan: No Regrets",
       "subtype": "OVA",
       "episodeCount": 2,
+      "episodeLength": 27,
       "startDate": "2014-12-09",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/8674/poster_image/large-f5bc19f868ea6d49389400734f1b31de.jpeg"

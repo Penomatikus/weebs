@@ -219,7 +219,7 @@ func readShows(suffix string) []catalogue.Show {
 }
 
 // FindShow returns the recorded TV show that first aired within a day of
-// firstAired, without episodes. Unlike TMDB it ignores name: the recorded
+// firstAired, without seasons. Unlike TMDB it ignores name: the recorded
 // shows' dates are distinct.
 func (t *TMDB) FindShow(_ context.Context, name, firstAired string) (catalogue.Show, error) {
 	if t.Down {
@@ -229,12 +229,12 @@ func (t *TMDB) FindShow(_ context.Context, name, firstAired string) (catalogue.S
 	if !ok {
 		return catalogue.Show{}, fmt.Errorf("catalogtest: no show %q first aired %s: %w", name, firstAired, catalogue.ErrNotFound)
 	}
-	show.Episodes = nil
+	show.Seasons = nil
 	return show, nil
 }
 
-// FindMovie returns the recorded movie released within a day of released.
-// Like FindShow it ignores name.
+// FindMovie returns the recorded movie released within a day of released,
+// without its runtime. Like FindShow it ignores name.
 func (t *TMDB) FindMovie(_ context.Context, name, released string) (catalogue.Show, error) {
 	if t.Down {
 		return catalogue.Show{}, ErrDown
@@ -243,20 +243,39 @@ func (t *TMDB) FindMovie(_ context.Context, name, released string) (catalogue.Sh
 	if !ok {
 		return catalogue.Show{}, fmt.Errorf("catalogtest: no movie %q released %s: %w", name, released, catalogue.ErrNotFound)
 	}
+	movie.Runtime = 0
 	return movie, nil
 }
 
-// FetchEpisodes returns the recorded episodes of TV show id.
-func (t *TMDB) FetchEpisodes(_ context.Context, id int) ([]catalogue.ShowEpisode, error) {
+// FetchSeasons returns the recorded seasons of TV show id.
+func (t *TMDB) FetchSeasons(_ context.Context, id int) ([]catalogue.ShowSeason, error) {
 	if t.Down {
 		return nil, ErrDown
 	}
 	for _, s := range t.shows {
 		if s.ID == id {
-			return append([]catalogue.ShowEpisode(nil), s.Episodes...), nil
+			seasons := make([]catalogue.ShowSeason, len(s.Seasons))
+			for i, season := range s.Seasons {
+				season.Episodes = append([]catalogue.ShowEpisode(nil), season.Episodes...)
+				seasons[i] = season
+			}
+			return seasons, nil
 		}
 	}
 	return nil, fmt.Errorf("catalogtest: show %d: %w", id, catalogue.ErrNotFound)
+}
+
+// FetchRuntime returns the recorded runtime of movie id.
+func (t *TMDB) FetchRuntime(_ context.Context, id int) (int, error) {
+	if t.Down {
+		return 0, ErrDown
+	}
+	for _, m := range t.movies {
+		if m.ID == id {
+			return m.Runtime, nil
+		}
+	}
+	return 0, fmt.Errorf("catalogtest: movie %d: %w", id, catalogue.ErrNotFound)
 }
 
 // airedOn returns the show among shows that first aired within a day of date.

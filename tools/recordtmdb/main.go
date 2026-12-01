@@ -1,5 +1,5 @@
-// Command recordtmdb records the TV show (with its episodes) or movie the TMDB
-// adapter finds for a Title as a test fixture (see
+// Command recordtmdb records the TV show (with its seasons) or movie (with its
+// runtime) the TMDB adapter finds for a Title as a test fixture (see
 // internal/catalogue/catalogtest):
 //
 //	make record-tmdb QUERY="Sousou no Frieren" DATE=2023-09-29 OUT=internal/catalogue/catalogtest/fixtures/frieren.tmdb.json
@@ -29,7 +29,8 @@ type fixture struct {
 	// Recorded is the date of the recording, as YYYY-MM-DD.
 	Recorded string `json:"recorded"`
 	// Show is what tmdb.Client.FindShow or FindMovie returned, with the
-	// episodes FetchEpisodes returned for a TV show.
+	// seasons FetchSeasons returned for a TV show or the runtime
+	// FetchRuntime returned for a movie.
 	Show catalogue.Show `json:"show"`
 }
 
@@ -73,19 +74,25 @@ func run(token, query, date string, movie bool, out string) error {
 	if err := os.WriteFile(out, append(data, '\n'), 0o644); err != nil {
 		return err
 	}
-	fmt.Printf("recorded TMDB show %d (%s) with %d episodes into %s\n", show.ID, show.Name, len(show.Episodes), out)
+	fmt.Printf("recorded TMDB show %d (%s) with %d seasons, %d episodes, runtime %d into %s\n",
+		show.ID, show.Name, len(show.Seasons), len(show.Episodes()), show.Runtime, out)
 	return nil
 }
 
-// find looks up the movie, or the TV show with its episodes.
+// find looks up the movie with its runtime, or the TV show with its seasons.
 func find(ctx context.Context, client *tmdb.Client, query, date string, movie bool) (catalogue.Show, error) {
 	if movie {
-		return client.FindMovie(ctx, query, date)
+		show, err := client.FindMovie(ctx, query, date)
+		if err != nil {
+			return show, err
+		}
+		show.Runtime, err = client.FetchRuntime(ctx, show.ID)
+		return show, err
 	}
 	show, err := client.FindShow(ctx, query, date)
 	if err != nil {
 		return show, err
 	}
-	show.Episodes, err = client.FetchEpisodes(ctx, show.ID)
+	show.Seasons, err = client.FetchSeasons(ctx, show.ID)
 	return show, err
 }

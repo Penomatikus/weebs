@@ -7,6 +7,7 @@
       "englishName": "DAN DA DAN",
       "subtype": "TV",
       "episodeCount": 12,
+      "episodeLength": 23,
       "startDate": "2024-10-03",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/48269/poster_image/large-589c017798b98c69e3a615ca4191f49d.jpeg",
@@ -104,6 +105,7 @@
       "englishName": "DAN DA DAN Season 2",
       "subtype": "TV",
       "episodeCount": 12,
+      "episodeLength": 24,
       "startDate": "2025-07-03",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/49425/poster_image/large-6baf4d3b027c8d2cf7d61003ed0ac26d.jpeg",
@@ -300,6 +302,7 @@
       "englishName": "TAIDADA",
       "subtype": "music",
       "episodeCount": 1,
+      "episodeLength": 4,
       "startDate": "2024-12-05",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/49419/poster_image/large-8ca7e097423112099cbac8e7ad0c7f93.jpeg"

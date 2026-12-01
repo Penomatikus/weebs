@@ -11,8 +11,10 @@ import (
 
 // withoutTitles clears every Episode title in show, as if TMDB had none.
 func withoutTitles(show *catalogue.Show) *catalogue.Show {
-	for i := range show.Episodes {
-		show.Episodes[i].Title = ""
+	for _, season := range show.Seasons {
+		for i := range season.Episodes {
+			season.Episodes[i].Title = ""
+		}
 	}
 	return show
 }

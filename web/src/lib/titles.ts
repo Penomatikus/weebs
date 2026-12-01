@@ -35,6 +35,10 @@ export interface Season {
 	name: string;
 	startDate?: string;
 	coverUrl?: string;
+	/** German plot summary, where TMDB has one for this Season. */
+	summary?: string;
+	/** How long an Episode usually runs, in minutes. */
+	episodeRuntime?: number;
 	episodes: Episode[];
 	streaming: StreamingLink[];
 }
@@ -59,6 +63,10 @@ export interface Title {
 	startDate?: string;
 	coverUrl?: string;
 	movie: boolean;
+	/** A Movie's German plot summary, where TMDB has one. */
+	summary?: string;
+	/** How long a Movie runs, in minutes. */
+	runtime?: number;
 	/** Where a Movie can be watched; empty for other Titles. */
 	streaming: StreamingLink[];
 	seasons: Season[];

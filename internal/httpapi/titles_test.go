@@ -28,6 +28,21 @@ func decode[T any](t *testing.T, body string) T {
 	return v
 }
 
+func TestGetMovie(t *testing.T) {
+	b := signedInBrowser(t)
+
+	status, body := b.do("GET", "/api/titles/42586", "")
+
+	got := decode[struct {
+		Movie   bool   `json:"movie"`
+		Summary string `json:"summary"`
+		Runtime int    `json:"runtime"`
+	}](t, body)
+	if status != http.StatusOK || !got.Movie || got.Summary == "" || got.Runtime != 117 {
+		t.Fatalf("got %d %s", status, body)
+	}
+}
+
 func TestTitlesNeedSignIn(t *testing.T) {
 	b := newBrowser(t, newServer(t).URL)
 
@@ -82,8 +97,10 @@ func TestGetTitle(t *testing.T) {
 		Name         string `json:"name"`
 		OriginalName string `json:"originalName"`
 		Seasons      []struct {
-			ID       string    `json:"id"`
-			Episodes []episode `json:"episodes"`
+			ID             string    `json:"id"`
+			Summary        string    `json:"summary"`
+			EpisodeRuntime int       `json:"episodeRuntime"`
+			Episodes       []episode `json:"episodes"`
 		} `json:"seasons"`
 		Related []struct{} `json:"related"`
 	}](t, body)
@@ -94,6 +111,9 @@ func TestGetTitle(t *testing.T) {
 	want := episode{Number: 1, Title: "Lasst uns aufbrechen", AirDate: "2026-01-16"}
 	if ep := got.Seasons[1].Episodes[0]; ep != want {
 		t.Errorf("Season 2 E1 = %+v, want %+v", ep, want)
+	}
+	if s1 := got.Seasons[0]; s1.Summary == "" || s1.EpisodeRuntime != 25 {
+		t.Errorf("Season 1 summary %.40q, episode runtime %d; want TMDB's summary and 25", s1.Summary, s1.EpisodeRuntime)
 	}
 	if s3 := got.Seasons[2]; s3.Episodes == nil || len(s3.Episodes) != 0 {
 		t.Errorf("announced Season 3 episodes = %v, want []", s3.Episodes)

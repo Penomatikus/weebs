@@ -7,6 +7,7 @@
       "englishName": "Frieren: Beyond Journey’s End",
       "subtype": "TV",
       "episodeCount": 28,
+      "episodeLength": 24,
       "startDate": "2023-09-29",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/46474/poster_image/large-ec9b98dd5fbf8f92532d1edb45f9e882.jpeg",
@@ -188,6 +189,7 @@
       "englishName": "Frieren: Beyond Journey's End Season 2",
       "subtype": "TV",
       "episodeCount": 10,
+      "episodeLength": 24,
       "startDate": "2026-01-16",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/49240/poster_image/large-5f1824cd76b6e829012dc75a2f51ec44.jpeg",
@@ -325,6 +327,7 @@
       "id": "48105",
       "name": "Sousou no Frieren: Marumaru no Mahou",
       "subtype": "ONA",
+      "episodeLength": 1,
       "startDate": "2023-10-10",
       "status": "current",
       "coverUrl": "https://media.kitsu.app/anime/48105/poster_image/large-5c867a8f0b71df3aa020776cb657d2f7.jpeg"
@@ -335,6 +338,7 @@
       "englishName": "The Brave",
       "subtype": "music",
       "episodeCount": 1,
+      "episodeLength": 3,
       "startDate": "2023-09-29",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/48113/poster_image/large-4c722bc283a272000e74b3aae8724e68.jpeg"
@@ -345,6 +349,7 @@
       "englishName": "Sunny",
       "subtype": "music",
       "episodeCount": 1,
+      "episodeLength": 5,
       "startDate": "2024-03-05",
       "status": "finished",
       "coverUrl": "https://media.kitsu.app/anime/48642/poster_image/large-eb74211a7d5ec3a60bcea01a5c823330.jpeg"

@@ -60,6 +60,9 @@ type Entry struct {
 	// EpisodeCount is how many episodes Kitsu says it has; 0 when Kitsu
 	// doesn't know yet.
 	EpisodeCount int `json:"episodeCount,omitempty"`
+	// EpisodeLength is how long an episode runs, in minutes, or the whole
+	// entry for a movie; 0 when Kitsu doesn't know.
+	EpisodeLength int `json:"episodeLength,omitempty"`
 	// StartDate is when it started airing, as YYYY-MM-DD. It may be a
 	// placeholder for announced entries and is empty when unknown.
 	StartDate string `json:"startDate,omitempty"`
@@ -118,21 +121,49 @@ type StreamingLink struct {
 }
 
 // Show is an anime as TMDB lists it, in German: a TV show, or a movie (which
-// has no episodes). TMDB splits seasons its own way (merged cours, arc
-// splits), so a TV show's episodes are kept as one run in airing order, and
-// the Title Builder maps Kitsu's Seasons onto it by air date.
+// has no seasons). TMDB splits seasons its own way (merged cours, arc
+// splits), so the Title Builder maps Kitsu's Seasons onto the run of all its
+// episodes by air date rather than onto TMDB's seasons.
 type Show struct {
 	// ID is TMDB's TV show or movie id.
 	ID int `json:"id"`
 	// Name is TMDB's German name, e.g. "Frieren - Nach dem Ende der Reise";
 	// empty when TMDB has no German name.
 	Name string `json:"name,omitempty"`
+	// Overview is TMDB's German plot summary of the show or movie; empty when
+	// TMDB has none in German.
+	Overview string `json:"overview,omitempty"`
 	// FirstAirDate is when its first episode aired, or the movie was
 	// released, as YYYY-MM-DD.
 	FirstAirDate string `json:"firstAirDate,omitempty"`
-	// Episodes are the episodes of TMDB's regular seasons, ordered by season
-	// and number. Specials (TMDB's season 0) are left out. A movie, or a
-	// show found without fetching its episodes, has none.
+	// Runtime is how long a movie runs, in minutes; 0 when unknown or not
+	// fetched, and for TV shows.
+	Runtime int `json:"runtime,omitempty"`
+	// Seasons are TMDB's regular seasons, ordered by number. Specials
+	// (TMDB's season 0) are left out. A movie, or a show found without
+	// fetching its seasons, has none.
+	Seasons []ShowSeason `json:"seasons,omitempty"`
+}
+
+// Episodes returns the episodes of all of s's Seasons as one run, ordered by
+// season and number.
+func (s *Show) Episodes() []ShowEpisode {
+	var eps []ShowEpisode
+	for _, season := range s.Seasons {
+		eps = append(eps, season.Episodes...)
+	}
+	return eps
+}
+
+// ShowSeason is one season as TMDB lists it, which may not match a Season of
+// weebs.
+type ShowSeason struct {
+	// Number is TMDB's season number, from 1.
+	Number int `json:"number"`
+	// Overview is TMDB's German plot summary of the season; empty when TMDB
+	// has none in German.
+	Overview string `json:"overview,omitempty"`
+	// Episodes are the season's episodes, ordered by number.
 	Episodes []ShowEpisode `json:"episodes,omitempty"`
 }
 
@@ -149,6 +180,8 @@ type ShowEpisode struct {
 	// AirDate is when the episode first aired, as YYYY-MM-DD; empty when
 	// unknown.
 	AirDate string `json:"airDate,omitempty"`
+	// Runtime is how long the episode runs, in minutes; 0 when unknown.
+	Runtime int `json:"runtime,omitempty"`
 }
 
 // WithinADay reports whether a and b, both YYYY-MM-DD, are at most one day

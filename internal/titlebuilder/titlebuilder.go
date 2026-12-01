@@ -38,6 +38,14 @@ type Title struct {
 	CoverURL string
 	// Movie is true for a Title that has no Seasons and is watched in one go.
 	Movie bool
+	// Summary is a Movie's German plot summary from the secondary Catalogue;
+	// empty when it has none, and for other Titles, whose Seasons carry
+	// their own.
+	Summary string
+	// Runtime is how long a Movie runs, in minutes: the secondary
+	// Catalogue's runtime, else Kitsu's. It is 0 when unknown, and for other
+	// Titles.
+	Runtime int
 	// Streaming lists where a Movie can be watched. It is nil for other
 	// Titles, whose Seasons carry their own.
 	Streaming []catalogue.StreamingLink
@@ -60,6 +68,14 @@ type Season struct {
 	StartDate string
 	// CoverURL is the Season's cover art; empty when Kitsu has none.
 	CoverURL string
+	// Summary is the Season's German plot summary: the secondary Catalogue's
+	// summary of the TMDB season this Season matches, or for a Title's only
+	// Season, of the whole TV show. It is empty when there is none.
+	Summary string
+	// EpisodeRuntime is how long an Episode usually runs, in minutes: the
+	// median of the secondary Catalogue's episode runtimes, else Kitsu's
+	// episode length. It is 0 when unknown.
+	EpisodeRuntime int
 	// Episodes are numbered 1..N without gaps. An announced Season has none.
 	Episodes []Episode
 	// Streaming lists where the Season can be watched.
@@ -108,9 +124,10 @@ var ErrNotATitle = errors.New("titlebuilder: entry is not a Title")
 // to the chain, as kitsu.Client.FetchGraph returns them.
 //
 // show is TMDB's German listing of the same anime: the TV show for a Title
-// with Seasons, whose episodes give German Episode titles and fill gaps in
-// Kitsu's, or the movie for a Movie. It names the Title in German. nil
-// builds from Kitsu alone. To find it, Build without one first and search
+// with Seasons, whose seasons and episodes give German summaries, Episode
+// titles and runtimes and fill gaps in Kitsu's, or the movie for a Movie,
+// which gives its German summary and runtime. It names the Title in German.
+// nil builds from Kitsu alone. To find it, Build without one first and search
 // TMDB for the Title's OriginalName and StartDate.
 //
 // It returns ErrNotFound when selectedID is not among entries and
@@ -209,6 +226,11 @@ func (g graph) buildSeries(selected *catalogue.Entry, show *catalogue.Show) Titl
 func (g graph) buildMovie(selected *catalogue.Entry, show *catalogue.Show) Title {
 	t := newTitle(selected, show)
 	t.Movie = true
+	t.Runtime = selected.EpisodeLength
+	if show != nil {
+		t.Summary = show.Overview
+		t.Runtime = cmp.Or(show.Runtime, t.Runtime)
+	}
 	t.Streaming = selected.Streaming
 	t.Related = relatedTitles(g.linked([]*catalogue.Entry{selected}))
 	return t
@@ -354,21 +376,68 @@ func newRelatedTitle(e *catalogue.Entry) RelatedTitle {
 }
 
 // newSeasons makes Seasons of entries, which must be ordered by start date,
-// filling gaps in their Episodes from show when it is not nil.
+// summarising them and filling gaps in their Episodes from show when it is
+// not nil.
 func newSeasons(entries []*catalogue.Entry, show *catalogue.Show) []Season {
 	blocks := showBlocks(entries, show)
 	seasons := make([]Season, len(entries))
 	for i, e := range entries {
 		seasons[i] = Season{
-			ID:        e.ID,
-			Name:      shownName(e),
-			StartDate: e.StartDate,
-			CoverURL:  e.CoverURL,
-			Episodes:  episodesOf(e, blocks[i]),
-			Streaming: e.Streaming,
+			ID:             e.ID,
+			Name:           shownName(e),
+			StartDate:      e.StartDate,
+			CoverURL:       e.CoverURL,
+			Summary:        summaryOf(e, blocks[i], show, len(entries) == 1),
+			EpisodeRuntime: cmp.Or(medianRuntime(blocks[i]), e.EpisodeLength),
+			Episodes:       episodesOf(e, blocks[i]),
+			Streaming:      e.Streaming,
 		}
 	}
 	return seasons
+}
+
+// summaryOf returns the German summary of Season e, whose episodes in show
+// are block: that of the TMDB season it matches, or, for a Title's only
+// Season, of the whole show. It is "" when show is nil or has none.
+func summaryOf(e *catalogue.Entry, block []catalogue.ShowEpisode, show *catalogue.Show, onlySeason bool) string {
+	if show == nil {
+		return ""
+	}
+	var own string
+	if s, ok := showSeasonOf(block, e.EpisodeCount, show); ok && !copiedOverview(s, show) {
+		own = s.Overview
+	}
+	if onlySeason {
+		return cmp.Or(own, show.Overview)
+	}
+	return own
+}
+
+// copiedOverview reports whether TMDB gives season s the same summary as an
+// earlier season of show. Its German summaries are sometimes copied from the
+// season before (Demon Slayer's Hashira Training, One Piece's season 17), so
+// the copy describes the wrong season; the earlier season keeps its own.
+func copiedOverview(s catalogue.ShowSeason, show *catalogue.Show) bool {
+	return slices.ContainsFunc(show.Seasons, func(other catalogue.ShowSeason) bool {
+		return other.Number < s.Number && other.Overview == s.Overview
+	})
+}
+
+// medianRuntime returns the median runtime of the episodes in block that have
+// one, the lower of the two middle ones for an even count, so a few
+// double-length episodes don't change it; 0 when none has one.
+func medianRuntime(block []catalogue.ShowEpisode) int {
+	var runtimes []int
+	for _, ep := range block {
+		if ep.Runtime > 0 {
+			runtimes = append(runtimes, ep.Runtime)
+		}
+	}
+	if len(runtimes) == 0 {
+		return 0
+	}
+	slices.Sort(runtimes)
+	return runtimes[(len(runtimes)-1)/2]
 }
 
 // episodesOf numbers an entry's Episodes 1..N, where N is the larger of its

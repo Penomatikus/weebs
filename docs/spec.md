@@ -31,6 +31,7 @@ weebs is a non-commercial hobby project for a small group of friends: no ads, no
 - A Title is shown by its German name from TMDB (e.g. *Frieren - Nach dem Ende der Reise*), else by its English name from Kitsu (e.g. *Demon Slayer: Kimetsu no Yaiba*), else by its Kitsu name, which is usually romaji. When the shown name differs from the Kitsu name, the Kitsu name is shown beneath it. Movies are looked up among TMDB's movies, everything else among its TV shows, by Kitsu name and start date as described under "Building Titles from the Catalogue".
 - Seasons and Related Titles on a Title's page show Kitsu's English name, else its Kitsu name: TMDB's seasons don't line up with weebs' Seasons, so they have no German names of their own.
 - Episode titles are German where TMDB has them (see below).
+- Plot summaries are only shown in German, from TMDB: a Movie has its movie's summary, a Season the summary of the TMDB season it matches (see below). Kitsu's summaries are English and are not shown, so without TMDB there are none.
 - Search runs on Kitsu, which knows English, romaji and Japanese names but not German ones: *Frieren* finds Frieren, *Nach dem Ende der Reise* doesn't.
 - The TMDB notice (see Attribution) stays in English, word for word.
 
@@ -65,6 +66,8 @@ When a Title is first added to an Entry, weebs loads it from Kitsu, fills gaps (
   - TMDB's regular seasons are read as one run of episodes in order; its specials (season 0) are not used.
   - Each Season starts at the first TMDB episode that aired within a day of the Season's start or of its first Episode (the two sources often date the same broadcast a day apart), and its Episodes map onto TMDB's in order from there, up to where the next Season starts. A Season with no such episode, e.g. an announced one, gets nothing from TMDB.
   - TMDB is asked in German. Its Episode titles win over Kitsu's (which are mostly English); Kitsu's are used where TMDB has none. For air dates TMDB only fills what Kitsu lacks. TMDB's stand-in titles ("Episode 12", "Folge 12") don't count as titles.
+  - A Season's summary is that of the TMDB season it matches: its own Episodes (as many as Kitsu counts) start at that TMDB season's first episode and stay within it. *Frieren* Season 1 matches TMDB S1, Season 2 (TMDB S1 E29 onwards) matches none; *Demon Slayer* Season 1 still matches S1 although TMDB's recut season follows. A TMDB season summary identical to an earlier season's is a copy (TMDB has some, e.g. *Demon Slayer* Hashira Training) and is not used. A Title's only Season (e.g. *One Piece*, spanning 23 TMDB seasons) falls back to the TV show's summary.
+  - A Season's episode runtime is the median of its TMDB episodes' runtimes (so a double-length premiere doesn't count), else Kitsu's episode length. A Movie's runtime is TMDB's, else Kitsu's; its summary is TMDB's.
   - When Kitsu knows a Season's episode count, TMDB never changes it. When it doesn't (a Season still airing, e.g. *One Piece*), the Season also gets the Episodes TMDB lists after Kitsu's last known one, up to where the next Season starts.
 
 ## Refresh

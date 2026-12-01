@@ -3,529 +3,641 @@
   "show": {
     "id": 1429,
     "name": "Attack on Titan",
+    "overview": "In 2000 Jahren lebt die Menschheit – oder das, was davon übrig ist – hinter 50 Meter hohen, gewaltigen Mauern. Diese Festung verspricht Sicherheit, doch wer sich nach draußen wagt, kehrt selten unversehrt zurück. Denn die Welt wird von riesigen Titanen beherrscht, die anscheinend nur ein Ziel haben: Menschen zu fressen! Als eines Tages ein Exemplar von ungeheuren Ausmaßen über die Mauer blickt, ahnen die Einwohner von Shiganshina schnell, dass ihrem Dorf nach hundert Jahren des Friedens erneut eine Katastrophe bevorsteht. Doch während sich die meisten hilflos ihrem Schicksal ergeben, schwört der junge Eren Jäger Rache. Eines Tages wird er die Welt jenseits der Mauern entdecken und die Titanen allesamt vernichten!",
     "firstAirDate": "2013-04-07",
-    "episodes": [
+    "seasons": [
       {
-        "season": 1,
         "number": 1,
-        "title": "An dich in 2000 Jahren - Der Fall von Shiganshina, Teil 1",
-        "airDate": "2013-04-07"
+        "overview": "In 2000 Jahren lebt die Menschheit – oder das, was davon übrig ist – hinter 50 Meter hohen, gewaltigen Mauern. Diese Festung verspricht Sicherheit, doch wer sich nach draußen wagt, kehrt selten unversehrt zurück. Denn die Welt wird von riesigen Titanen beherrscht, die anscheinend nur ein Ziel haben: Menschen zu fressen! Als eines Tages ein Exemplar von ungeheuren Ausmaßen über die Mauer blickt, ahnen die Einwohner von Shiganshina schnell, dass ihrem Dorf nach hundert Jahren des Friedens erneut eine Katastrophe bevorsteht. Doch während sich die meisten hilflos ihrem Schicksal ergeben, schwört der junge Eren Jäger Rache. Eines Tages wird er die Welt jenseits der Mauern entdecken und die Titanen allesamt vernichten!",
+        "episodes": [
+          {
+            "season": 1,
+            "number": 1,
+            "title": "An dich in 2000 Jahren - Der Fall von Shiganshina, Teil 1",
+            "airDate": "2013-04-07",
+            "runtime": 24
+          },
+          {
+            "season": 1,
+            "number": 2,
+            "title": "An jenem Tag - Der Fall von Shiganshina, Teil 2",
+            "airDate": "2013-04-14",
+            "runtime": 24
+          },
+          {
+            "season": 1,
+            "number": 3,
+            "title": "Ein fahles Licht inmitten der Verzweiflung - Die Rückkehr der Menschheit, Teil 1",
+            "airDate": "2013-04-21",
+            "runtime": 24
+          },
+          {
+            "season": 1,
+            "number": 4,
+            "title": "Die Nacht der Abschlusszeremonie - Die Rückkehr der Menschheit, Teil 2",
+            "airDate": "2013-04-28",
+            "runtime": 24
+          },
+          {
+            "season": 1,
+            "number": 5,
+            "title": "Feuertaufe - Schlacht um den Bezirk Trost, Teil 1",
+            "airDate": "2013-05-05",
+            "runtime": 24
+          },
+          {
+            "season": 1,
+            "number": 6,
+            "title": "Die Welt durch die Augen eines Mädchens - Schlacht um den Bezirk Trost, Teil 2",
+            "airDate": "2013-05-12",
+            "runtime": 24
+          },
+          {
+            "season": 1,
+            "number": 7,
+            "title": "Eine kleine Klinge - Schlacht um den Bezirk Trost, Teil 3",
+            "airDate": "2013-05-19",
+            "runtime": 24
+          },
+          {
+            "season": 1,
+            "number": 8,
+            "title": "Ich höre einen Herzschlag - Schlacht um den Bezirk Trost, Teil 4",
+            "airDate": "2013-05-26",
+            "runtime": 24
+          },
+          {
+            "season": 1,
+            "number": 9,
+            "title": "Der Verbleib des linken Arms - Schlacht um den Bezirk Trost, Teil 5",
+            "airDate": "2013-06-02",
+            "runtime": 24
+          },
+          {
+            "season": 1,
+            "number": 10,
+            "title": "Die Reaktion - Schlacht um den Bezirk Trost, Teil 6",
+            "airDate": "2013-06-09",
+            "runtime": 24
+          },
+          {
+            "season": 1,
+            "number": 11,
+            "title": "Das Idol - Schlacht um den Bezirk Trost, Teil 7",
+            "airDate": "2013-06-16",
+            "runtime": 24
+          },
+          {
+            "season": 1,
+            "number": 12,
+            "title": "Die Wunde - Schlacht um den Bezirk Trost, Teil 8",
+            "airDate": "2013-06-23",
+            "runtime": 24
+          },
+          {
+            "season": 1,
+            "number": 13,
+            "title": "Urtrieb - Schlacht um den Bezirk Trost, Teil 9",
+            "airDate": "2013-06-30",
+            "runtime": 24
+          },
+          {
+            "season": 1,
+            "number": 14,
+            "title": "Noch nicht fähig, in die Augen zu sehen - Am Vorabend der Gegenoffensive, Teil 1",
+            "airDate": "2013-07-14",
+            "runtime": 24
+          },
+          {
+            "season": 1,
+            "number": 15,
+            "title": "Spezialkommando - Am Vorabend der Gegenoffensive, Teil 2",
+            "airDate": "2013-07-21",
+            "runtime": 24
+          },
+          {
+            "season": 1,
+            "number": 16,
+            "title": "Was getan werden muss - Am Vorabend der Gegenoffensive, Teil 3",
+            "airDate": "2013-07-28",
+            "runtime": 24
+          },
+          {
+            "season": 1,
+            "number": 17,
+            "title": "Der weibliche Titan - Die 57. Expedition hinter die Mauer, Teil 1",
+            "airDate": "2013-08-04",
+            "runtime": 24
+          },
+          {
+            "season": 1,
+            "number": 18,
+            "title": "Der Wald der Baumriesen - Die 57. Expedition hinter die Mauer, Teil 2",
+            "airDate": "2013-08-11",
+            "runtime": 24
+          },
+          {
+            "season": 1,
+            "number": 19,
+            "title": "Der Biss - Die 57. Expedition hinter die Mauer, Teil 3",
+            "airDate": "2013-08-18",
+            "runtime": 24
+          },
+          {
+            "season": 1,
+            "number": 20,
+            "title": "Erwin Smith - Die 57. Expedition hinter die Mauer, Teil 4",
+            "airDate": "2013-08-25",
+            "runtime": 24
+          },
+          {
+            "season": 1,
+            "number": 21,
+            "title": "Ein harter Schlag - Die 57. Expedition hinter die Mauer, Teil 5",
+            "airDate": "2013-09-01",
+            "runtime": 24
+          },
+          {
+            "season": 1,
+            "number": 22,
+            "title": "Die Besiegten - Die 57. Expedition hinter die Mauer, Teil 6",
+            "airDate": "2013-09-08",
+            "runtime": 24
+          },
+          {
+            "season": 1,
+            "number": 23,
+            "title": "Das Lächeln - Sturm auf den Bezirk Stohess, Teil 1",
+            "airDate": "2013-09-15",
+            "runtime": 24
+          },
+          {
+            "season": 1,
+            "number": 24,
+            "title": "Mitleid - Sturm auf den Bezirk Stohess, Teil 2",
+            "airDate": "2013-09-22",
+            "runtime": 24
+          },
+          {
+            "season": 1,
+            "number": 25,
+            "title": "Die Mauer - Sturm auf den Bezirk Stohess, Teil 3",
+            "airDate": "2013-09-29",
+            "runtime": 24
+          }
+        ]
       },
       {
-        "season": 1,
         "number": 2,
-        "title": "An jenem Tag - Der Fall von Shiganshina, Teil 2",
-        "airDate": "2013-04-14"
+        "overview": "Noch immer wird die Menschheit von riesigen Titanen beherrscht. Trotz der Gefangennahme von Annie Leonhardt bleibt das Rätsel um ihr Auftauchen weiterhin ungelöst. Und obwohl die Mauerkirche tatsächlich zu wissen scheint, warum auch in den Mauern Titanen existieren, gibt sie ihre Geheimnisse nicht preis. Die einzige Spur führt zu einem weiteren Mitglied des 104. Trainingskorps. Währenddessen gehen auch die blutigen Kämpfe in die nächste Runde, als plötzlich wieder Titanen innerhalb des Menschengebiets auftauchen. Die Lage auf Burg Utgard scheint aussichtslos – bis sich erneut ein Mensch in einen Titanen verwandelt. Doch das ist noch nicht alles: Erens Freunde Reiner und Berthold haben ihm ein schockierendes Geständnis zu machen, das jede Vorstellungskraft übersteigt …",
+        "episodes": [
+          {
+            "season": 2,
+            "number": 1,
+            "title": "Der Tier-Titan",
+            "airDate": "2017-04-01",
+            "runtime": 24
+          },
+          {
+            "season": 2,
+            "number": 2,
+            "title": "Ich bin wieder da",
+            "airDate": "2017-04-08",
+            "runtime": 24
+          },
+          {
+            "season": 2,
+            "number": 3,
+            "title": "Nach Südwesten",
+            "airDate": "2017-04-15",
+            "runtime": 24
+          },
+          {
+            "season": 2,
+            "number": 4,
+            "title": "Soldaten",
+            "airDate": "2017-04-22",
+            "runtime": 24
+          },
+          {
+            "season": 2,
+            "number": 5,
+            "title": "Historia",
+            "airDate": "2017-04-29",
+            "runtime": 24
+          },
+          {
+            "season": 2,
+            "number": 6,
+            "title": "Krieger",
+            "airDate": "2017-05-06",
+            "runtime": 24
+          },
+          {
+            "season": 2,
+            "number": 7,
+            "title": "Schlagen, werfen, sichern",
+            "airDate": "2017-05-13",
+            "runtime": 24
+          },
+          {
+            "season": 2,
+            "number": 8,
+            "title": "Verfolger",
+            "airDate": "2017-05-20",
+            "runtime": 24
+          },
+          {
+            "season": 2,
+            "number": 9,
+            "title": "Die Eröffnung",
+            "airDate": "2017-05-27",
+            "runtime": 24
+          },
+          {
+            "season": 2,
+            "number": 10,
+            "title": "Kinder",
+            "airDate": "2017-06-03",
+            "runtime": 24
+          },
+          {
+            "season": 2,
+            "number": 11,
+            "title": "Attacke",
+            "airDate": "2017-06-10",
+            "runtime": 24
+          },
+          {
+            "season": 2,
+            "number": 12,
+            "title": "Schreie",
+            "airDate": "2017-06-17",
+            "runtime": 24
+          }
+        ]
       },
       {
-        "season": 1,
         "number": 3,
-        "title": "Ein fahles Licht inmitten der Verzweiflung - Die Rückkehr der Menschheit, Teil 1",
-        "airDate": "2013-04-21"
+        "overview": "Kaum ist Eren zurück in den Reihen seiner Kameraden – und mit ihm die Idee, das Loch in der Mauer zu stopfen – bekommt der Aufklärungstrupp neue ungeahnte Probleme: Um das Mysterium der Mauern zu bewahren, verlangt die Regierung die Auslieferung von Eren und Historia. Kommandant Erwin soll sogar hingerichtet werden. Während die restlichen Mitglieder des Trupps statt gegen Titanen nun also tatsächlich auch gegen Menschen kämpfen müssen, trifft Levi auf einen gefährlichen alten Bekannten. Doch was genau hat die Zentralbrigade der Militärpolizei mit Eren und Historia vor? Welches Geheimnis verbindet die beiden miteinander? Und werden Levi und Hanji die Auflösung des Aufklärungstrupps noch verhindern und den Kampf gegen ihre neuen Feinde gewinnen können?",
+        "episodes": [
+          {
+            "season": 3,
+            "number": 1,
+            "title": "Rauchzeichen",
+            "airDate": "2018-07-23",
+            "runtime": 24
+          },
+          {
+            "season": 3,
+            "number": 2,
+            "title": "Schmerz",
+            "airDate": "2018-07-30",
+            "runtime": 24
+          },
+          {
+            "season": 3,
+            "number": 3,
+            "title": "Alte Erinnerungen",
+            "airDate": "2018-08-06",
+            "runtime": 24
+          },
+          {
+            "season": 3,
+            "number": 4,
+            "title": "Vertrauen",
+            "airDate": "2018-08-13",
+            "runtime": 24
+          },
+          {
+            "season": 3,
+            "number": 5,
+            "title": "Antwort",
+            "airDate": "2018-08-20",
+            "runtime": 24
+          },
+          {
+            "season": 3,
+            "number": 6,
+            "title": "Sünde",
+            "airDate": "2018-08-27",
+            "runtime": 24
+          },
+          {
+            "season": 3,
+            "number": 7,
+            "title": "Wunsch",
+            "airDate": "2018-09-03",
+            "runtime": 24
+          },
+          {
+            "season": 3,
+            "number": 8,
+            "title": "Die Außenmauer von Bezirk Orvud",
+            "airDate": "2018-09-10",
+            "runtime": 24
+          },
+          {
+            "season": 3,
+            "number": 9,
+            "title": "Der Herrscher über die Mauern",
+            "airDate": "2018-09-17",
+            "runtime": 24
+          },
+          {
+            "season": 3,
+            "number": 10,
+            "title": "Freunde",
+            "airDate": "2018-09-24",
+            "runtime": 24
+          },
+          {
+            "season": 3,
+            "number": 11,
+            "title": "Zuschauer",
+            "airDate": "2018-10-08",
+            "runtime": 24
+          },
+          {
+            "season": 3,
+            "number": 12,
+            "title": "Die Nacht der Rückeroberungsmission",
+            "airDate": "2018-10-15",
+            "runtime": 24
+          },
+          {
+            "season": 3,
+            "number": 13,
+            "title": "Die Stadt, in der alles begann",
+            "airDate": "2019-04-29",
+            "runtime": 24
+          },
+          {
+            "season": 3,
+            "number": 14,
+            "title": "Donnerspeere",
+            "airDate": "2019-05-06",
+            "runtime": 24
+          },
+          {
+            "season": 3,
+            "number": 15,
+            "title": "Herabkunft",
+            "airDate": "2019-05-13",
+            "runtime": 24
+          },
+          {
+            "season": 3,
+            "number": 16,
+            "title": "Das perfekte Spiel",
+            "airDate": "2019-05-20",
+            "runtime": 24
+          },
+          {
+            "season": 3,
+            "number": 17,
+            "title": "Helden",
+            "airDate": "2019-05-27",
+            "runtime": 24
+          },
+          {
+            "season": 3,
+            "number": 18,
+            "title": "Mittsommernacht",
+            "airDate": "2019-06-03",
+            "runtime": 24
+          },
+          {
+            "season": 3,
+            "number": 19,
+            "title": "Der Keller",
+            "airDate": "2019-06-10",
+            "runtime": 24
+          },
+          {
+            "season": 3,
+            "number": 20,
+            "title": "Jener Tag",
+            "airDate": "2019-06-17",
+            "runtime": 24
+          },
+          {
+            "season": 3,
+            "number": 21,
+            "title": "Der attackierende Titan",
+            "airDate": "2019-06-24",
+            "runtime": 24
+          },
+          {
+            "season": 3,
+            "number": 22,
+            "title": "Die andere Seite der Mauer",
+            "airDate": "2019-07-01",
+            "runtime": 24
+          }
+        ]
       },
       {
-        "season": 1,
         "number": 4,
-        "title": "Die Nacht der Abschlusszeremonie - Die Rückkehr der Menschheit, Teil 2",
-        "airDate": "2013-04-28"
-      },
-      {
-        "season": 1,
-        "number": 5,
-        "title": "Feuertaufe - Schlacht um den Bezirk Trost, Teil 1",
-        "airDate": "2013-05-05"
-      },
-      {
-        "season": 1,
-        "number": 6,
-        "title": "Die Welt durch die Augen eines Mädchens - Schlacht um den Bezirk Trost, Teil 2",
-        "airDate": "2013-05-12"
-      },
-      {
-        "season": 1,
-        "number": 7,
-        "title": "Eine kleine Klinge - Schlacht um den Bezirk Trost, Teil 3",
-        "airDate": "2013-05-19"
-      },
-      {
-        "season": 1,
-        "number": 8,
-        "title": "Ich höre einen Herzschlag - Schlacht um den Bezirk Trost, Teil 4",
-        "airDate": "2013-05-26"
-      },
-      {
-        "season": 1,
-        "number": 9,
-        "title": "Der Verbleib des linken Arms - Schlacht um den Bezirk Trost, Teil 5",
-        "airDate": "2013-06-02"
-      },
-      {
-        "season": 1,
-        "number": 10,
-        "title": "Die Reaktion - Schlacht um den Bezirk Trost, Teil 6",
-        "airDate": "2013-06-09"
-      },
-      {
-        "season": 1,
-        "number": 11,
-        "title": "Das Idol - Schlacht um den Bezirk Trost, Teil 7",
-        "airDate": "2013-06-16"
-      },
-      {
-        "season": 1,
-        "number": 12,
-        "title": "Die Wunde - Schlacht um den Bezirk Trost, Teil 8",
-        "airDate": "2013-06-23"
-      },
-      {
-        "season": 1,
-        "number": 13,
-        "title": "Urtrieb - Schlacht um den Bezirk Trost, Teil 9",
-        "airDate": "2013-06-30"
-      },
-      {
-        "season": 1,
-        "number": 14,
-        "title": "Noch nicht fähig, in die Augen zu sehen - Am Vorabend der Gegenoffensive, Teil 1",
-        "airDate": "2013-07-14"
-      },
-      {
-        "season": 1,
-        "number": 15,
-        "title": "Spezialkommando - Am Vorabend der Gegenoffensive, Teil 2",
-        "airDate": "2013-07-21"
-      },
-      {
-        "season": 1,
-        "number": 16,
-        "title": "Was getan werden muss - Am Vorabend der Gegenoffensive, Teil 3",
-        "airDate": "2013-07-28"
-      },
-      {
-        "season": 1,
-        "number": 17,
-        "title": "Der weibliche Titan - Die 57. Expedition hinter die Mauer, Teil 1",
-        "airDate": "2013-08-04"
-      },
-      {
-        "season": 1,
-        "number": 18,
-        "title": "Der Wald der Baumriesen - Die 57. Expedition hinter die Mauer, Teil 2",
-        "airDate": "2013-08-11"
-      },
-      {
-        "season": 1,
-        "number": 19,
-        "title": "Der Biss - Die 57. Expedition hinter die Mauer, Teil 3",
-        "airDate": "2013-08-18"
-      },
-      {
-        "season": 1,
-        "number": 20,
-        "title": "Erwin Smith - Die 57. Expedition hinter die Mauer, Teil 4",
-        "airDate": "2013-08-25"
-      },
-      {
-        "season": 1,
-        "number": 21,
-        "title": "Ein harter Schlag - Die 57. Expedition hinter die Mauer, Teil 5",
-        "airDate": "2013-09-01"
-      },
-      {
-        "season": 1,
-        "number": 22,
-        "title": "Die Besiegten - Die 57. Expedition hinter die Mauer, Teil 6",
-        "airDate": "2013-09-08"
-      },
-      {
-        "season": 1,
-        "number": 23,
-        "title": "Das Lächeln - Sturm auf den Bezirk Stohess, Teil 1",
-        "airDate": "2013-09-15"
-      },
-      {
-        "season": 1,
-        "number": 24,
-        "title": "Mitleid - Sturm auf den Bezirk Stohess, Teil 2",
-        "airDate": "2013-09-22"
-      },
-      {
-        "season": 1,
-        "number": 25,
-        "title": "Die Mauer - Sturm auf den Bezirk Stohess, Teil 3",
-        "airDate": "2013-09-29"
-      },
-      {
-        "season": 2,
-        "number": 1,
-        "title": "Der Tier-Titan",
-        "airDate": "2017-04-01"
-      },
-      {
-        "season": 2,
-        "number": 2,
-        "title": "Ich bin wieder da",
-        "airDate": "2017-04-08"
-      },
-      {
-        "season": 2,
-        "number": 3,
-        "title": "Nach Südwesten",
-        "airDate": "2017-04-15"
-      },
-      {
-        "season": 2,
-        "number": 4,
-        "title": "Soldaten",
-        "airDate": "2017-04-22"
-      },
-      {
-        "season": 2,
-        "number": 5,
-        "title": "Historia",
-        "airDate": "2017-04-29"
-      },
-      {
-        "season": 2,
-        "number": 6,
-        "title": "Krieger",
-        "airDate": "2017-05-06"
-      },
-      {
-        "season": 2,
-        "number": 7,
-        "title": "Schlagen, werfen, sichern",
-        "airDate": "2017-05-13"
-      },
-      {
-        "season": 2,
-        "number": 8,
-        "title": "Verfolger",
-        "airDate": "2017-05-20"
-      },
-      {
-        "season": 2,
-        "number": 9,
-        "title": "Die Eröffnung",
-        "airDate": "2017-05-27"
-      },
-      {
-        "season": 2,
-        "number": 10,
-        "title": "Kinder",
-        "airDate": "2017-06-03"
-      },
-      {
-        "season": 2,
-        "number": 11,
-        "title": "Attacke",
-        "airDate": "2017-06-10"
-      },
-      {
-        "season": 2,
-        "number": 12,
-        "title": "Schreie",
-        "airDate": "2017-06-17"
-      },
-      {
-        "season": 3,
-        "number": 1,
-        "title": "Rauchzeichen",
-        "airDate": "2018-07-23"
-      },
-      {
-        "season": 3,
-        "number": 2,
-        "title": "Schmerz",
-        "airDate": "2018-07-30"
-      },
-      {
-        "season": 3,
-        "number": 3,
-        "title": "Alte Erinnerungen",
-        "airDate": "2018-08-06"
-      },
-      {
-        "season": 3,
-        "number": 4,
-        "title": "Vertrauen",
-        "airDate": "2018-08-13"
-      },
-      {
-        "season": 3,
-        "number": 5,
-        "title": "Antwort",
-        "airDate": "2018-08-20"
-      },
-      {
-        "season": 3,
-        "number": 6,
-        "title": "Sünde",
-        "airDate": "2018-08-27"
-      },
-      {
-        "season": 3,
-        "number": 7,
-        "title": "Wunsch",
-        "airDate": "2018-09-03"
-      },
-      {
-        "season": 3,
-        "number": 8,
-        "title": "Die Außenmauer von Bezirk Orvud",
-        "airDate": "2018-09-10"
-      },
-      {
-        "season": 3,
-        "number": 9,
-        "title": "Der Herrscher über die Mauern",
-        "airDate": "2018-09-17"
-      },
-      {
-        "season": 3,
-        "number": 10,
-        "title": "Freunde",
-        "airDate": "2018-09-24"
-      },
-      {
-        "season": 3,
-        "number": 11,
-        "title": "Zuschauer",
-        "airDate": "2018-10-08"
-      },
-      {
-        "season": 3,
-        "number": 12,
-        "title": "Die Nacht der Rückeroberungsmission",
-        "airDate": "2018-10-15"
-      },
-      {
-        "season": 3,
-        "number": 13,
-        "title": "Die Stadt, in der alles begann",
-        "airDate": "2019-04-29"
-      },
-      {
-        "season": 3,
-        "number": 14,
-        "title": "Donnerspeere",
-        "airDate": "2019-05-06"
-      },
-      {
-        "season": 3,
-        "number": 15,
-        "title": "Herabkunft",
-        "airDate": "2019-05-13"
-      },
-      {
-        "season": 3,
-        "number": 16,
-        "title": "Das perfekte Spiel",
-        "airDate": "2019-05-20"
-      },
-      {
-        "season": 3,
-        "number": 17,
-        "title": "Helden",
-        "airDate": "2019-05-27"
-      },
-      {
-        "season": 3,
-        "number": 18,
-        "title": "Mittsommernacht",
-        "airDate": "2019-06-03"
-      },
-      {
-        "season": 3,
-        "number": 19,
-        "title": "Der Keller",
-        "airDate": "2019-06-10"
-      },
-      {
-        "season": 3,
-        "number": 20,
-        "title": "Jener Tag",
-        "airDate": "2019-06-17"
-      },
-      {
-        "season": 3,
-        "number": 21,
-        "title": "Der attackierende Titan",
-        "airDate": "2019-06-24"
-      },
-      {
-        "season": 3,
-        "number": 22,
-        "title": "Die andere Seite der Mauer",
-        "airDate": "2019-07-01"
-      },
-      {
-        "season": 4,
-        "number": 1,
-        "title": "Jenseits des Meeres",
-        "airDate": "2020-12-07"
-      },
-      {
-        "season": 4,
-        "number": 2,
-        "title": "Ein Zug in finsterer Nacht",
-        "airDate": "2020-12-14"
-      },
-      {
-        "season": 4,
-        "number": 3,
-        "title": "Tor der Hoffnung",
-        "airDate": "2020-12-21"
-      },
-      {
-        "season": 4,
-        "number": 4,
-        "title": "Von Hand zu Hand",
-        "airDate": "2020-12-28"
-      },
-      {
-        "season": 4,
-        "number": 5,
-        "title": "Kriegserklärung",
-        "airDate": "2021-01-11"
-      },
-      {
-        "season": 4,
-        "number": 6,
-        "title": "Der Kriegshammer-Titan",
-        "airDate": "2021-01-18"
-      },
-      {
-        "season": 4,
-        "number": 7,
-        "title": "Sturmangriff",
-        "airDate": "2021-01-25"
-      },
-      {
-        "season": 4,
-        "number": 8,
-        "title": "Mörderische Kugeln",
-        "airDate": "2021-02-01"
-      },
-      {
-        "season": 4,
-        "number": 9,
-        "title": "Die Freiwilligen",
-        "airDate": "2021-02-08"
-      },
-      {
-        "season": 4,
-        "number": 10,
-        "title": "Gutes Argument",
-        "airDate": "2021-02-15"
-      },
-      {
-        "season": 4,
-        "number": 11,
-        "title": "Lügner",
-        "airDate": "2021-02-22"
-      },
-      {
-        "season": 4,
-        "number": 12,
-        "title": "Wegweiser",
-        "airDate": "2021-03-01"
-      },
-      {
-        "season": 4,
-        "number": 13,
-        "title": "Kinder des Waldes",
-        "airDate": "2021-03-08"
-      },
-      {
-        "season": 4,
-        "number": 14,
-        "title": "Rohe Gewalt",
-        "airDate": "2021-03-22"
-      },
-      {
-        "season": 4,
-        "number": 15,
-        "title": "Die einzige Rettung",
-        "airDate": "2021-03-22"
-      },
-      {
-        "season": 4,
-        "number": 16,
-        "title": "Himmel und Erde",
-        "airDate": "2021-03-29"
-      },
-      {
-        "season": 4,
-        "number": 17,
-        "title": "Verurteilung",
-        "airDate": "2022-01-10"
-      },
-      {
-        "season": 4,
-        "number": 18,
-        "title": "Hinterhalt",
-        "airDate": "2022-01-17"
-      },
-      {
-        "season": 4,
-        "number": 19,
-        "title": "Älterer und jüngerer Bruder",
-        "airDate": "2022-01-24"
-      },
-      {
-        "season": 4,
-        "number": 20,
-        "title": "Erinnerungen aus der Zukunft",
-        "airDate": "2022-01-31"
-      },
-      {
-        "season": 4,
-        "number": 21,
-        "title": "Von dir vor 2000 Jahren",
-        "airDate": "2022-02-07"
-      },
-      {
-        "season": 4,
-        "number": 22,
-        "title": "Auflösung",
-        "airDate": "2022-02-14"
-      },
-      {
-        "season": 4,
-        "number": 23,
-        "title": "Abendrot",
-        "airDate": "2022-02-21"
-      },
-      {
-        "season": 4,
-        "number": 24,
-        "title": "Stolz",
-        "airDate": "2022-02-27"
-      },
-      {
-        "season": 4,
-        "number": 25,
-        "title": "Die Nacht des Weltuntergangs",
-        "airDate": "2022-03-07"
-      },
-      {
-        "season": 4,
-        "number": 26,
-        "title": "Verrat",
-        "airDate": "2022-03-14"
-      },
-      {
-        "season": 4,
-        "number": 27,
-        "title": "Nostalgie",
-        "airDate": "2022-03-21"
-      },
-      {
-        "season": 4,
-        "number": 28,
-        "title": "Morgendämmerung der Menschheit",
-        "airDate": "2022-04-04"
+        "overview": "Vier Jahre nach Reiners, Bertholds und Zekes Niederlage in Shiganshina stecken die Streitkräfte von Marley in einem erbitterten Krieg, der nun kurz vor seinem Ende steht. Mittendrin kämpfen auch die Kriegerkadetten Gabi und Falco um den Sieg – Eldia, die ausgebildet werden, um einen der neun Titanen zu übernehmen. Nach einer waghalsigen, aber sehr erfolgreichen Aktion wähnt sich Gabi bereits sicher, den Gepanzerten Titanen von Reiner erben zu dürfen. Umso selbstbewusster kehrt sie mit ihren Kameraden ins Getto Rebellio zurück, während Marleys Führungsriege mithilfe von Zeke die „Operation Paradis“ so schnell wie möglich neu starten will. Um den Urtitanen endlich wieder in ihren Besitz zu bringen, soll den „Teufeln von der Insel“ bei einem großen Fest im Getto offiziell der Krieg erklärt werden. Doch kurz vor Beginn der Rede wird Reiner von einem alten Bekannten überrascht …",
+        "episodes": [
+          {
+            "season": 4,
+            "number": 1,
+            "title": "Jenseits des Meeres",
+            "airDate": "2020-12-07",
+            "runtime": 24
+          },
+          {
+            "season": 4,
+            "number": 2,
+            "title": "Ein Zug in finsterer Nacht",
+            "airDate": "2020-12-14",
+            "runtime": 24
+          },
+          {
+            "season": 4,
+            "number": 3,
+            "title": "Tor der Hoffnung",
+            "airDate": "2020-12-21",
+            "runtime": 24
+          },
+          {
+            "season": 4,
+            "number": 4,
+            "title": "Von Hand zu Hand",
+            "airDate": "2020-12-28",
+            "runtime": 24
+          },
+          {
+            "season": 4,
+            "number": 5,
+            "title": "Kriegserklärung",
+            "airDate": "2021-01-11",
+            "runtime": 24
+          },
+          {
+            "season": 4,
+            "number": 6,
+            "title": "Der Kriegshammer-Titan",
+            "airDate": "2021-01-18",
+            "runtime": 24
+          },
+          {
+            "season": 4,
+            "number": 7,
+            "title": "Sturmangriff",
+            "airDate": "2021-01-25",
+            "runtime": 24
+          },
+          {
+            "season": 4,
+            "number": 8,
+            "title": "Mörderische Kugeln",
+            "airDate": "2021-02-01",
+            "runtime": 24
+          },
+          {
+            "season": 4,
+            "number": 9,
+            "title": "Die Freiwilligen",
+            "airDate": "2021-02-08",
+            "runtime": 24
+          },
+          {
+            "season": 4,
+            "number": 10,
+            "title": "Gutes Argument",
+            "airDate": "2021-02-15",
+            "runtime": 24
+          },
+          {
+            "season": 4,
+            "number": 11,
+            "title": "Lügner",
+            "airDate": "2021-02-22",
+            "runtime": 24
+          },
+          {
+            "season": 4,
+            "number": 12,
+            "title": "Wegweiser",
+            "airDate": "2021-03-01",
+            "runtime": 24
+          },
+          {
+            "season": 4,
+            "number": 13,
+            "title": "Kinder des Waldes",
+            "airDate": "2021-03-08",
+            "runtime": 24
+          },
+          {
+            "season": 4,
+            "number": 14,
+            "title": "Rohe Gewalt",
+            "airDate": "2021-03-22",
+            "runtime": 24
+          },
+          {
+            "season": 4,
+            "number": 15,
+            "title": "Die einzige Rettung",
+            "airDate": "2021-03-22",
+            "runtime": 24
+          },
+          {
+            "season": 4,
+            "number": 16,
+            "title": "Himmel und Erde",
+            "airDate": "2021-03-29",
+            "runtime": 24
+          },
+          {
+            "season": 4,
+            "number": 17,
+            "title": "Verurteilung",
+            "airDate": "2022-01-10",
+            "runtime": 24
+          },
+          {
+            "season": 4,
+            "number": 18,
+            "title": "Hinterhalt",
+            "airDate": "2022-01-17",
+            "runtime": 24
+          },
+          {
+            "season": 4,
+            "number": 19,
+            "title": "Älterer und jüngerer Bruder",
+            "airDate": "2022-01-24",
+            "runtime": 24
+          },
+          {
+            "season": 4,
+            "number": 20,
+            "title": "Erinnerungen aus der Zukunft",
+            "airDate": "2022-01-31",
+            "runtime": 24
+          },
+          {
+            "season": 4,
+            "number": 21,
+            "title": "Von dir vor 2000 Jahren",
+            "airDate": "2022-02-07",
+            "runtime": 24
+          },
+          {
+            "season": 4,
+            "number": 22,
+            "title": "Auflösung",
+            "airDate": "2022-02-14",
+            "runtime": 24
+          },
+          {
+            "season": 4,
+            "number": 23,
+            "title": "Abendrot",
+            "airDate": "2022-02-21",
+            "runtime": 24
+          },
+          {
+            "season": 4,
+            "number": 24,
+            "title": "Stolz",
+            "airDate": "2022-02-27",
+            "runtime": 24
+          },
+          {
+            "season": 4,
+            "number": 25,
+            "title": "Die Nacht des Weltuntergangs",
+            "airDate": "2022-03-07",
+            "runtime": 24
+          },
+          {
+            "season": 4,
+            "number": 26,
+            "title": "Verrat",
+            "airDate": "2022-03-14",
+            "runtime": 24
+          },
+          {
+            "season": 4,
+            "number": 27,
+            "title": "Nostalgie",
+            "airDate": "2022-03-21",
+            "runtime": 24
+          },
+          {
+            "season": 4,
+            "number": 28,
+            "title": "Morgendämmerung der Menschheit",
+            "airDate": "2022-04-04",
+            "runtime": 23
+          }
+        ]
       }
     ]
   }
