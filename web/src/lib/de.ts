@@ -22,6 +22,14 @@ export function seasonsLabel(n: number): string {
 	return n === 1 ? '1 Staffel' : `${n} Staffeln`;
 }
 
+/** What a search result is: "Film", "3 Staffeln", or "Serie" when the count is unknown (0). */
+export function kindLabel(movie: boolean, seasons: number): string {
+	if (movie) {
+		return 'Film';
+	}
+	return seasons > 0 ? seasonsLabel(seasons) : 'Serie';
+}
+
 /** "1 Folge", "12 Folgen". */
 export function episodesLabel(n: number): string {
 	return n === 1 ? '1 Folge' : `${n} Folgen`;

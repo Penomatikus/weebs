@@ -7,6 +7,7 @@ import (
 	"testing"
 
 	"github.com/Penomatikus/weebs/internal/app"
+	"github.com/Penomatikus/weebs/internal/catalogue"
 	"github.com/Penomatikus/weebs/internal/catalogue/catalogtest"
 )
 
@@ -218,6 +219,135 @@ func TestTitleWithoutSecondaryCatalogueHasNoSummaries(t *testing.T) {
 	// stands in for TMDB's runtimes.
 	if s := frieren.Seasons[0]; s.Summary != "" || s.EpisodeRuntime != 24 {
 		t.Errorf("Frieren S1 = %.60q, %d minutes; want no summary and Kitsu's 24", s.Summary, s.EpisodeRuntime)
+	}
+}
+
+func TestSearchAddsAnimeOnlyTheSecondaryCatalogueLists(t *testing.T) {
+	a, _, _ := newCatalogueApp()
+
+	results := search(t, a, "bass x machina")
+
+	want := app.SearchResult{
+		ID:           "tmdb-tv-314271",
+		Name:         "Bass X Machina",
+		OriginalName: "Bass X Machina",
+		StartDate:    "2026-11-03",
+	}
+	if len(results) != 1 {
+		t.Fatalf("got %d results, want only TMDB's Bass X Machina: %+v", len(results), results)
+	}
+	got := results[0]
+	got.CoverURL = ""
+	if got != want || results[0].CoverURL == "" {
+		t.Errorf("result = %+v, want %+v with a cover", results[0], want)
+	}
+}
+
+func TestSearchLeavesOutSecondaryListingsOfFoundTitles(t *testing.T) {
+	a, _, _ := newCatalogueApp()
+
+	// TMDB's search finds Frieren too; it is the same anime as Kitsu's.
+	results := search(t, a, "frieren")
+
+	for _, r := range results {
+		if strings.HasPrefix(r.ID, "tmdb-") {
+			t.Errorf("result %+v duplicates a Kitsu result", r)
+		}
+	}
+	if len(byID(results, "46474")) != 1 {
+		t.Errorf("results = %+v, want Kitsu's Frieren", results)
+	}
+}
+
+func TestSearchWhenSecondaryCatalogueIsDownUsesPrimaryAlone(t *testing.T) {
+	a, _, tmdb := newCatalogueApp()
+	tmdb.Down = true
+
+	if results := search(t, a, "frieren"); len(byID(results, "46474")) != 1 {
+		t.Errorf("results = %+v, want Kitsu's Frieren", results)
+	}
+	if results := search(t, a, "bass x machina"); len(results) != 0 {
+		t.Errorf("results = %+v, want none", results)
+	}
+}
+
+func TestTitleOnlyTheSecondaryCatalogueLists(t *testing.T) {
+	a, _, _ := newCatalogueApp()
+
+	got := title(t, a, "tmdb-tv-314271")
+
+	if got.Name != "Bass X Machina" || len(got.Seasons) != 1 || len(got.Seasons[0].Episodes) != 6 || !got.StreamingByJustWatch {
+		t.Errorf("Bass X Machina = %q, %d Seasons, JustWatch %v", got.Name, len(got.Seasons), got.StreamingByJustWatch)
+	}
+}
+
+func TestTitleOnlyTheSecondaryCatalogueListsErrors(t *testing.T) {
+	a, _, tmdb := newCatalogueApp()
+	ctx := context.Background()
+
+	if _, err := a.Title(ctx, "tmdb-tv-1"); !errors.Is(err, app.ErrNoTitle) {
+		t.Errorf("unknown TMDB show: err = %v, want ErrNoTitle", err)
+	}
+	if _, err := a.Title(ctx, "tmdb-tv-x"); !errors.Is(err, app.ErrNoTitle) {
+		t.Errorf("malformed id: err = %v, want ErrNoTitle", err)
+	}
+	tmdb.Down = true
+	if _, err := a.Title(ctx, "tmdb-tv-314271"); !errors.Is(err, app.ErrCatalogueUnavailable) {
+		t.Errorf("TMDB down: err = %v, want ErrCatalogueUnavailable", err)
+	}
+	withoutTMDB := app.New(app.Deps{Primary: catalogtest.NewKitsu()})
+	if _, err := withoutTMDB.Title(ctx, "tmdb-tv-314271"); !errors.Is(err, app.ErrNoTitle) {
+		t.Errorf("no secondary Catalogue: err = %v, want ErrNoTitle", err)
+	}
+}
+
+// fuzzyMovie is a one-off movie entry for Kitsu's fuzzy hits.
+func fuzzyMovie(id, name string, altNames ...string) catalogue.Entry {
+	return catalogue.Entry{ID: id, Name: name, AltNames: altNames, Subtype: catalogue.SubtypeMovie, EpisodeCount: 1}
+}
+
+func TestSearchHidesHitsTheQueryDoesNotMatch(t *testing.T) {
+	a, kitsu, _ := newCatalogueApp()
+	kitsu.FuzzyHits = []catalogue.Entry{fuzzyMovie("900001", "Terrace House x Craft Boss")}
+
+	if results := search(t, a, "frieren"); len(byID(results, "900001")) != 0 {
+		t.Errorf("results = %+v, want no Terrace House for frieren", results)
+	}
+	results := search(t, a, "bass x machina")
+	if len(results) != 1 || results[0].ID != "tmdb-tv-314271" {
+		t.Errorf("results = %+v, want only Bass X Machina", results)
+	}
+}
+
+func TestSearchMatchesAnyNameIgnoringSpacesCaseAndAccents(t *testing.T) {
+	a, kitsu, _ := newCatalogueApp()
+	kitsu.FuzzyHits = []catalogue.Entry{
+		fuzzyMovie("900002", "Wind Breaker"),
+		fuzzyMovie("900003", "Kimetsu no Yaiba: Kyoudai no Kizuna", "鬼滅の刃 兄妹の絆", "Tanjirō and Nezuko"),
+	}
+
+	for query, want := range map[string]string{
+		"windbreaker":     "900002",
+		"WIND breaker":    "900002",
+		"兄妹の絆":            "900003",
+		"tanjiro nezuko":  "900003",
+		"kyoudai kimetsu": "900003",
+	} {
+		if results := search(t, a, query); len(byID(results, want)) != 1 {
+			t.Errorf("search %q: results = %+v, want %s", query, results, want)
+		}
+	}
+}
+
+func TestSearchLeavesOutSecondaryListingsOfFoundTitlesByName(t *testing.T) {
+	a, kitsu, _ := newCatalogueApp()
+	// Kitsu knows it under another name and without a date TMDB would match.
+	kitsu.FuzzyHits = []catalogue.Entry{fuzzyMovie("900004", "Basu x Makina", "Bass X Machina")}
+
+	results := search(t, a, "bass x machina")
+
+	if len(results) != 1 || results[0].ID != "900004" {
+		t.Errorf("results = %+v, want only Kitsu's entry, not TMDB's same-named show too", results)
 	}
 }
 

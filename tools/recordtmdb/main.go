@@ -28,9 +28,8 @@ import (
 type fixture struct {
 	// Recorded is the date of the recording, as YYYY-MM-DD.
 	Recorded string `json:"recorded"`
-	// Show is what tmdb.Client.FindShow or FindMovie returned, with the
-	// seasons FetchSeasons returned for a TV show or the runtime
-	// FetchRuntime returned for a movie.
+	// Show is what tmdb.Client.FetchShow or FetchMovie returned for the
+	// show or movie FindShow or FindMovie found.
 	Show catalogue.Show `json:"show"`
 }
 
@@ -79,20 +78,18 @@ func run(token, query, date string, movie bool, out string) error {
 	return nil
 }
 
-// find looks up the movie with its runtime, or the TV show with its seasons.
+// find looks up the movie or TV show and fetches all of it.
 func find(ctx context.Context, client *tmdb.Client, query, date string, movie bool) (catalogue.Show, error) {
 	if movie {
-		show, err := client.FindMovie(ctx, query, date)
+		found, err := client.FindMovie(ctx, query, date)
 		if err != nil {
-			return show, err
+			return found, err
 		}
-		show.Runtime, err = client.FetchRuntime(ctx, show.ID)
-		return show, err
+		return client.FetchMovie(ctx, found.ID)
 	}
-	show, err := client.FindShow(ctx, query, date)
+	found, err := client.FindShow(ctx, query, date)
 	if err != nil {
-		return show, err
+		return found, err
 	}
-	show.Seasons, err = client.FetchSeasons(ctx, show.ID)
-	return show, err
+	return client.FetchShow(ctx, found.ID)
 }

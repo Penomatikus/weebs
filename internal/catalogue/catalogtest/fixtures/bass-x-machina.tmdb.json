@@ -1,0 +1,68 @@
+{
+  "recorded": "2026-12-01",
+  "show": {
+    "id": 314271,
+    "originalName": "Bass X Machina",
+    "coverUrl": "https://image.tmdb.org/t/p/w500/6x88vfvLdkbOgbTYMztYcsE8t5Z.jpg",
+    "overview": "In einem Wilden Steampunk-Westen, in dem sich Gesetzlose, Maschinen und übernatürliche Mächte tummeln, wird ein Vater zum Richter und Henker, um seine Familie zu schützen.",
+    "firstAirDate": "2026-11-03",
+    "seasons": [
+      {
+        "number": 1,
+        "name": "Staffel 1",
+        "airDate": "2026-11-03",
+        "coverUrl": "https://image.tmdb.org/t/p/w500/6x88vfvLdkbOgbTYMztYcsE8t5Z.jpg",
+        "episodes": [
+          {
+            "season": 1,
+            "number": 1,
+            "title": "Bis dahin ... bin ich Bass Reeves",
+            "airDate": "2026-11-03",
+            "runtime": 41
+          },
+          {
+            "season": 1,
+            "number": 2,
+            "title": "Wer zu viel fragt, riskiert 'ne Kugel",
+            "airDate": "2026-11-03",
+            "runtime": 29
+          },
+          {
+            "season": 1,
+            "number": 3,
+            "title": "Das war nicht Gott",
+            "airDate": "2026-11-03",
+            "runtime": 36
+          },
+          {
+            "season": 1,
+            "number": 4,
+            "title": "Dieser Zug wird eingegliedert",
+            "airDate": "2026-11-03",
+            "runtime": 33
+          },
+          {
+            "season": 1,
+            "number": 5,
+            "title": "Ich tue, was ich tun muss, um zu überleben",
+            "airDate": "2026-11-03",
+            "runtime": 35
+          },
+          {
+            "season": 1,
+            "number": 6,
+            "title": "Wenn du ein Land willst, musst du dafür töten",
+            "airDate": "2026-11-03",
+            "runtime": 35
+          }
+        ]
+      }
+    ],
+    "streaming": [
+      {
+        "site": "Netflix",
+        "url": "https://www.themoviedb.org/tv/314271-bass-x-machina/watch?locale=DE"
+      }
+    ]
+  }
+}

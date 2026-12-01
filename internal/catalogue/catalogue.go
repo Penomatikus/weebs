@@ -55,6 +55,10 @@ type Entry struct {
 	// EnglishName is the entry's English title, e.g. "Demon Slayer: Kimetsu
 	// no Yaiba"; empty when Kitsu has none.
 	EnglishName string `json:"englishName,omitempty"`
+	// AltNames are the other names Kitsu knows the entry by: its titles in
+	// other languages and scripts (e.g. "葬送のフリーレン") and
+	// abbreviations, without Name and EnglishName.
+	AltNames []string `json:"altNames,omitempty"`
 	// Subtype is what kind of entry it is.
 	Subtype Subtype `json:"subtype"`
 	// EpisodeCount is how many episodes Kitsu says it has; 0 when Kitsu
@@ -123,13 +127,20 @@ type StreamingLink struct {
 // Show is an anime as TMDB lists it, in German: a TV show, or a movie (which
 // has no seasons). TMDB splits seasons its own way (merged cours, arc
 // splits), so the Title Builder maps Kitsu's Seasons onto the run of all its
-// episodes by air date rather than onto TMDB's seasons.
+// episodes by air date rather than onto TMDB's seasons. An anime Kitsu
+// doesn't list is built from its Show alone.
 type Show struct {
-	// ID is TMDB's TV show or movie id.
+	// ID is TMDB's TV show or movie id; the two are separate id spaces.
 	ID int `json:"id"`
+	// Movie is true for a movie, false for a TV show.
+	Movie bool `json:"movie,omitempty"`
 	// Name is TMDB's German name, e.g. "Frieren - Nach dem Ende der Reise";
 	// empty when TMDB has no German name.
 	Name string `json:"name,omitempty"`
+	// OriginalName is the name in its original language, e.g. "葬送のフリーレン".
+	OriginalName string `json:"originalName,omitempty"`
+	// CoverURL is TMDB's poster image; empty when it has none.
+	CoverURL string `json:"coverUrl,omitempty"`
 	// Overview is TMDB's German plot summary of the show or movie; empty when
 	// TMDB has none in German.
 	Overview string `json:"overview,omitempty"`
@@ -143,6 +154,10 @@ type Show struct {
 	// (TMDB's season 0) are left out. A movie, or a show found without
 	// fetching its seasons, has none.
 	Seasons []ShowSeason `json:"seasons,omitempty"`
+	// Streaming lists the services that stream it in Germany (flat rate,
+	// free or with ads), as TMDB has them from JustWatch; each links to
+	// TMDB's overview of where to watch it. Only filled when fetched.
+	Streaming []StreamingLink `json:"streaming,omitempty"`
 }
 
 // Episodes returns the episodes of all of s's Seasons as one run, ordered by
@@ -160,6 +175,13 @@ func (s *Show) Episodes() []ShowEpisode {
 type ShowSeason struct {
 	// Number is TMDB's season number, from 1.
 	Number int `json:"number"`
+	// Name is TMDB's German name for the season, often just "Staffel 1".
+	Name string `json:"name,omitempty"`
+	// AirDate is when its first episode aired, as YYYY-MM-DD; empty when
+	// unknown.
+	AirDate string `json:"airDate,omitempty"`
+	// CoverURL is TMDB's poster for the season; empty when it has none.
+	CoverURL string `json:"coverUrl,omitempty"`
 	// Overview is TMDB's German plot summary of the season; empty when TMDB
 	// has none in German.
 	Overview string `json:"overview,omitempty"`

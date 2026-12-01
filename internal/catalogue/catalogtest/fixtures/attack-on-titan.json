@@ -5,6 +5,11 @@
       "id": "7442",
       "name": "Attack on Titan",
       "englishName": "Attack on Titan",
+      "altNames": [
+        "Shingeki no Kyojin",
+        "進撃の巨人",
+        "AoT"
+      ],
       "subtype": "TV",
       "episodeCount": 25,
       "episodeLength": 24,
@@ -220,6 +225,10 @@
       "id": "8671",
       "name": "Attack on Titan Season 2",
       "englishName": "Attack on Titan Season 2",
+      "altNames": [
+        "Shingeki no Kyojin Season 2",
+        "進撃の巨人 Season 2"
+      ],
       "subtype": "TV",
       "episodeCount": 12,
       "episodeLength": 24,
@@ -334,6 +343,10 @@
       "id": "13569",
       "name": "Attack on Titan Season 3",
       "englishName": "Attack on Titan Season 3",
+      "altNames": [
+        "Shingeki no Kyojin Season 3",
+        "進撃の巨人 Season 3"
+      ],
       "subtype": "TV",
       "episodeCount": 12,
       "episodeLength": 23,
@@ -448,6 +461,10 @@
       "id": "41982",
       "name": "Attack on Titan Season 3 Part 2",
       "englishName": "Attack on Titan Season 3 Part 2",
+      "altNames": [
+        "Shingeki no Kyojin Season 3 Part 2",
+        "進撃の巨人 Season 3 Part 2"
+      ],
       "subtype": "TV",
       "episodeCount": 10,
       "episodeLength": 23,
@@ -539,6 +556,12 @@
       "id": "42422",
       "name": "Attack on Titan: The Final Season",
       "englishName": "Attack on Titan: The Final Season",
+      "altNames": [
+        "Shingeki no Kyojin The Final Season",
+        "進撃の巨人 The Final Season",
+        "Shingeki no Kyojin Season 4",
+        "Attack on Titan Season 4"
+      ],
       "subtype": "TV",
       "episodeCount": 16,
       "episodeLength": 23,
@@ -673,6 +696,12 @@
       "id": "44240",
       "name": "Attack on Titan: The Final Season Part 2",
       "englishName": "Attack on Titan: The Final Season Part 2",
+      "altNames": [
+        "Shingeki no Kyojin The Final Season Part 2",
+        "進撃の巨人 The Final Season Part 2",
+        "Shingeki no Kyojin Season 4 Part 2",
+        "Attack on Titan Season 4 Part 2"
+      ],
       "subtype": "TV",
       "episodeCount": 12,
       "episodeLength": 24,
@@ -771,6 +800,18 @@
       "id": "46038",
       "name": "Attack on Titan: The Final Season - Final Chapters Part 1",
       "englishName": "Attack on Titan: The Final Season - Final Chapters Part 1",
+      "altNames": [
+        "Shingeki no Kyojin: The Final Season Kanketsu-Hen (Zenpen)",
+        "進撃の巨人 The Final Season 完結編 (前編)",
+        "Shingeki no Kyojin: The Final Season Final Edition",
+        "Shingeki no Kyojin: The Final Season Part 3",
+        "Attack on Titan: The Final Season Part 3",
+        "Attack on Titan The Final Season Final Arc",
+        "Attack on Titan Season 4 Part 3",
+        "Attack on Titan Season 4 - Final Edition (Part 1)",
+        "Attack on Titan: The Final Season - Final Edition (Part 1)",
+        "Attack on Titan Final Season THE FINAL CHAPTERS Special 1"
+      ],
       "subtype": "special",
       "episodeCount": 1,
       "episodeLength": 60,
@@ -796,6 +837,13 @@
       "id": "47132",
       "name": "Attack on Titan: The Final Season - Final Chapters Part 2",
       "englishName": "Attack on Titan: The Final Season - Final Chapters Part 2",
+      "altNames": [
+        "Shingeki no Kyojin: The Final Season Kanketsu-Hen (Kouhen)",
+        "進撃の巨人 The Final Season 完結編 (後編）",
+        "Attack on Titan Season 4 Part 4, Attack on Titan Season 4 - Final Edition (Part 2), Attack on Titan: The Final Season - Final Edition (Part 2)",
+        "Attack on Titan Final Season THE FINAL CHAPTERS Special 2",
+        "Attack on Titan: The Final Season Part 4"
+      ],
       "subtype": "special",
       "episodeCount": 1,
       "episodeLength": 85,
@@ -817,6 +865,11 @@
       "id": "11315",
       "name": "Attack on Titan: Junior High",
       "englishName": "Attack on Titan: Junior High",
+      "altNames": [
+        "Shingeki! Kyojin Chuugakkou",
+        "進撃！巨人中学校",
+        "Attack! Titan Junior High"
+      ],
       "subtype": "TV",
       "episodeCount": 12,
       "episodeLength": 17,
@@ -828,6 +881,10 @@
       "id": "13718",
       "name": "Attack on Titan: Lost Girls",
       "englishName": "Attack on Titan: Lost Girls",
+      "altNames": [
+        "Shingeki no Kyojin: Lost Girls",
+        "進撃の巨人 LOST GIRLS"
+      ],
       "subtype": "OVA",
       "episodeCount": 3,
       "episodeLength": 25,
@@ -839,6 +896,10 @@
       "id": "41487",
       "name": "Attack on Titan: Roar of Awakening",
       "englishName": "Attack on Titan: Roar of Awakening",
+      "altNames": [
+        "Shingeki no Kyojin Movie 3: Kakusei no Houkou",
+        "劇場版 進撃の巨人 覚醒の咆哮"
+      ],
       "subtype": "movie",
       "episodeCount": 1,
       "episodeLength": 120,
@@ -850,6 +911,11 @@
       "id": "42247",
       "name": "Attack on Titan Season 3 Specials",
       "englishName": "Attack on Titan Season 3 Specials",
+      "altNames": [
+        "Shingeki no Kyojin Season 3 Specials",
+        "｢進撃の巨人｣ちみキャラ劇場”とんでけ！新生リヴァイ班”",
+        "Shingeki no Kyojin: Chimi Chara Gekijou \"Tondeke! Shinsei Levi Han\""
+      ],
       "subtype": "special",
       "episodeCount": 7,
       "episodeLength": 2,
@@ -860,6 +926,9 @@
     {
       "id": "42250",
       "name": "Shingeki no Kyojin in the Dome: Heishi-tachi no Hoshizora",
+      "altNames": [
+        "進撃の巨人 IN THE DOME -兵士たちの星空-"
+      ],
       "subtype": "movie",
       "episodeCount": 1,
       "startDate": "2017-05-20",
@@ -870,6 +939,10 @@
       "id": "43212",
       "name": "Attack on Titan: Chronicle",
       "englishName": "Attack on Titan: Chronicle",
+      "altNames": [
+        "Shingeki no Kyojin: Chronicle",
+        "進撃の巨人 〜クロニクル〜"
+      ],
       "subtype": "movie",
       "episodeCount": 1,
       "episodeLength": 120,
@@ -881,6 +954,10 @@
       "id": "44404",
       "name": "Attack on Titan: The Final Season PV",
       "englishName": "Attack on Titan: The Final Season PV",
+      "altNames": [
+        "Shingeki no Kyojin: The Final Season PV",
+        "進撃の巨人 The Final Season PV"
+      ],
       "subtype": "ONA",
       "episodeCount": 1,
       "episodeLength": 2,
@@ -892,6 +969,9 @@
       "id": "45959",
       "name": "Shingeki no Kyojin: The Final Season Specials",
       "englishName": "Attack on Titan Final Season Specials",
+      "altNames": [
+        "進撃の巨人 The Final Season Specials"
+      ],
       "subtype": "special",
       "episodeCount": 16,
       "episodeLength": 1,
@@ -902,6 +982,9 @@
     {
       "id": "46202",
       "name": "Snickers x Shingeki no Kyojin",
+      "altNames": [
+        "スニッカーズ×進撃の巨人"
+      ],
       "subtype": "special",
       "episodeCount": 2,
       "startDate": "2019-10-01",
@@ -912,6 +995,9 @@
       "id": "46301",
       "name": "Boku no Sensou",
       "englishName": "My War",
+      "altNames": [
+        "僕の戦争"
+      ],
       "subtype": "music",
       "episodeCount": 1,
       "episodeLength": 4,
@@ -923,6 +1009,10 @@
       "id": "47129",
       "name": "10-pun de Oitsukeru: Shingeki no Kyojin",
       "englishName": "Attack on Titan in 10 Minutes",
+      "altNames": [
+        "10分で追いつける！アニメ「進撃の巨人」",
+        "Catch up in 10 minutes! Anime \"Attack on Titan\" Season 1-2 Digest"
+      ],
       "subtype": "ONA",
       "episodeCount": 1,
       "episodeLength": 12,
@@ -934,6 +1024,10 @@
       "id": "47130",
       "name": "15-pun de Oitsukeru: Shingeki no Kyojin",
       "englishName": "Attack on Titan in 15 Minutes",
+      "altNames": [
+        "15分で追いつける！アニメ『進撃の巨人』",
+        "Catch up in 15 minutes! Anime \"Attack on Titan\" Digest"
+      ],
       "subtype": "ONA",
       "episodeCount": 1,
       "episodeLength": 15,
@@ -945,6 +1039,10 @@
       "id": "47131",
       "name": "20-pun de Oitsukeru: Shingeki no Kyojin",
       "englishName": "Attack on Titan in 20 Minutes",
+      "altNames": [
+        "20分で追いつける！アニメ『進撃の巨人』",
+        "Catch up in 20 minutes! Anime \"Attack on Titan\" Digest"
+      ],
       "subtype": "ONA",
       "episodeCount": 1,
       "episodeLength": 20,
@@ -956,6 +1054,10 @@
       "id": "47259",
       "name": "25-pun de Oitsukeru: Shingeki no Kyojin",
       "englishName": "Attack on Titan in 25 Minutes",
+      "altNames": [
+        "25分で追いつける！アニメ『進撃の巨人』",
+        "Catch up in 25 minutes! Anime \"Attack on Titan\" Digest"
+      ],
       "subtype": "ONA",
       "episodeCount": 1,
       "episodeLength": 25,
@@ -966,6 +1068,9 @@
     {
       "id": "47661",
       "name": "Akatsuki no Requiem",
+      "altNames": [
+        "暁の鎮魂歌"
+      ],
       "subtype": "music",
       "episodeCount": 1,
       "episodeLength": 4,
@@ -977,6 +1082,10 @@
       "id": "49129",
       "name": "Shingeki no Kyojin Movie: Kanketsu-hen - The Last Attack",
       "englishName": "Attack on Titan: The Last Attack",
+      "altNames": [
+        "劇場版 進撃の巨人 完結編 THE LAST ATTACK",
+        "Attack on Titan the Movie: The Last Attack"
+      ],
       "subtype": "movie",
       "episodeCount": 1,
       "episodeLength": 145,
@@ -988,6 +1097,13 @@
       "id": "7694",
       "name": "Attack on Titan OVA",
       "englishName": "Attack on Titan OVA",
+      "altNames": [
+        "Shingeki no Kyojin OVA",
+        "進撃の巨人ＯＡＤ",
+        "Shingeki no Kyojin: Ilse no Techou",
+        "Attack on Titan: Ilse's Journal",
+        "進撃の巨人 「イルゼの手帳」"
+      ],
       "subtype": "OVA",
       "episodeCount": 3,
       "episodeLength": 23,
@@ -999,6 +1115,11 @@
       "id": "7838",
       "name": "Attack on Titan: Since That Day",
       "englishName": "Attack on Titan: Since That Day",
+      "altNames": [
+        "Shingeki no Kyojin: Ano Hi Kara",
+        "進撃の巨人 総集編「あの日から」",
+        "Shingeki no Kyojin Episode 13.5"
+      ],
       "subtype": "special",
       "episodeCount": 1,
       "episodeLength": 24,
@@ -1010,6 +1131,11 @@
       "id": "7889",
       "name": "Attack on Titan Chibi Theatre: Fly, Cadets, Fly!",
       "englishName": "Attack on Titan Chibi Theatre: Fly, Cadets, Fly!",
+      "altNames": [
+        "Shingeki no Kyojin Picture Drama",
+        "「進撃の巨人」ちみキャラ劇場\"とんでけ! 訓練兵団\"",
+        "Shingeki no Kyojin: Chimi Kyara Gekijou - Tondeke! Kunren Heidan"
+      ],
       "subtype": "special",
       "episodeCount": 9,
       "episodeLength": 10,
@@ -1021,6 +1147,10 @@
       "id": "8672",
       "name": "Attack on Titan: Crimson Bow and Arrow",
       "englishName": "Attack on Titan: Crimson Bow and Arrow",
+      "altNames": [
+        "Shingeki no Kyojin Movie 1: Guren no Yumiya",
+        "劇場版「進撃の巨人」前編～紅蓮の弓矢～"
+      ],
       "subtype": "movie",
       "episodeCount": 1,
       "episodeLength": 119,
@@ -1032,6 +1162,10 @@
       "id": "8673",
       "name": "Attack on Titan: Wings of Freedom",
       "englishName": "Attack on Titan: Wings of Freedom",
+      "altNames": [
+        "Shingeki no Kyojin Movie 2: Jiyuu no Tsubasa",
+        "劇場版「進撃の巨人」後編～自由の翼～"
+      ],
       "subtype": "movie",
       "episodeCount": 1,
       "episodeLength": 120,
@@ -1043,6 +1177,11 @@
       "id": "8674",
       "name": "Attack on Titan: No Regrets",
       "englishName": "Attack on Titan: No Regrets",
+      "altNames": [
+        "Shingeki no Kyojin: Kuinaki Sentaku",
+        "進撃の巨人 悔いなき選択",
+        "Shingeki no Kyojin: Birth of Levi"
+      ],
       "subtype": "OVA",
       "episodeCount": 2,
       "episodeLength": 27,

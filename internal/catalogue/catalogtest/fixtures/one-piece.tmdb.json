@@ -3,11 +3,16 @@
   "show": {
     "id": 37854,
     "name": "One Piece",
+    "originalName": "ワンピース",
+    "coverUrl": "https://image.tmdb.org/t/p/w500/8f33Q5AuM2G5ZqFeusbIqDjr3cI.jpg",
     "overview": "Wir schreiben das große Zeitalter der Piraten. Mit dem Tod des einstigen Piratenkönigs Gold Roger begann die Suche nach dem begehrten One Piece, dem größten Schatz der Welt. Diesen hatte Roger noch kurz vor seiner Hinrichtung versteckt. Seitdem ist die Grandline bevölkert von fiesen und miesen Gestalten, die nach Gold, Reichtum und Macht gieren. Nur einer ist irgendwie anders. Einst aß er von der Gum-Gum-Frucht, jetzt lässt er mit gummimäßigen Kräften und mordsmäßigem Appetit jeden Feind erzittern – hier kommt Ruffy, der künftige König der Piraten!",
     "firstAirDate": "1999-10-20",
     "seasons": [
       {
         "number": 1,
+        "name": "Staffel 1 - East Blue",
+        "airDate": "1999-10-20",
+        "coverUrl": "https://image.tmdb.org/t/p/w500/7xPoT9Sv5MMC5sH7vwrKvmWm5N1.jpg",
         "overview": "Monkey D. Luffy will unbedingt der nächste Piratenkönig werden und den legendären Schatz „One Piece“ finden, den der berühmte Pirat Gold D. Roger hinterlassen hat. Dafür stellt er sich eine eigene Crew zusammen, zu der nach und nach der Schwertkämpfer Zoro, die Navigatorin Nami, der Lügenbaron Usopp und der Smutje Sanji stoßen. Gemeinsam segeln sie durch die East Blue und legen sich unterwegs mit allerlei Piraten und Schurken an, bevor sie in Richtung Grand Line aufbrechen.",
         "episodes": [
           {
@@ -441,6 +446,8 @@
       },
       {
         "number": 2,
+        "name": "Staffel 2 - Neu auf der Grand Line",
+        "coverUrl": "https://image.tmdb.org/t/p/w500/8SqluLprQ5OUS1tADJG36YKcXz4.jpg",
         "overview": "Die Strohhut-Bande segelt über den Reverse Mountain in die gefährliche Grand Line, wo das Wetter verrücktspielt und sie schon kurz nach der Einfahrt auf einen riesigen Wal treffen. Die Reise führt sie zunächst nach Whisky Peak, eine Stadt, die Piraten mit offenen Armen empfängt und von dort weiter nach Little Garden, einer Insel wie aus der Urzeit, auf der unter anderem zwei Riesen leben. Mit dabei ist jetzt auch Vivi, mit der die Crew gemeinsam mit Luffy, Zoro, Nami, Usopp und Sanji unterwegs ist und dabei den Ärger einer geheimnisvollen Organisation namens Baroque Works auf sich zieht.",
         "episodes": [
           {
@@ -559,6 +566,8 @@
       },
       {
         "number": 3,
+        "name": "Staffel 3 - Drumm",
+        "coverUrl": "https://image.tmdb.org/t/p/w500/9zukClsfsjyEsKO7CtC9VzcZCXz.jpg",
         "overview": "Als Nami an einer tödlichen Krankheit erkrankt, ist die Mannschaft gezwungen, auf der Trommelinsel Halt zu machen, einem königslosen Land, das versucht, eine neue Regierung zu gründen. Aufgrund der Taten des vorherigen Königs, Wapol, gibt es nur noch einen Arzt - eine \"Hexe\" namens Kureha, die auf dem Gipfel eines Berges lebt. Luffy und Sanji müssen den Gipfel erreichen, aber der verbannte König Wapol kehrt zurück, um sein Land zurückzufordern.",
         "episodes": [
           {
@@ -663,6 +672,8 @@
       },
       {
         "number": 4,
+        "name": "Staffel 4 - Alabasta",
+        "coverUrl": "https://image.tmdb.org/t/p/w500/AaHbtN7CmMIImX7UaBDkaRy2WKu.jpg",
         "overview": "Die Strohhüte erreichen zusammen mit Kurehas Assistenten Tony Tony Chopper schließlich Arabasta, das am Rande eines Bürgerkriegs steht. Vivi muss zu den Rebellen vordringen und ihnen den wahren Grund für den Konflikt nennen, aber Crocodile, der Anführer der Barockwerke und einer der Sieben Kriegsherren des Meeres, wird nicht tatenlos zusehen. Am Ende stehen sich die Barockwerke, die Seestreitkräfte, die Piraten, die königliche Garde und die Rebellenarmee in einer Schlacht gegenüber, die über das Schicksal des Landes entscheiden wird.",
         "episodes": [
           {
@@ -942,6 +953,8 @@
       },
       {
         "number": 5,
+        "name": "Staffel 5 - Post Alabasta",
+        "coverUrl": "https://image.tmdb.org/t/p/w500/t0Ze7Pag7TPHupB51toxyVZnZWB.jpg",
         "overview": "Der Post-Arabasta-Arc umfasst fünf eigenständige Episoden, die sich auf die Geschichten und Ziele der Strohhutpiraten-Crew konzentrieren. Luffy und Robin sind die einzigen, die keine eigene Episode bekommen. Sie folgen nach dem Arabasta-Arc. Dies ist der zweite Filler-Arc. Der Goat Island Arc ist der dritte Filler Arc des One Piece Anime. Während sie von den Marines gejagt werden, verirren sich Luffy und seine Crew im Nebel und entdecken eine unentdeckte Insel. Sie finden heraus, dass die Insel nur von einem alten Mann namens Zenny und einer Vielzahl von Ziegen bewohnt wird. Auf der Spitze der Insel finden sie auch ein teilweise gebautes Schiff. Die Strohhutpiraten helfen dem alten Mann, während sie sich vor den von Moore und Minchey angeführten Marines verstecken und daran arbeiten, sein Schiff ins Wasser zu bringen. Der Ruluka Island Arc, auch Rainbow Mist Arc genannt, ist der vierte Filler Arc im One Piece Anime. Dies ist auch der letzte Bogen, der von 4Kids synchronisiert wurde.",
         "episodes": [
           {
@@ -1039,6 +1052,8 @@
       },
       {
         "number": 6,
+        "name": "Staffel 6 - Skypia",
+        "coverUrl": "https://image.tmdb.org/t/p/w500/tHnA8SWn8CNx2JDF2eQ1WVvlFXK.jpg",
         "overview": "Der Skypiea-Arc ist der dreizehnte Handlungsbogen der Serie und der zweite und letzte von zwei in der Himmelsinsel-Saga des Mangas und Animes One Piece. Die Strohhüte kommen auf der Himmelsinsel Skypiea auf der Suche nach Gold an, nur um herauszufinden, dass die Insel in Gefahr ist, durch den grausamen \"Gott\" Enel zerstört zu werden.",
         "episodes": [
           {
@@ -1409,6 +1424,8 @@
       },
       {
         "number": 7,
+        "name": "Staffel 7 - G-8 \u0026 Davy Back Fight",
+        "coverUrl": "https://image.tmdb.org/t/p/w500/vs72MSzBsTEYBr8znC8D8ztXXSp.jpg",
         "overview": "Der G-8-Arc ist der fünfte Filler-Arc im One Piece-Anime. Es kommt nach dem Ende der Sky Island Saga, wo die Going Merry statt im offenen Meer zu plätschern, in den eingeschlossenen und stark befestigten Gewässern eines Marinestützpunktes gefangen ist, wo die Besatzung sich zerstreuen muss, um zu überleben, bevor sie versucht, ihr Schiff zurückzuerobern und zu entkommen. Der Long Ring Long Land Arc, auch Davy Back Fight Arc oder Foxy Arc genannt, ist der vierzehnte Handlungsbogen der Serie und der erste in der Water 7 Saga des Mangas und Animes One Piece. Es ist auch der erste Bogen, um auf Adult Swim's neu überarbeitete Toonami Block ausgestrahlt werden. Im Mittelpunkt steht ein Kampf zwischen den Strohhut-Piraten und den Foxy-Piraten, genannt \"Davy Back Fight\". Es ist auch der Schauplatz des Kampfes zwischen Admiral Aokiji und Monkey D. Luffy. Long Ring Long Land ist die siebte Insel, auf die die Strohhutpiraten auf der Grand Line treffen.",
         "episodes": [
           {
@@ -1646,6 +1663,8 @@
       },
       {
         "number": 8,
+        "name": "Staffel 8 - Water 7",
+        "coverUrl": "https://image.tmdb.org/t/p/w500/jSgAYsWy1L8ibjIAXnEJm9hoWIY.jpg",
         "overview": "Der Water 7 Arc ist der fünfzehnte Handlungsbogen in der Serie und der zweite in der Water 7 Saga der Manga- und Anime-Serie One Piece. Wasser 7 ist die siebte Insel, die die Strohhüte auf der Grand Line antreffen. Es ist eine Wassermetropole, die auf einer früheren versunkenen Stadt errichtet wurde. Die Dinge scheinen für die Strohhüte gut zu laufen, bis eine mysteriöse Organisation namens CP9 ins Spiel kommt. Dieser Handlungsstrang ist bekannt für seine zahlreichen Wendungen und plötzlichen Veränderungen in der Handlung sowie für die schweren Konflikte innerhalb der Strohhut-Crew. Es ist umstritten, wie der Wasser-7-Bogen einzuordnen ist, insbesondere, ob die Reise auf dem Seezug dem Wasser-7-Bogen oder dem Enies-Lobby-Bogen zuzuordnen ist, oder ob sie für sich allein stehen sollte. Ein weiterer Streitpunkt ist, ob der Wasser-7-Bogen und der Enies-Lobby-Bogen als separate Bögen betrachtet werden sollten oder nicht.",
         "episodes": [
           {
@@ -1897,6 +1916,8 @@
       },
       {
         "number": 9,
+        "name": "Staffel 9 - Enies Lobby",
+        "coverUrl": "https://image.tmdb.org/t/p/w500/gShueweZXaYEAomxkhBWqPz1HAM.jpg",
         "overview": "Der Enies Lobby Arc ist der sechzehnte Handlungsbogen in der Manga- und Anime-Serie One Piece und der dritte in der Water 7 Saga. Die Strohhüte, Sogeking, die Franky-Familie und die Schiffszimmerleute der Galley-La Company kommen in Enies Lobby an Bord von Rocket Man an, um Nico Robin und Franky zu retten. Ihnen stehen jedoch die Streitkräfte der Weltregierung im Weg, einschließlich ihrer tödlichen Attentäterorganisation CP9. Als Luffy der Weltregierung den Krieg erklärt, indem er ihre Flagge von Sogeking abschießen lässt, kommt es zu einer großen Schlacht zwischen den beiden Seiten. Enies Lobby ist die achte Insel, auf die die Strohhutpiraten auf der Grand Line treffen. Dieser Handlungsbogen dient auch als ein Punkt des Fortschritts für jeden der Strohhüte, da fast alle von ihnen auf irgendeine Weise stärker werden. In diesem Handlungsbogen nehmen die Strohhüte auch Abschied von ihrem geliebten Schiff, der Going Merry.",
         "episodes": [
           {
@@ -2414,6 +2435,8 @@
       },
       {
         "number": 10,
+        "name": "Staffel 10 - Thriller Bark",
+        "coverUrl": "https://image.tmdb.org/t/p/w500/q0j77QWYj1v3lxjM1JfQemNKKrV.jpg",
         "overview": "Der Thriller-Bark-Arc ist der achtzehnte Handlungsbogen der Serie und der erste und einzige der Thriller-Bark-Saga. Die Strohhüte kommen auf ihrer Reise ins Florianer Dreieck auf einer Geisterinsel/einem Geisterschiff namens Thriller Bark an, wo ihre Schatten vom Kriegsherrn des Meeresgeckos Moria gestohlen werden und sie sich beeilen müssen, sie zurückzubekommen, bevor die Sonne aufgeht. Nachdem sie Moria besiegt haben, taucht ein weiterer Kriegsherr auf, der die Lage der Strohhüte noch verschlimmert. Die Strohhüte gewinnen auch ein neues Besatzungsmitglied, ein lebendes Skelett namens Brook, das ihr Musiker wird.",
         "episodes": [
           {
@@ -2735,6 +2758,8 @@
       },
       {
         "number": 11,
+        "name": "Staffel 11 - Sabaody Archipel",
+        "coverUrl": "https://image.tmdb.org/t/p/w500/lr5nBNlW29WiNgz7c70n8LJgMv2.jpg",
         "overview": "Der Sabaody Archipelago Arc ist der neunzehnte Handlungsbogen der Serie und der erste in der Summit War Saga der Manga- und Anime-Serie One Piece. Der Handlungsbogen spielt im titelgebenden Archipel und dreht sich um Luffy und seine Crew, die in Konflikt mit einem tödlichen Sklavenhandelsring geraten, der an die World Nobles verkauft. Währenddessen treffen die elf gefährlichen Neulinge unter den Piraten ein, die als die Elf Supernovas bekannt sind und ebenfalls über die Inselgruppe in die Neue Welt eindringen wollen. Dieser Handlungsbogen markiert einen Wendepunkt für die Strohhutpiraten, da sie alle von mächtigen Gegnern wie Admiral Kizaru, den Pacifista, Bartholomew Kuma und Sentomaru besiegt wurden, obwohl sie selbst stärker geworden sind. Sabaody Archipelago ist die zehnte Insel, auf die die Strohhüte auf der Grand Line treffen.",
         "episodes": [
           {
@@ -2923,6 +2948,8 @@
       },
       {
         "number": 12,
+        "name": "Staffel 12 - Amazon Lily",
+        "coverUrl": "https://image.tmdb.org/t/p/w500/qjlAwt6956M3waUsQDF8GJIGRjc.jpg",
         "overview": "Der Amazon Lily Arc ist der zwanzigste Handlungsbogen der Serie und der zweite in der Summit War Saga von One Piece. Nach seiner Niederlage gegen Kuma im Sabaody Archipel wird Luffy in die Luft geschickt und stürzt auf Amazon Lily ab, einer Insel, die ausschließlich Frauen vorbehalten ist und Männer bei Sichtkontakt hinrichtet.",
         "episodes": [
           {
@@ -3027,6 +3054,8 @@
       },
       {
         "number": 13,
+        "name": "Staffel 13 - Impel Down \u0026 Marine Ford",
+        "coverUrl": "https://image.tmdb.org/t/p/w500/1ie3SzKMKPYPAfNrbnVcRtFv1T.jpg",
         "overview": "Der Impel Down Arc ist der einundzwanzigste Handlungsbogen der Serie und der dritte in der Summit War Saga der One Piece Serie, der an den Amazon Lily Arc anschließt. Luffy stellt die Suche nach seiner Crew zurück, um seinen Bruder Ace aus dem Unterwassergefängnis Impel Down zu befreien. Mit der Hilfe von Boa Hancock gelingt es ihm, die Einrichtung zu infiltrieren. Doch sein Ziel zu erreichen und aus dem höllischen Gefängnis zu entkommen, könnte leichter gesagt als getan sein. Die Marineford Arc (bekannt als die Paramount War in der Viz Manga Übersetzung und der Krieg der Besten in der FUNimation Synchronisation und Untertitel) ist die zweiundzwanzigste Geschichte arc in der Serie, und die vierte in der Summit War Saga der One Piece Serie, die Fortsetzung von Impel Down Arc.",
         "episodes": [
           {
@@ -3740,6 +3769,8 @@
       },
       {
         "number": 14,
+        "name": "Staffel 14 - Fischmenscheninsel",
+        "coverUrl": "https://image.tmdb.org/t/p/w500/dLuGIGUgZEJFsVqJLNeFY2Xf5U2.jpg",
         "overview": "Der Fishman Island Arc ist der fünfundzwanzigste Handlungsbogen. Es ist der zweite und letzte Handlungsbogen in der Fishman Island Saga der One Piece Serie, der an den Rückkehr nach Sabaody Handlungsbogen anknüpft. Die Strohhutpiraten machen sich nach ihrer zweijährigen Pause endlich auf den Weg zur Fischmenscheninsel. Aber viele Überraschungen erwarten sie auf dem Weg zu ihrem unterseeischen Ziel und noch mehr, wenn sie es erreicht haben. Die Fischmenscheninsel ist die elfte Insel, die die Strohhüte auf der Grand Line ansteuern.",
         "episodes": [
           {
@@ -4152,6 +4183,8 @@
       },
       {
         "number": 15,
+        "name": "Staffel 15 - Punk Hazard",
+        "coverUrl": "https://image.tmdb.org/t/p/w500/ky7lGZO5t2dxtAsdfgUbBP9obI3.jpg",
         "overview": "Der Punk Hazard Arc ist der sechsundzwanzigste Handlungsbogen der Serie und der erste in der Dressrosa Saga der One Piece Serie, der an den Fishman Island Arc und die Fishman Island Saga anschließt. Als die Strohhutpiraten endlich die Neue Welt betreten, erhalten sie sofort einen Notruf von einer Gruppe von Menschen auf einer Insel namens Punk Hazard, die behaupten, dass sie von einem Samurai angegriffen werden. Ohne zu zögern macht sich Luffy auf den Weg zu der brennenden Insel, wobei ihm Vizeadmiral Smoker dicht auf den Fersen ist. Auf der vermeintlich todgeweihten und leeren Insel erfahren die Strohhüte bald, dass sie nicht allein sind, und treffen auf viele neue und alte Feinde, während sie den Zweck der Insel erkunden. Punk Hazard besteht aus einer gefrorenen Seite und einer brennenden Seite. Auf der Insel befinden sich auch die verlassenen Forschungslabors von Dr. Vegapunk. Punk Hazard ist die erste Insel, auf die die Strohhüte in der Neuen Welt treffen.",
         "episodes": [
           {
@@ -4592,6 +4625,8 @@
       },
       {
         "number": 16,
+        "name": "Staffel 16 - Dress Rosa I",
+        "coverUrl": "https://image.tmdb.org/t/p/w500/ky7lGZO5t2dxtAsdfgUbBP9obI3.jpg",
         "overview": "Die Dressrosa Arc ist die siebenundzwanzigste story arc in der Serie und die zweite und letzte arc in der Dressrosa Saga (ドレスローザ編 Doresurōza Hen?) von One Piece, weiterhin von der Punk Hazard Arc. Auch bekannt als die Piraten-Allianz-Saga, ist es die zweite Saga der zweiten Hälfte der Manga- und Anime-Serie und die achte Saga insgesamt. Nach der Gefangennahme von Caesar Clown reisen die Strohhüte und Trafalgar Law mit Kin'emon nach Dressrosa. Dort wollen sie in der zweiten Phase ihres Plans zur Entthronung von Kaido von den Vier Kaisern den König der Nation, Kriegsherr des Meeres Donquixote Doflamingo, stürzen. Sie fordern Doflamingo heraus und decken eine jahrzehntelange Verschwörung auf der Insel Dressrosa auf. Ihr Vorgehen gegen den Kriegsherrn löst eine gewaltige Schockwelle in der ganzen Welt aus und führt zur Gründung der Großen Strohhutflotte. Dressrosa ist die zweite Insel, auf die die Strohhüte in der Neuen Welt stoßen, allerdings die dritte Insel seit der Zeitumstellung.",
         "episodes": [
           {
@@ -4948,6 +4983,8 @@
       },
       {
         "number": 17,
+        "name": "Staffel 17 - Dress Rosa II",
+        "coverUrl": "https://image.tmdb.org/t/p/w500/ky7lGZO5t2dxtAsdfgUbBP9obI3.jpg",
         "overview": "Die Dressrosa Arc ist die siebenundzwanzigste story arc in der Serie und die zweite und letzte arc in der Dressrosa Saga (ドレスローザ編 Doresurōza Hen?) von One Piece, weiterhin von der Punk Hazard Arc. Auch bekannt als die Piraten-Allianz-Saga, ist es die zweite Saga der zweiten Hälfte der Manga- und Anime-Serie und die achte Saga insgesamt. Nach der Gefangennahme von Caesar Clown reisen die Strohhüte und Trafalgar Law mit Kin'emon nach Dressrosa. Dort wollen sie in der zweiten Phase ihres Plans zur Entthronung von Kaido von den Vier Kaisern den König der Nation, Kriegsherr des Meeres Donquixote Doflamingo, stürzen. Sie fordern Doflamingo heraus und decken eine jahrzehntelange Verschwörung auf der Insel Dressrosa auf. Ihr Vorgehen gegen den Kriegsherrn löst eine gewaltige Schockwelle in der ganzen Welt aus und führt zur Gründung der Großen Strohhutflotte. Dressrosa ist die zweite Insel, auf die die Strohhüte in der Neuen Welt stoßen, allerdings die dritte Insel seit der Zeitumstellung.",
         "episodes": [
           {
@@ -5346,6 +5383,9 @@
       },
       {
         "number": 18,
+        "name": "Staffel 18 - Zou",
+        "airDate": "2016-07-13",
+        "coverUrl": "https://image.tmdb.org/t/p/w500/c6cPDK8GkG2ttXuFw2avvCJHvXz.jpg",
         "overview": "Der Zou-Bogen ist der achtundzwanzigste Handlungsbogen der Serie und der erste Bogen der Vier-Kaiser-Saga von One Piece, der an den Dressrosa-Bogen und die Dressrosa-Saga anschließt. Nachdem sie Doflamingo besiegt haben, reisen die Strohhüte, Trafalgar Law, Kin'emon und Kanjuro weiter nach Zou, um sich mit Sanji und den anderen wieder zu treffen. Als sie dort ankommen, müssen sie jedoch feststellen, dass Sanji in eine Reihe persönlicher und politischer Verstrickungen verwickelt ist und dass Zou von Jack of the Beasts Pirates belagert wird. Zu all dem gehört auch die verblüffende Enthüllung, wo sich das eigentliche Ziel der Strohhüte befindet: One Piece. Zou ist die dritte Insel, auf die die Strohhüte in der Neuen Welt stoßen.",
         "episodes": [
           {
@@ -5737,6 +5777,9 @@
       },
       {
         "number": 19,
+        "name": "Staffel 19 - Whole Cake Island",
+        "airDate": "2017-09-05",
+        "coverUrl": "https://image.tmdb.org/t/p/w500/8eAhvY5oHDzoMAhZpCZx5AHW9gR.jpg",
         "overview": "Die Whole Cake Island Arc (ホールケーキアイランド編 Hōru Kēki Airando Hen?), auch bekannt als die Sanji Retrieval Arc und die Tea Party From Hell Arc, ist die 29. story arc in der Serie, während die Levely Arc ist die 30. story arc. Sie bilden den zweiten und dritten Handlungsbogen in der Four Emperors Saga von One Piece, der an den Zou-Arc anschließt. Luffy, Nami, Chopper, Brook, Pekoms, Pedro und Carrot machen sich auf den Weg zur Whole Cake Island, wo Big Mom der Four Emperors residiert. Das Sanji-Retrieval-Team versucht, ihren Mannschaftskameraden Sanji aus seiner arrangierten Ehe mit Charlotte Pudding zu retten, um eine politische Allianz zwischen der Charlotte-Familie und der Vinsmoke-Familie zu schließen. Mitten in ihrer Operation werden sie jedoch in ein Komplott verwickelt, das Big Mom selbst zu Fall bringen soll. Nachdem die Aktionen der Strohhutpiraten gegen die Big Mom Piraten der Welt bekannt geworden sind, versammeln sich Könige aus der ganzen Welt auf dem Levely.",
         "episodes": [
           {
@@ -6261,6 +6304,9 @@
       },
       {
         "number": 20,
+        "name": "Staffel 20 - Reverie",
+        "airDate": "2019-04-01",
+        "coverUrl": "https://image.tmdb.org/t/p/w500/ky7lGZO5t2dxtAsdfgUbBP9obI3.jpg",
         "overview": "Der Levely-Arc ist der dreißigste Handlungsbogen der Serie und der dritte in der Four Emperors Saga von One Piece, der an den Whole Cake Island Arc anschließt. Nachdem die Aktionen der Strohhutpiraten gegen die Big Mom Piraten der Welt bekannt geworden sind, versammeln sich Könige aus der ganzen Welt auf dem Levely. Währenddessen bereitet sich die Revolutionsarmee auf ihren nächsten Schritt vor.",
         "episodes": [
           {
@@ -6365,6 +6411,9 @@
       },
       {
         "number": 21,
+        "name": "Staffel 21 - Wano Kuni",
+        "airDate": "2019-07-08",
+        "coverUrl": "https://image.tmdb.org/t/p/w500/4N7pdqaI0a5aT0kbCZxJ9ahI908.jpg",
         "overview": "Der Wano Country Arc (ワノ国編 Wano Kuni Hen?) ist der einunddreißigste Handlungsbogen der Serie und der vierte in der Vier-Kaiser-Saga von One Piece, der an den Levely Arc anschließt. Die Ninja-Piraten-Nerz-Samurai-Allianz setzt ihren Plan in die Tat um, Verbündete im Land Wano zu rekrutieren, um es von der Kontrolle des Shoguns Kurozumi Orochi und seiner Verbündeten, dem Kaiser Kaido und seiner Crew, den Beasts Pirates, zu befreien. Die Big Mom-Piraten folgen den Strohhüten nach Wano, um sich für die vorangegangenen Ereignisse im Totto-Land zu rächen, und Big Mom beschließt, sich mit Kaido zu verbünden, um die Welt zu erobern.",
         "episodes": [
           {
@@ -7750,6 +7799,8 @@
       },
       {
         "number": 22,
+        "name": "Staffel 22 - Egghead",
+        "coverUrl": "https://image.tmdb.org/t/p/w500/acKdAHRH4ypzQ4jnkjCDC7Ac9jH.jpg",
         "overview": "Die Strohhutpiraten kommen nach ihrer Log Pose auf der geheimnisvollen, futuristischen Insel Egghead an, auf der das Supergenie Dr. Vegapunk residiert. Nachdem sie jedoch von Vegapunks Forschungen über das Void-Jahrhundert erfahren haben, einer mysteriösen und uralten Ära der Geschichte, beschließt die Weltregierung, eine CP zu entsenden. Die Weltregierung beschließt, ein CP0-Team zu entsenden, um Vegapunk zu ermorden. Verrat und Intrigen auf allen Seiten führen zu einem angespannten Patt zwischen den Marines und den Bewohnern der Egghead-Insel, das zu einem Zwischenfall eskaliert, der die Welt schockieren wird.",
         "episodes": [
           {
@@ -8225,6 +8276,8 @@
       },
       {
         "number": 23,
+        "name": "Staffel 23 - Elbaph",
+        "coverUrl": "https://image.tmdb.org/t/p/w500/cG6u0kzGdKPFKYJPz4MbsxekYVZ.jpg",
         "overview": "Nach einer waghalsigen Flucht von der Zukunftsinsel Egghead nimmt die Strohhut-Bande Kurs auf ein legendäres Ziel. Gemeinsam mit den mächtigen Riesen-Piraten erreichen sie schließlich Elbaph, das lang ersehnte Land der Riesen. Es kommt zu neuen Begegnungen mit Riesen und lang ersehnten Wiedersehen. Ein gewaltiges neues Kapitel beginnt, während die Crew in ein Abenteuer aufbricht, das alles Bisherige in den Schatten stellt – stets auf der Jagd nach dem ultimativen Schatz: dem „One Piece“!",
         "episodes": [
           {
@@ -8403,6 +8456,32 @@
             "runtime": 24
           }
         ]
+      }
+    ],
+    "streaming": [
+      {
+        "site": "Netflix",
+        "url": "https://www.themoviedb.org/tv/37854-wanpisu/watch?locale=DE"
+      },
+      {
+        "site": "Disney Plus",
+        "url": "https://www.themoviedb.org/tv/37854-wanpisu/watch?locale=DE"
+      },
+      {
+        "site": "Crunchyroll",
+        "url": "https://www.themoviedb.org/tv/37854-wanpisu/watch?locale=DE"
+      },
+      {
+        "site": "Animation Digital Network",
+        "url": "https://www.themoviedb.org/tv/37854-wanpisu/watch?locale=DE"
+      },
+      {
+        "site": "Anime Digital Network Amazon Channel",
+        "url": "https://www.themoviedb.org/tv/37854-wanpisu/watch?locale=DE"
+      },
+      {
+        "site": "Joyn",
+        "url": "https://www.themoviedb.org/tv/37854-wanpisu/watch?locale=DE"
       }
     ]
   }

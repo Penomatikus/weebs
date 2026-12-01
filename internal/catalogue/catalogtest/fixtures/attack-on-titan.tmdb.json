@@ -3,11 +3,16 @@
   "show": {
     "id": 1429,
     "name": "Attack on Titan",
+    "originalName": "進撃の巨人",
+    "coverUrl": "https://image.tmdb.org/t/p/w500/qlbcGr0EYKRICD0MTrIwnIztQna.jpg",
     "overview": "In 2000 Jahren lebt die Menschheit – oder das, was davon übrig ist – hinter 50 Meter hohen, gewaltigen Mauern. Diese Festung verspricht Sicherheit, doch wer sich nach draußen wagt, kehrt selten unversehrt zurück. Denn die Welt wird von riesigen Titanen beherrscht, die anscheinend nur ein Ziel haben: Menschen zu fressen! Als eines Tages ein Exemplar von ungeheuren Ausmaßen über die Mauer blickt, ahnen die Einwohner von Shiganshina schnell, dass ihrem Dorf nach hundert Jahren des Friedens erneut eine Katastrophe bevorsteht. Doch während sich die meisten hilflos ihrem Schicksal ergeben, schwört der junge Eren Jäger Rache. Eines Tages wird er die Welt jenseits der Mauern entdecken und die Titanen allesamt vernichten!",
     "firstAirDate": "2013-04-07",
     "seasons": [
       {
         "number": 1,
+        "name": "Staffel 1",
+        "airDate": "2013-04-07",
+        "coverUrl": "https://image.tmdb.org/t/p/w500/pubDJld8Q7RyDl14I57JtjOJUB5.jpg",
         "overview": "In 2000 Jahren lebt die Menschheit – oder das, was davon übrig ist – hinter 50 Meter hohen, gewaltigen Mauern. Diese Festung verspricht Sicherheit, doch wer sich nach draußen wagt, kehrt selten unversehrt zurück. Denn die Welt wird von riesigen Titanen beherrscht, die anscheinend nur ein Ziel haben: Menschen zu fressen! Als eines Tages ein Exemplar von ungeheuren Ausmaßen über die Mauer blickt, ahnen die Einwohner von Shiganshina schnell, dass ihrem Dorf nach hundert Jahren des Friedens erneut eine Katastrophe bevorsteht. Doch während sich die meisten hilflos ihrem Schicksal ergeben, schwört der junge Eren Jäger Rache. Eines Tages wird er die Welt jenseits der Mauern entdecken und die Titanen allesamt vernichten!",
         "episodes": [
           {
@@ -189,6 +194,9 @@
       },
       {
         "number": 2,
+        "name": "Staffel 2",
+        "airDate": "2017-04-01",
+        "coverUrl": "https://image.tmdb.org/t/p/w500/xNsXBLWrt5YxhKR0ik9SIFKgsTN.jpg",
         "overview": "Noch immer wird die Menschheit von riesigen Titanen beherrscht. Trotz der Gefangennahme von Annie Leonhardt bleibt das Rätsel um ihr Auftauchen weiterhin ungelöst. Und obwohl die Mauerkirche tatsächlich zu wissen scheint, warum auch in den Mauern Titanen existieren, gibt sie ihre Geheimnisse nicht preis. Die einzige Spur führt zu einem weiteren Mitglied des 104. Trainingskorps. Währenddessen gehen auch die blutigen Kämpfe in die nächste Runde, als plötzlich wieder Titanen innerhalb des Menschengebiets auftauchen. Die Lage auf Burg Utgard scheint aussichtslos – bis sich erneut ein Mensch in einen Titanen verwandelt. Doch das ist noch nicht alles: Erens Freunde Reiner und Berthold haben ihm ein schockierendes Geständnis zu machen, das jede Vorstellungskraft übersteigt …",
         "episodes": [
           {
@@ -279,6 +287,9 @@
       },
       {
         "number": 3,
+        "name": "Staffel 3",
+        "airDate": "2018-07-23",
+        "coverUrl": "https://image.tmdb.org/t/p/w500/x97mbcWCIWg21Jofqn9wG0Pf3Pm.jpg",
         "overview": "Kaum ist Eren zurück in den Reihen seiner Kameraden – und mit ihm die Idee, das Loch in der Mauer zu stopfen – bekommt der Aufklärungstrupp neue ungeahnte Probleme: Um das Mysterium der Mauern zu bewahren, verlangt die Regierung die Auslieferung von Eren und Historia. Kommandant Erwin soll sogar hingerichtet werden. Während die restlichen Mitglieder des Trupps statt gegen Titanen nun also tatsächlich auch gegen Menschen kämpfen müssen, trifft Levi auf einen gefährlichen alten Bekannten. Doch was genau hat die Zentralbrigade der Militärpolizei mit Eren und Historia vor? Welches Geheimnis verbindet die beiden miteinander? Und werden Levi und Hanji die Auflösung des Aufklärungstrupps noch verhindern und den Kampf gegen ihre neuen Feinde gewinnen können?",
         "episodes": [
           {
@@ -439,6 +450,9 @@
       },
       {
         "number": 4,
+        "name": "The Final Season",
+        "airDate": "2020-12-07",
+        "coverUrl": "https://image.tmdb.org/t/p/w500/8ovM6DsX6KoWqWIK8tzwRXLamGy.jpg",
         "overview": "Vier Jahre nach Reiners, Bertholds und Zekes Niederlage in Shiganshina stecken die Streitkräfte von Marley in einem erbitterten Krieg, der nun kurz vor seinem Ende steht. Mittendrin kämpfen auch die Kriegerkadetten Gabi und Falco um den Sieg – Eldia, die ausgebildet werden, um einen der neun Titanen zu übernehmen. Nach einer waghalsigen, aber sehr erfolgreichen Aktion wähnt sich Gabi bereits sicher, den Gepanzerten Titanen von Reiner erben zu dürfen. Umso selbstbewusster kehrt sie mit ihren Kameraden ins Getto Rebellio zurück, während Marleys Führungsriege mithilfe von Zeke die „Operation Paradis“ so schnell wie möglich neu starten will. Um den Urtitanen endlich wieder in ihren Besitz zu bringen, soll den „Teufeln von der Insel“ bei einem großen Fest im Getto offiziell der Krieg erklärt werden. Doch kurz vor Beginn der Rede wird Reiner von einem alten Bekannten überrascht …",
         "episodes": [
           {
@@ -638,6 +652,32 @@
             "runtime": 23
           }
         ]
+      }
+    ],
+    "streaming": [
+      {
+        "site": "Amazon Prime Video",
+        "url": "https://www.themoviedb.org/tv/1429-jin-ji-no-ju-ren/watch?locale=DE"
+      },
+      {
+        "site": "Crunchyroll",
+        "url": "https://www.themoviedb.org/tv/1429-jin-ji-no-ju-ren/watch?locale=DE"
+      },
+      {
+        "site": "RTL+",
+        "url": "https://www.themoviedb.org/tv/1429-jin-ji-no-ju-ren/watch?locale=DE"
+      },
+      {
+        "site": "Aniverse Amazon Channel",
+        "url": "https://www.themoviedb.org/tv/1429-jin-ji-no-ju-ren/watch?locale=DE"
+      },
+      {
+        "site": "Animation Digital Network",
+        "url": "https://www.themoviedb.org/tv/1429-jin-ji-no-ju-ren/watch?locale=DE"
+      },
+      {
+        "site": "Anime Digital Network Amazon Channel",
+        "url": "https://www.themoviedb.org/tv/1429-jin-ji-no-ju-ren/watch?locale=DE"
       }
     ]
   }

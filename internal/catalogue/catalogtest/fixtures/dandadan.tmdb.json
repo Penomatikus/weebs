@@ -3,11 +3,16 @@
   "show": {
     "id": 240411,
     "name": "DAN DA DAN",
+    "originalName": "ダンダダン",
+    "coverUrl": "https://image.tmdb.org/t/p/w500/dse3OM0apuA6HZt4gznRMmUirM3.jpg",
     "overview": "Um zu beweisen, dass Geister und Aliens wirklich existieren, begeben sich zwei Jugendliche auf ein Abenteuer voller übernatürlicher Bedrohungen, aber auch echter Gefühle.",
     "firstAirDate": "2024-10-04",
     "seasons": [
       {
         "number": 1,
+        "name": "Staffel 1",
+        "airDate": "2024-10-04",
+        "coverUrl": "https://image.tmdb.org/t/p/w500/uqwIHOmYeXEuZ8BqrKulvLAn4Io.jpg",
         "overview": "Die Schülerin Momo Ayase glaubt an Geister, ihr schüchterner Mitschüler Ken Takakura dagegen an Aliens – als die beiden Beweise für ihre Theorien suchen, landen sie prompt mitten im echten Kampf gegen übernatürliche Mächte. Gemeinsam mit ihrer Mitschülerin Aira Shiratori und Momos spiritueller Großmutter Seiko stürzen sie sich in rasante Abenteuer, um Ken von seinem  Fluch zu erlösen.",
         "episodes": [
           {
@@ -179,6 +184,32 @@
             "runtime": 24
           }
         ]
+      }
+    ],
+    "streaming": [
+      {
+        "site": "Netflix",
+        "url": "https://www.themoviedb.org/tv/240411-dandadan/watch?locale=DE"
+      },
+      {
+        "site": "Amazon Prime Video",
+        "url": "https://www.themoviedb.org/tv/240411-dandadan/watch?locale=DE"
+      },
+      {
+        "site": "Crunchyroll",
+        "url": "https://www.themoviedb.org/tv/240411-dandadan/watch?locale=DE"
+      },
+      {
+        "site": "Aniverse Amazon Channel",
+        "url": "https://www.themoviedb.org/tv/240411-dandadan/watch?locale=DE"
+      },
+      {
+        "site": "Animation Digital Network",
+        "url": "https://www.themoviedb.org/tv/240411-dandadan/watch?locale=DE"
+      },
+      {
+        "site": "Anime Digital Network Amazon Channel",
+        "url": "https://www.themoviedb.org/tv/240411-dandadan/watch?locale=DE"
       }
     ]
   }

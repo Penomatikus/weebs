@@ -21,17 +21,20 @@ type searchResultResponse struct {
 
 // titleResponse is the body of GET /api/titles/{id}.
 type titleResponse struct {
-	ID           string                 `json:"id"`
-	Name         string                 `json:"name"`
-	OriginalName string                 `json:"originalName"`
-	StartDate    string                 `json:"startDate,omitempty"`
-	CoverURL     string                 `json:"coverUrl,omitempty"`
-	Movie        bool                   `json:"movie"`
-	Summary      string                 `json:"summary,omitempty"`
-	Runtime      int                    `json:"runtime,omitempty"`
-	Streaming    []streamingResponse    `json:"streaming"`
-	Seasons      []seasonResponse       `json:"seasons"`
-	Related      []relatedTitleResponse `json:"related"`
+	ID           string              `json:"id"`
+	Name         string              `json:"name"`
+	OriginalName string              `json:"originalName"`
+	StartDate    string              `json:"startDate,omitempty"`
+	CoverURL     string              `json:"coverUrl,omitempty"`
+	Movie        bool                `json:"movie"`
+	Summary      string              `json:"summary,omitempty"`
+	Runtime      int                 `json:"runtime,omitempty"`
+	Streaming    []streamingResponse `json:"streaming"`
+	// StreamingByJustWatch asks the UI to credit JustWatch for the
+	// streaming services.
+	StreamingByJustWatch bool                   `json:"streamingByJustWatch,omitempty"`
+	Seasons              []seasonResponse       `json:"seasons"`
+	Related              []relatedTitleResponse `json:"related"`
 }
 
 type seasonResponse struct {
@@ -144,8 +147,10 @@ func newTitleResponse(t app.Title) titleResponse {
 		Summary:      t.Summary,
 		Runtime:      t.Runtime,
 		Streaming:    mapSlice(t.Streaming, newStreamingResponse),
-		Seasons:      mapSlice(t.Seasons, newSeasonResponse),
-		Related:      mapSlice(t.Related, newRelatedTitleResponse),
+
+		StreamingByJustWatch: t.StreamingByJustWatch,
+		Seasons:              mapSlice(t.Seasons, newSeasonResponse),
+		Related:              mapSlice(t.Related, newRelatedTitleResponse),
 	}
 }
 

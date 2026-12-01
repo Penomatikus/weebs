@@ -32,14 +32,17 @@ weebs is a non-commercial hobby project for a small group of friends: no ads, no
 - Seasons and Related Titles on a Title's page show Kitsu's English name, else its Kitsu name: TMDB's seasons don't line up with weebs' Seasons, so they have no German names of their own.
 - Episode titles are German where TMDB has them (see below).
 - Plot summaries are only shown in German, from TMDB: a Movie has its movie's summary, a Season the summary of the TMDB season it matches (see below). Kitsu's summaries are English and are not shown, so without TMDB there are none.
-- Search runs on Kitsu, which knows English, romaji and Japanese names but not German ones: *Frieren* finds Frieren, *Nach dem Ende der Reise* doesn't.
+- Kitsu knows English, romaji and Japanese names but not German ones; German names are only found through TMDB's search. *Nach dem Ende der Reise* finds Frieren, but as a Title built from TMDB alone (see Search).
 - The TMDB notice (see Attribution) stays in English, word for word.
 
 ## Search and adding Titles
 
-- Search queries the primary Catalogue (Kitsu) live. Nothing is copied into weebs until a Title is added to an Entry.
+- Search queries the primary Catalogue (Kitsu) live, and at the same time TMDB for animated shows and movies in any language. Nothing is copied into weebs until a Title is added to an Entry.
+- Both search fuzzily, so a hit is only shown when every word of the query occurs in one of its names (German, English, romaji, Japanese and other languages, abbreviations), ignoring case, accents, spaces and punctuation: *windbreaker* finds *Wind Breaker*, *attack titan* finds *Attack on Titan*, and *bass x machina* no longer shows Kitsu's *Terrace House x Craft Boss*.
+- TMDB hits that are the TMDB listing of a Kitsu result (same TMDB show or movie, or the same name, Japanese names included) are left out. The rest, anime Kitsu doesn't list (e.g. *Bass X Machina*), follow Kitsu's results, labelled "Serie" or "Film" as their season count is unknown (see [ADR-0005](adr/0005-tmdb-titles-kitsu-does-not-list.md)).
 - Results show one entry per Title: Kitsu returns one hit per Season, and weebs groups them into their Title (by following each hit's sequel/prequel chain), shown where its best hit ranked. Movies, specials and OVAs are Titles of their own, so they stay separate results even when they belong with a Title.
 - Selecting a result opens the Title's page, which lists its Seasons (with their Episodes) and its Related Titles (Movies, specials, OVAs). Until the Title is in an Entry, the page is built live from Kitsu with gaps filled from TMDB; if TMDB is unavailable, it shows what Kitsu has.
+- A Title only TMDB lists is built from TMDB alone: its German name (else its original one), summary and runtime, TMDB's own seasons as its Seasons with their Episodes numbered from 1, and no Related Titles. Where it streams in Germany (flat rate, free or with ads; plans and channels of a service already listed, such as "Netflix Standard with Ads", are folded into it) comes from TMDB's watch providers, credited "Daten von JustWatch".
 - Search and Title pages are only for signed-in Users.
 - The start page, before anything is searched, has a slowly moving background of cover art from the most popular anime in Kitsu (its popularity ranking, about 40 entries). weebs fetches that list at most once a day and keeps the last one when Kitsu is unavailable; without any list, the page has no background. Users who ask their system for reduced motion get it standing still.
 - From that page a Group or User adds to their Entry by choosing:
@@ -97,4 +100,4 @@ When a Title is first added to an Entry, weebs loads it from Kitsu, fills gaps (
 ## Attribution
 
 - The footer says weebs is "Ermöglicht durch" TMDB and Kitsu, with their logos linking to their sites, smaller than weebs' own logo, and the notice "This application uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB", as TMDB's terms require (see [ADR-0003](adr/0003-kitsu-primary-tmdb-secondary-catalogue.md)). Kitsu's wordmark is light grey for dark backgrounds; in the light theme it is shown in Kitsu's dark purple.
-- If TMDB watch-provider data is ever shown, it is credited to JustWatch.
+- Streaming services from TMDB's watch providers are credited "Daten von JustWatch", linking to JustWatch, wherever they are shown.

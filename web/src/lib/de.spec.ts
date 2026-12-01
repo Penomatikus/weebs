@@ -5,6 +5,7 @@ import {
 	episodesLabel,
 	errorMessage,
 	formatDate,
+	kindLabel,
 	releaseLabel,
 	seasonsLabel
 } from './de';
@@ -76,5 +77,16 @@ describe('durationLabel', () => {
 	it('is empty when unknown', () => {
 		expect(durationLabel(undefined)).toBe('');
 		expect(durationLabel(0)).toBe('');
+	});
+});
+
+describe('kindLabel', () => {
+	it('names Movies and counts Seasons', () => {
+		expect(kindLabel(true, 0)).toBe('Film');
+		expect(kindLabel(false, 3)).toBe('3 Staffeln');
+	});
+
+	it('says Serie when the Season count is unknown', () => {
+		expect(kindLabel(false, 0)).toBe('Serie');
 	});
 });

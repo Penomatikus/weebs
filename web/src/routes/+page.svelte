@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import Showcase from '#lib/Showcase.svelte';
-	import { seasonsLabel } from '#lib/de.ts';
+	import { kindLabel } from '#lib/de.ts';
 	import { year } from '#lib/titles.ts';
 	import type { PageProps } from './$types';
 
@@ -58,7 +58,7 @@
 					{:else}
 						<div class="nocover">{r.name.slice(0, 1)}</div>
 					{/if}
-					<span class="badge">{r.movie ? 'Film' : seasonsLabel(r.seasons)}</span>
+					<span class="badge">{kindLabel(r.movie, r.seasons)}</span>
 				</div>
 				<span class="name">{r.name}</span>
 				<span class="meta">

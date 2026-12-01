@@ -28,10 +28,17 @@ type RelatedTitle = titlebuilder.RelatedTitle
 // German, with runtimes, and with gaps filled from the secondary one. Any
 // Season's id gives the same Title. Nothing is stored.
 //
+// A Title the primary Catalogue doesn't list, found by Search with an id from
+// the secondary Catalogue, is built from the secondary Catalogue alone.
+//
 // It returns ErrNoTitle when there is no such Title and
-// ErrCatalogueUnavailable when the primary Catalogue fails. When only the
-// secondary Catalogue fails, the Title is built from the primary alone.
+// ErrCatalogueUnavailable when the primary Catalogue fails (or the secondary,
+// for a Title only it lists). When only the secondary Catalogue fails, a
+// Title is built from the primary alone.
 func (a *App) Title(ctx context.Context, id string) (Title, error) {
+	if ref, ok := parseSecondaryID(id); ok {
+		return a.secondaryTitle(ctx, ref)
+	}
 	entries, err := a.primary.FetchGraph(ctx, id)
 	if err != nil {
 		return Title{}, primaryError(err)
@@ -44,16 +51,11 @@ func (a *App) Title(ctx context.Context, id string) (Title, error) {
 	if show == nil {
 		return t, nil
 	}
-	if t.Movie {
-		show.Runtime = a.fetchRuntime(ctx, t, show.ID)
-	} else {
-		show.Seasons = a.fetchSeasons(ctx, t, show.ID)
-	}
-	return titlebuilder.Build(id, entries, show)
+	return titlebuilder.Build(id, entries, a.fetchSecondary(ctx, t, show))
 }
 
 // findSecondary returns the secondary Catalogue's listing of t, without
-// episodes: the movie for a Movie, else the TV show. It is nil when there is
+// seasons or runtime: the movie for a Movie, else the TV show. It is nil when there is
 // none or the secondary Catalogue is missing or fails.
 func (a *App) findSecondary(ctx context.Context, t Title) *catalogue.Show {
 	if a.secondary == nil || t.StartDate == "" {
@@ -74,24 +76,20 @@ func (a *App) findSecondary(ctx context.Context, t Title) *catalogue.Show {
 	return &show
 }
 
-// fetchSeasons returns the seasons of the secondary Catalogue's show id for
-// t, or none when it fails.
-func (a *App) fetchSeasons(ctx context.Context, t Title, id int) []catalogue.ShowSeason {
-	seasons, err := a.secondary.FetchSeasons(ctx, id)
+// fetchSecondary returns all of found, the secondary Catalogue's listing of
+// t: with its seasons and episodes, or a movie's runtime. When that fails it
+// returns found as it is.
+func (a *App) fetchSecondary(ctx context.Context, t Title, found *catalogue.Show) *catalogue.Show {
+	fetch := a.secondary.FetchShow
+	if found.Movie {
+		fetch = a.secondary.FetchMovie
+	}
+	full, err := fetch(ctx, found.ID)
 	if err != nil {
 		secondaryFailed(ctx, t, err)
+		return found
 	}
-	return seasons
-}
-
-// fetchRuntime returns the runtime of the secondary Catalogue's movie id for
-// t, or 0 when it fails.
-func (a *App) fetchRuntime(ctx context.Context, t Title, id int) int {
-	runtime, err := a.secondary.FetchRuntime(ctx, id)
-	if err != nil {
-		secondaryFailed(ctx, t, err)
-	}
-	return runtime
+	return &full
 }
 
 func secondaryFailed(ctx context.Context, t Title, err error) {

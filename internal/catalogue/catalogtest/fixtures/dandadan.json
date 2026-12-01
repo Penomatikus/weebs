@@ -5,6 +5,13 @@
       "id": "48269",
       "name": "Dandadan",
       "englishName": "DAN DA DAN",
+      "altNames": [
+        "ダンダダン",
+        "ดันดาดัน",
+        "膽大黨",
+        "DAN DA DAN: FIRST ENCOUNTER",
+        "Dan Da Dan"
+      ],
       "subtype": "TV",
       "episodeCount": 12,
       "episodeLength": 23,
@@ -103,6 +110,10 @@
       "id": "49425",
       "name": "Dandadan 2nd Season",
       "englishName": "DAN DA DAN Season 2",
+      "altNames": [
+        "ダンダダン 第2期",
+        "DAN DA DAN: EVIL EYE"
+      ],
       "subtype": "TV",
       "episodeCount": 12,
       "episodeLength": 24,
@@ -201,6 +212,9 @@
       "id": "50163",
       "name": "Dandadan 3rd Season",
       "englishName": "DAN DA DAN Season 3",
+      "altNames": [
+        "ダンダダン 第3期"
+      ],
       "subtype": "TV",
       "startDate": "2027-12-31",
       "status": "unreleased",

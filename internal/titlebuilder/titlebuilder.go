@@ -20,7 +20,7 @@ import (
 type Title struct {
 	// ID is the Kitsu id the Title is known by: its first Season's, or the
 	// entry's own for a Movie. Building from any Season of a Title gives the
-	// same ID.
+	// same ID. A Title built with BuildFromShow has the id it was given.
 	ID string
 	// Name is what the Title is shown as: the secondary Catalogue's German
 	// name, else the English name of the entry ID refers to, else its
@@ -49,6 +49,10 @@ type Title struct {
 	// Streaming lists where a Movie can be watched. It is nil for other
 	// Titles, whose Seasons carry their own.
 	Streaming []catalogue.StreamingLink
+	// StreamingByJustWatch is true when the Title's streaming services come
+	// from JustWatch (through TMDB), which must then be credited. It is true
+	// for Titles built with BuildFromShow; Kitsu has its own.
+	StreamingByJustWatch bool
 	// Seasons are ordered by start date. A Movie has none.
 	Seasons []Season
 	// Related are the Related Titles listed under this Title, ordered by
@@ -61,7 +65,8 @@ type Season struct {
 	// ID is the Kitsu id of the entry.
 	ID string
 	// Name is the English name of the entry if Kitsu has one, else its Kitsu
-	// name, e.g. "Attack on Titan Season 2".
+	// name, e.g. "Attack on Titan Season 2". A Season built with
+	// BuildFromShow has TMDB's German season name, often "Staffel 2".
 	Name string
 	// StartDate is when the Season starts airing, as YYYY-MM-DD. Announced
 	// Seasons may carry a placeholder date; it is empty when Kitsu has none.

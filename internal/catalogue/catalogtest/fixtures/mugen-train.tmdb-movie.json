@@ -2,9 +2,18 @@
   "recorded": "2026-12-01",
   "show": {
     "id": 635302,
+    "movie": true,
     "name": "Demon Slayer: Kimetsu no Yaiba - Mugen Train",
+    "originalName": "劇場版「鬼滅の刃」無限列車編",
+    "coverUrl": "https://image.tmdb.org/t/p/w500/wms1bzZA6RYAumrq8tysdcRQ0GP.jpg",
     "overview": "Tanjirō und seine Gefährten haben ihr Rehabilitationstraining im Schmetterlingsanwesen abgeschlossen und erreichen den Ort ihrer nächsten Mission. Im »Mugen-Zug« sind über 40 Leute innerhalb kürzester Zeit verschwunden. Tanjirō, Nezuko, Zenitsu und Inosuke schließen sich einem der mächtigsten Schwertkämpfer unter den Dämonenjägern an: der Säule der Flammen Kyōjurō Rengoku. Zusammen wollen sie sich dem Dämon stellen, der im »Mugen-Zug« lauert und begeben sich auf eine Fahrt in die Dunkelheit.",
     "firstAirDate": "2020-10-16",
-    "runtime": 117
+    "runtime": 117,
+    "streaming": [
+      {
+        "site": "RTL+",
+        "url": "https://www.themoviedb.org/movie/635302-ju-chang-ban-gui-mie-no-ren-wu-xian-lie-che-bian/watch?locale=DE"
+      }
+    ]
   }
 }

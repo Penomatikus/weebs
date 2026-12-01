@@ -57,7 +57,7 @@ One instalment of a Season, numbered from 1 within that Season. It is known by i
 _Avoid_: Chapter, part
 
 **Catalogue**:
-The external sources of truth for Seasons, Movies and their details (name, episode count, Episode titles where available, cover art, Related Titles, streaming links): a primary source, with gaps filled from a secondary one. weebs keeps its own copy of a Title only once it is in an Entry or a Favourite, and never edits the sources.
+The external sources of truth for Seasons, Movies and their details (name, episode count, Episode titles where available, cover art, Related Titles, streaming links): a primary source, with gaps filled from a secondary one. Anime the primary source doesn't list come from the secondary one alone. weebs keeps its own copy of a Title only once it is in an Entry or a Favourite, and never edits the sources.
 _Avoid_: Database, source, provider
 
 **Refresh**:

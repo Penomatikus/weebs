@@ -4,6 +4,8 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"log/slog"
+	"slices"
 	"strings"
 	"sync"
 
@@ -28,7 +30,9 @@ type SearchResult struct {
 	StartDate string
 	// Movie is true for a Movie.
 	Movie bool
-	// Seasons is how many Seasons the Title has; 0 for a Movie.
+	// Seasons is how many Seasons the Title has; 0 for a Movie, and for a
+	// show only the secondary Catalogue lists, whose Seasons search doesn't
+	// count.
 	Seasons int
 }
 
@@ -37,14 +41,28 @@ type SearchResult struct {
 // Catalogue lists one hit per Season; hits that are Seasons of the same Title
 // are merged into one result for that Title, at the place of its best hit.
 // Movies, specials and OVAs are Titles of their own, so they stay separate
-// results even when they belong with a Title. Nothing is stored.
+// results even when they belong with a Title. Both Catalogues search
+// fuzzily, so only hits the query matches are kept (see matchesQuery).
 //
-// It returns ErrCatalogueUnavailable when the primary Catalogue fails.
+// The secondary Catalogue is searched for animated shows and movies at the
+// same time. Those that are the listing of a result already found, by id or
+// by name, are dropped; the rest, anime the primary Catalogue doesn't list,
+// follow the primary Catalogue's results. Nothing is stored.
+//
+// It returns ErrCatalogueUnavailable when the primary Catalogue fails. When
+// only the secondary Catalogue fails, the results are the primary's alone.
 func (a *App) Search(ctx context.Context, query string) ([]SearchResult, error) {
 	query = strings.TrimSpace(query)
 	if query == "" {
 		return nil, nil
 	}
+	var others []catalogue.Show
+	var wg sync.WaitGroup
+	if a.secondary != nil {
+		wg.Go(func() { others = a.searchSecondary(ctx, query) })
+	}
+	defer wg.Wait()
+
 	hits, err := a.primary.Search(ctx, query)
 	if err != nil {
 		return nil, fmt.Errorf("%w: %w", ErrCatalogueUnavailable, err)
@@ -53,29 +71,56 @@ func (a *App) Search(ctx context.Context, query string) ([]SearchResult, error) 
 	if err != nil {
 		return nil, err
 	}
-	a.nameInGerman(ctx, found)
+	words := queryWords(query)
+	found = slices.DeleteFunc(found, func(f foundTitle) bool { return !matchesQuery(words, f.names) })
+	listed := a.nameInGerman(ctx, found)
 	results := make([]SearchResult, len(found))
 	for i, f := range found {
 		results[i] = newSearchResult(f.title)
+		for _, n := range f.names {
+			listed[nameKey(n)] = true
+		}
+	}
+
+	wg.Wait()
+	for _, show := range others {
+		id := secondaryID(show)
+		names := []string{show.Name, show.OriginalName}
+		if !listed[id] && !listed[nameKey(show.Name)] && !listed[nameKey(show.OriginalName)] && matchesQuery(words, names) {
+			results = append(results, newSearchResult(titlebuilder.BuildFromShow(id, show)))
+		}
 	}
 	return results, nil
 }
 
-// foundTitle is a Title found through a search hit, with the entries it was
-// built from.
+// searchSecondary returns the animated shows and movies the secondary
+// Catalogue finds for query, or none when it fails.
+func (a *App) searchSecondary(ctx context.Context, query string) []catalogue.Show {
+	shows, err := a.secondary.SearchAnimation(ctx, query)
+	if err != nil {
+		slog.WarnContext(ctx, "secondary Catalogue search failed; using the primary alone", "err", err)
+	}
+	return shows
+}
+
+// foundTitle is a Title found through search hits, with the entries it was
+// built from and the names of every hit that led to it.
 type foundTitle struct {
 	hitID   string
 	entries []catalogue.Entry
 	title   Title
+	names   []string
 }
 
-// titlesOfHits builds the Title of each hit, skipping hits that are Seasons
-// of a Title already found and hits that are no Title at all.
+// titlesOfHits builds the Title of each hit, skipping hits that are no Title
+// at all. A hit that is a Season of a Title already found adds its names to
+// that Title instead.
 func (a *App) titlesOfHits(ctx context.Context, hits []catalogue.Entry) ([]foundTitle, error) {
 	var found []foundTitle
-	covered := map[string]bool{} // Seasons of Titles already found, by entry id
+	coveredBy := map[string]int{} // Seasons of Titles already found: entry id → index in found
 	for _, hit := range hits {
-		if covered[hit.ID] {
+		if i, ok := coveredBy[hit.ID]; ok {
+			found[i].names = append(found[i].names, namesOf(hit)...)
 			continue
 		}
 		f, seasons, err := a.titleOfHit(ctx, hit)
@@ -86,11 +131,17 @@ func (a *App) titlesOfHits(ctx context.Context, hits []catalogue.Entry) ([]found
 			return nil, err
 		}
 		for _, id := range seasons {
-			covered[id] = true
+			coveredBy[id] = len(found)
 		}
+		f.names = namesOf(hit)
 		found = append(found, f)
 	}
 	return found, nil
+}
+
+// namesOf returns every name the primary Catalogue knows e by.
+func namesOf(e catalogue.Entry) []string {
+	return append([]string{e.Name, e.EnglishName}, e.AltNames...)
 }
 
 // titleOfHit builds the Title a search hit belongs to, without Episodes or
@@ -121,8 +172,11 @@ func (a *App) titleOfHit(ctx context.Context, hit catalogue.Entry) (foundTitle, 
 
 // nameInGerman rebuilds each found Title with its listing in the secondary
 // Catalogue, which names it in German, looking them up in parallel. Titles
-// the secondary Catalogue doesn't know keep their names.
-func (a *App) nameInGerman(ctx context.Context, found []foundTitle) {
+// the secondary Catalogue doesn't know keep their names. It returns the
+// secondary Catalogue ids of the listings it found, as a set.
+func (a *App) nameInGerman(ctx context.Context, found []foundTitle) map[string]bool {
+	listed := map[string]bool{}
+	var mu sync.Mutex
 	var wg sync.WaitGroup
 	for i := range found {
 		wg.Go(func() {
@@ -131,12 +185,16 @@ func (a *App) nameInGerman(ctx context.Context, found []foundTitle) {
 			if show == nil {
 				return
 			}
+			mu.Lock()
+			listed[secondaryID(*show)] = true
+			mu.Unlock()
 			if t, err := titlebuilder.Build(f.hitID, f.entries, show); err == nil {
 				f.title = t
 			}
 		})
 	}
 	wg.Wait()
+	return listed
 }
 
 // newSearchResult describes Title t.

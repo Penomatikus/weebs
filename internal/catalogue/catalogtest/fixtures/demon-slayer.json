@@ -5,6 +5,22 @@
       "id": "41370",
       "name": "Kimetsu no Yaiba",
       "englishName": "Demon Slayer: Kimetsu no Yaiba",
+      "altNames": [
+        "鬼滅の刃",
+        "Blade of Demon Destruction",
+        "KnY",
+        "Kimetsu no Yaiba: Kyoudai no Kizuna",
+        "Demon Slayer: Kimetsu no Yaiba: Bonds of Siblings",
+        "Demon Slayer: Kimetsu no Yaiba - Tanjiro Kamado, Unwavering Resolve Arc",
+        "鬼滅の刃-兄妹の絆-",
+        "鬼灭之刃",
+        "הלהב קוטל השדים",
+        "قاتل الشياطين",
+        "ดาบพิฆาตอสูร",
+        "Miecz zabójcy demonów – Kimetsu no Yaiba",
+        "Guardians de la nit: Kimetsu no Yaiba",
+        "İblis Keser"
+      ],
       "subtype": "TV",
       "episodeCount": 26,
       "episodeLength": 23,
@@ -201,6 +217,11 @@
       "id": "42586",
       "name": "Kimetsu no Yaiba: Mugen Ressha-hen",
       "englishName": "Demon Slayer -Kimetsu no Yaiba- The Movie: Mugen Train",
+      "altNames": [
+        "劇場版 鬼滅の刃 無限列車編",
+        "Gekijouban Kimetsu no Yaiba: Mugen Ressha-hen",
+        "Kimetsu no Yaiba: Infinity Train"
+      ],
       "subtype": "movie",
       "episodeCount": 1,
       "episodeLength": 117,
@@ -226,6 +247,13 @@
       "id": "44081",
       "name": "Kimetsu no Yaiba: Yuukaku-hen",
       "englishName": "Demon Slayer: Kimetsu no Yaiba - Entertainment District Arc",
+      "altNames": [
+        "鬼滅の刃 遊郭編",
+        "Kimetsu no Yaiba 2",
+        "Demon Slayer: Kimetsu no Yaiba Season 2",
+        "Demon Slayer 2",
+        "Demon Slayer: Kimetsu no Yaiba - Yuukaku-hen"
+      ],
       "subtype": "TV",
       "episodeCount": 11,
       "episodeLength": 24,
@@ -323,6 +351,11 @@
       "id": "45249",
       "name": "Kimetsu no Yaiba: Mugen Ressha-hen",
       "englishName": "Demon Slayer: Kimetsu no Yaiba - Mugen Train Arc",
+      "altNames": [
+        "鬼滅の刃 無限列車編",
+        "Kimetsu no Yaiba Movie: Mugen Ressha-hen (TV)",
+        "The Demon Slayer: Kimetsu no Yaiba Mugen Train Arc TV"
+      ],
       "subtype": "TV",
       "episodeCount": 7,
       "episodeLength": 26,
@@ -400,6 +433,12 @@
       "id": "45866",
       "name": "Kimetsu no Yaiba: Katanakaji no Sato-hen",
       "englishName": "Demon Slayer: Kimetsu no Yaiba - Swordsmith Village Arc",
+      "altNames": [
+        "鬼滅の刃 刀鍛冶の里編",
+        "Kimetsu no Yaiba: Swordsmith Village Arc",
+        "KnY 3",
+        "Demon Slayer Season 3"
+      ],
       "subtype": "TV",
       "episodeCount": 11,
       "episodeLength": 30,
@@ -489,6 +528,11 @@
       "id": "47635",
       "name": "Kimetsu no Yaiba: Hashira Geiko-hen",
       "englishName": "Demon Slayer: Kimetsu no Yaiba - Hashira Training Arc",
+      "altNames": [
+        "鬼滅の刃 柱稽古編",
+        "KnY 4",
+        "Demon Slayer Season 4"
+      ],
       "subtype": "TV",
       "episodeCount": 8,
       "episodeLength": 23,
@@ -559,6 +603,14 @@
       "id": "49001",
       "name": "Kimetsu no Yaiba: Mugenjou-hen Movie 1 - Akaza Sairai",
       "englishName": "Demon Slayer: Kimetsu no Yaiba - Infinity Castle - Part 1: Akaza Returns",
+      "altNames": [
+        "Demon Slayer: Kimetsu no Yaiba Infinity Castle I",
+        "劇場版「鬼滅の刃」無限城編 第一章 猗窩座再来",
+        "Demon Slayer: Kimetsu no Yaiba the Movie - Infinity Castle",
+        "Demon Slayer: Kimetsu no Yaiba La Forteresse infinie",
+        "Demon Slayer: Kimetsu no Yaiba Castelo Infinito",
+        "en: Demon Slayer: Kimetsu no Yaiba - Infinity Castle Part 1 - Akaza's Return"
+      ],
       "subtype": "movie",
       "episodeCount": 1,
       "episodeLength": 155,
@@ -580,6 +632,9 @@
       "id": "50005",
       "name": "Kimetsu no Yaiba: Mugenjou-hen Movie 2",
       "englishName": "Demon Slayer: Kimetsu no Yaiba Infinity Castle Part 2",
+      "altNames": [
+        "劇場版「鬼滅の刃」無限城編 第二章"
+      ],
       "subtype": "movie",
       "episodeCount": 1,
       "status": "tba",
@@ -594,6 +649,9 @@
     {
       "id": "44063",
       "name": "Kimetsu Gakuen: Valentine-hen",
+      "altNames": [
+        "キメツ学園 バレンタイン編"
+      ],
       "subtype": "ONA",
       "episodeCount": 4,
       "startDate": "2021-02-14",
@@ -604,6 +662,9 @@
       "id": "44388",
       "name": "Kimetsu no Yaiba: Kyoudai no Kizuna",
       "englishName": "Demon Slayer: Kimetsu no Yaiba Sibling`s Bond",
+      "altNames": [
+        "鬼滅の刃 那田蜘蛛山編"
+      ],
       "subtype": "movie",
       "episodeCount": 1,
       "episodeLength": 120,
@@ -615,6 +676,9 @@
       "id": "44389",
       "name": "Kimetsu no Yaiba: Natagumo Yama Hen",
       "englishName": "Demon Slayer: Kimetsu no Yaiba - Mt. Natagumo Arc",
+      "altNames": [
+        "鬼滅の刃 那田蜘蛛山編"
+      ],
       "subtype": "movie",
       "episodeCount": 1,
       "episodeLength": 140,
@@ -626,6 +690,9 @@
       "id": "44390",
       "name": "Kimetsu no Yaiba: Hashira Gou Kaigi - Chouyashiki Hen",
       "englishName": "Demon Slayer: Kimetsu no Yaiba - The Hashira Meeting Arc",
+      "altNames": [
+        "鬼滅の刃 柱合会議・蝶屋敷編"
+      ],
       "subtype": "movie",
       "episodeCount": 1,
       "episodeLength": 110,
@@ -637,6 +704,9 @@
       "id": "45253",
       "name": "Kimetsu no Yaiba: Asakusa Hen",
       "englishName": "Demon Slayer: Kimetsu no Yaiba - Asakusa Arc",
+      "altNames": [
+        "鬼滅の刃 浅あさ草くさ編へん"
+      ],
       "subtype": "special",
       "episodeCount": 1,
       "episodeLength": 105,
@@ -659,6 +729,9 @@
       "id": "45828",
       "name": "Kimetsu Gakuen Monogatari: Kimetsu no Utage Tokubetsu-hen",
       "englishName": "Kimetsu Gakuen Monogatari: Demon's Banquet Special Arc",
+      "altNames": [
+        "キメツ学園物語 鬼滅の宴 特別編"
+      ],
       "subtype": "special",
       "episodeCount": 3,
       "episodeLength": 1,
@@ -670,6 +743,10 @@
       "id": "47122",
       "name": "Kimetsu no Yaiba: Jougen Shuuketsu, Soshite Katanakaji no Sato e",
       "englishName": "Demon Slayer: Kimetsu no Yaiba -To the Swordsmith Village-",
+      "altNames": [
+        "「鬼滅の刃」上弦集結、そして刀鍛冶の里へ",
+        "Kimetsu no Yaiba World Tour"
+      ],
       "subtype": "movie",
       "episodeCount": 1,
       "episodeLength": 110,
@@ -680,6 +757,9 @@
     {
       "id": "49645",
       "name": "Kimetsu no Yaiba x MLB Tokyo Series presented by Guggenheim",
+      "altNames": [
+        "鬼滅の刃 × MLB Tokyo Series presented by Guggenheim"
+      ],
       "subtype": "ONA",
       "episodeCount": 1,
       "episodeLength": 2,

@@ -12,7 +12,7 @@ export interface SearchResult {
 	/** When its first Season started, or the Movie was released (YYYY-MM-DD). */
 	startDate?: string;
 	movie: boolean;
-	/** How many Seasons the Title has; 0 for a Movie. */
+	/** How many Seasons the Title has; 0 for a Movie, and for a show only TMDB lists. */
 	seasons: number;
 }
 
@@ -69,6 +69,8 @@ export interface Title {
 	runtime?: number;
 	/** Where a Movie can be watched; empty for other Titles. */
 	streaming: StreamingLink[];
+	/** The streaming services come from JustWatch, which must be credited. */
+	streamingByJustWatch?: boolean;
 	seasons: Season[];
 	related: RelatedTitle[];
 }

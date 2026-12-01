@@ -5,6 +5,15 @@
       "id": "46474",
       "name": "Sousou no Frieren",
       "englishName": "Frieren: Beyond Journey’s End",
+      "altNames": [
+        "Frieren: Oltre la Fine del Viaggio",
+        "葬送のフリーレン",
+        "장송의 프리렌",
+        "Frieren e a Jornada para o Além",
+        "คำอธิษฐานในวันที่จากลา Frieren",
+        "葬送的芙莉蓮",
+        "Frieren at the Funeral"
+      ],
       "subtype": "TV",
       "episodeCount": 28,
       "episodeLength": 24,
@@ -187,6 +196,9 @@
       "id": "49240",
       "name": "Sousou no Frieren 2nd Season",
       "englishName": "Frieren: Beyond Journey's End Season 2",
+      "altNames": [
+        "葬送のフリーレン 第２期"
+      ],
       "subtype": "TV",
       "episodeCount": 10,
       "episodeLength": 24,
@@ -267,6 +279,9 @@
       "id": "50629",
       "name": "Sousou no Frieren 3rd Season",
       "englishName": "Frieren: Beyond Journey's End Season 3",
+      "altNames": [
+        "葬送のフリーレン 第3期"
+      ],
       "subtype": "TV",
       "startDate": "2027-10-31",
       "status": "unreleased",
@@ -326,6 +341,12 @@
     {
       "id": "48105",
       "name": "Sousou no Frieren: Marumaru no Mahou",
+      "altNames": [
+        "葬送のフリーレン　～●●の魔法～",
+        "Sousou no Frieren End Mini Anime",
+        "Frieren: Beyond Journey’s End Mini Anime",
+        "葬送のフリーレン ミニアニメ"
+      ],
       "subtype": "ONA",
       "episodeLength": 1,
       "startDate": "2023-10-10",
@@ -336,6 +357,9 @@
       "id": "48113",
       "name": "Yuusha",
       "englishName": "The Brave",
+      "altNames": [
+        "勇者"
+      ],
       "subtype": "music",
       "episodeCount": 1,
       "episodeLength": 3,
@@ -347,6 +371,9 @@
       "id": "48642",
       "name": "Haru",
       "englishName": "Sunny",
+      "altNames": [
+        "晴る"
+      ],
       "subtype": "music",
       "episodeCount": 1,
       "episodeLength": 5,

@@ -43,6 +43,22 @@ func TestGetMovie(t *testing.T) {
 	}
 }
 
+func TestGetTitleOnlyInSecondaryCatalogue(t *testing.T) {
+	b := signedInBrowser(t)
+
+	status, body := b.do("GET", "/api/titles/tmdb-tv-314271", "")
+
+	got := decode[struct {
+		ID                   string     `json:"id"`
+		Name                 string     `json:"name"`
+		StreamingByJustWatch bool       `json:"streamingByJustWatch"`
+		Seasons              []struct{} `json:"seasons"`
+	}](t, body)
+	if status != http.StatusOK || got.ID != "tmdb-tv-314271" || got.Name != "Bass X Machina" || !got.StreamingByJustWatch || len(got.Seasons) != 1 {
+		t.Fatalf("got %d %s", status, body)
+	}
+}
+
 func TestTitlesNeedSignIn(t *testing.T) {
 	b := newBrowser(t, newServer(t).URL)
 

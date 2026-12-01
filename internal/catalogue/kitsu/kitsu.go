@@ -34,7 +34,7 @@ const searchLimit = "10"
 var popularOffsets = []string{"0", pageLimit}
 
 // animeFields are the anime attributes every request asks for.
-const animeFields = "canonicalTitle,titles,subtype,episodeCount,episodeLength,startDate,status,posterImage"
+const animeFields = "canonicalTitle,titles,abbreviatedTitles,subtype,episodeCount,episodeLength,startDate,status,posterImage"
 
 // Client talks to the Kitsu API.
 type Client struct {
@@ -259,6 +259,7 @@ func (c *Client) fetchDetails(ctx context.Context, e *catalogue.Entry) error {
 type animeAttributes struct {
 	CanonicalTitle string            `json:"canonicalTitle"`
 	Titles         map[string]string `json:"titles"`
+	Abbreviated    []string          `json:"abbreviatedTitles"`
 	Subtype        string            `json:"subtype"`
 	EpisodeCount   *int              `json:"episodeCount"`
 	EpisodeLength  *int              `json:"episodeLength"`
@@ -270,6 +271,25 @@ type animeAttributes struct {
 	} `json:"posterImage"`
 }
 
+// altNames returns the entry's titles in every language, ordered by
+// language, then its abbreviations, once each and without the names given.
+func (a animeAttributes) altNames(known ...string) []string {
+	var names []string
+	add := func(n string) {
+		n = strings.TrimSpace(n)
+		if n != "" && !slices.Contains(known, n) && !slices.Contains(names, n) {
+			names = append(names, n)
+		}
+	}
+	for _, lang := range slices.Sorted(maps.Keys(a.Titles)) {
+		add(a.Titles[lang])
+	}
+	for _, n := range a.Abbreviated {
+		add(n)
+	}
+	return names
+}
+
 func (a animeAttributes) entry(id string) *catalogue.Entry {
 	e := &catalogue.Entry{
 		ID:          id,
@@ -278,6 +298,7 @@ func (a animeAttributes) entry(id string) *catalogue.Entry {
 		Subtype:     catalogue.Subtype(a.Subtype),
 		Status:      a.Status,
 	}
+	e.AltNames = a.altNames(e.Name, e.EnglishName)
 	if a.EpisodeCount != nil {
 		e.EpisodeCount = *a.EpisodeCount
 	}

@@ -1,13 +1,16 @@
 // Package tmdb is the production adapter for the secondary Catalogue, TMDB's
 // API (https://developer.themoviedb.org). weebs uses it for German names,
-// plot summaries and Episode titles, for runtimes, and to fill gaps in
-// Kitsu's Episodes; mapping its episodes onto Kitsu's Seasons is the Title
-// Builder's job. Every request asks for German (de-DE).
+// plot summaries and Episode titles, for runtimes, to fill gaps in Kitsu's
+// Episodes, and for animated shows and movies Kitsu doesn't list. Mapping its
+// episodes onto Kitsu's Seasons is the Title Builder's job. Every request
+// asks for German (de-DE), and streaming services are those in Germany.
 package tmdb
 
 import (
+	"cmp"
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"maps"
 	"net/http"
@@ -16,6 +19,7 @@ import (
 	"slices"
 	"strconv"
 	"strings"
+	"sync"
 
 	"github.com/Penomatikus/weebs/internal/catalogue"
 )
@@ -28,6 +32,18 @@ const specialsSeason = 0
 
 // language is the language weebs asks TMDB for.
 const language = "de-DE"
+
+// watchRegion is the country whose streaming services weebs lists.
+const watchRegion = "DE"
+
+// animationGenre is TMDB's genre id for animation.
+const animationGenre = 16
+
+// maxSearchHits is how many hits SearchAnimation returns at most.
+const maxSearchHits = 10
+
+// imageBaseURL is where TMDB serves images, at a width fit for posters.
+const imageBaseURL = "https://image.tmdb.org/t/p/w500"
 
 // Client talks to the TMDB API.
 type Client struct {
@@ -44,99 +60,228 @@ func New(httpClient *http.Client, baseURL, token string) *Client {
 }
 
 // FindShow returns the TV show TMDB finds for name whose first episode aired
-// within a day of firstAired (YYYY-MM-DD), without seasons. Kitsu's romaji
-// names work as name. Matching on the date keeps remakes and live-action
-// adaptations of the same name apart.
+// within a day of firstAired (YYYY-MM-DD), without seasons or streaming.
+// Kitsu's romaji names work as name. Matching on the date keeps remakes and
+// live-action adaptations of the same name apart.
 //
 // It returns catalogue.ErrNotFound when no search result matches.
 func (c *Client) FindShow(ctx context.Context, name, firstAired string) (catalogue.Show, error) {
-	var res struct {
-		Results []struct {
-			ID           int    `json:"id"`
-			Name         string `json:"name"`
-			OriginalName string `json:"original_name"`
-			Overview     string `json:"overview"`
-			FirstAirDate string `json:"first_air_date"`
-		} `json:"results"`
-	}
-	if err := c.get(ctx, "/search/tv", url.Values{"query": {name}}, &res); err != nil {
+	page, err := c.search(ctx, "/search/tv", name)
+	if err != nil {
 		return catalogue.Show{}, err
 	}
-	for _, r := range res.Results {
+	for _, r := range page.Results {
 		if catalogue.WithinADay(r.FirstAirDate, firstAired) {
-			return catalogue.Show{
-				ID:           r.ID,
-				Name:         germanName(r.Name, r.OriginalName),
-				Overview:     strings.TrimSpace(r.Overview),
-				FirstAirDate: r.FirstAirDate,
-			}, nil
+			return r.show(false), nil
 		}
 	}
 	return catalogue.Show{}, fmt.Errorf("tmdb: no show %q first aired %s: %w", name, firstAired, catalogue.ErrNotFound)
 }
 
 // FindMovie returns the movie TMDB finds for name that was released within a
-// day of released (YYYY-MM-DD), as a Show without its runtime, which
-// FetchRuntime fetches.
+// day of released (YYYY-MM-DD), without its runtime or streaming, which
+// FetchMovie fetches.
 //
 // It returns catalogue.ErrNotFound when no search result matches.
 func (c *Client) FindMovie(ctx context.Context, name, released string) (catalogue.Show, error) {
-	var res struct {
-		Results []struct {
-			ID            int    `json:"id"`
-			Title         string `json:"title"`
-			OriginalTitle string `json:"original_title"`
-			Overview      string `json:"overview"`
-			ReleaseDate   string `json:"release_date"`
-		} `json:"results"`
-	}
-	if err := c.get(ctx, "/search/movie", url.Values{"query": {name}}, &res); err != nil {
+	page, err := c.search(ctx, "/search/movie", name)
+	if err != nil {
 		return catalogue.Show{}, err
 	}
-	for _, r := range res.Results {
+	for _, r := range page.Results {
 		if catalogue.WithinADay(r.ReleaseDate, released) {
-			return catalogue.Show{
-				ID:           r.ID,
-				Name:         germanName(r.Title, r.OriginalTitle),
-				Overview:     strings.TrimSpace(r.Overview),
-				FirstAirDate: r.ReleaseDate,
-			}, nil
+			return r.show(true), nil
 		}
 	}
 	return catalogue.Show{}, fmt.Errorf("tmdb: no movie %q released %s: %w", name, released, catalogue.ErrNotFound)
 }
 
-// FetchSeasons returns TV show id's regular seasons with their episodes,
-// ordered by number. Specials (season 0) are left out.
-func (c *Client) FetchSeasons(ctx context.Context, id int) ([]catalogue.ShowSeason, error) {
-	numbers, err := c.fetchSeasonNumbers(ctx, id)
-	if err != nil {
+// SearchAnimation returns the animated TV shows and movies TMDB finds for
+// query, in any language, most popular first and at most maxSearchHits, as
+// Shows without seasons, runtime or streaming.
+func (c *Client) SearchAnimation(ctx context.Context, query string) ([]catalogue.Show, error) {
+	var shows, movies searchPage
+	var showsErr, moviesErr error
+	var wg sync.WaitGroup
+	wg.Go(func() { shows, showsErr = c.search(ctx, "/search/tv", query) })
+	wg.Go(func() { movies, moviesErr = c.search(ctx, "/search/movie", query) })
+	wg.Wait()
+	if err := errors.Join(showsErr, moviesErr); err != nil {
 		return nil, err
 	}
-	var seasons []catalogue.ShowSeason
-	for batch := range slices.Chunk(numbers, maxAppendedSeasons) {
-		more, err := c.fetchSeasons(ctx, id, batch)
-		if err != nil {
-			return nil, err
-		}
-		seasons = append(seasons, more...)
+
+	type hit struct {
+		searchResult
+		movie bool
 	}
-	return seasons, nil
+	var animated []hit
+	for _, page := range []struct {
+		searchPage
+		movie bool
+	}{{shows, false}, {movies, true}} {
+		for _, r := range page.Results {
+			if slices.Contains(r.GenreIDs, animationGenre) {
+				animated = append(animated, hit{r, page.movie})
+			}
+		}
+	}
+	slices.SortStableFunc(animated, func(a, b hit) int { return cmp.Compare(b.Popularity, a.Popularity) })
+	hits := make([]catalogue.Show, 0, min(len(animated), maxSearchHits))
+	for _, h := range animated[:min(len(animated), maxSearchHits)] {
+		hits = append(hits, h.show(h.movie))
+	}
+	return hits, nil
 }
 
-// FetchRuntime returns how long movie id runs, in minutes; 0 when TMDB
-// doesn't know.
-func (c *Client) FetchRuntime(ctx context.Context, id int) (int, error) {
+// FetchShow returns TV show id with its regular seasons and their episodes,
+// ordered by number, and where it streams in Germany. Specials (season 0)
+// are left out. It returns catalogue.ErrNotFound when TMDB has no such show.
+func (c *Client) FetchShow(ctx context.Context, id int) (catalogue.Show, error) {
 	var res struct {
+		details
+		Seasons []struct {
+			SeasonNumber int `json:"season_number"`
+		} `json:"seasons"`
+	}
+	q := url.Values{"append_to_response": {"watch/providers"}}
+	if err := c.get(ctx, showPath(id), q, &res); err != nil {
+		return catalogue.Show{}, err
+	}
+	var numbers []int
+	for _, s := range res.Seasons {
+		if s.SeasonNumber != specialsSeason {
+			numbers = append(numbers, s.SeasonNumber)
+		}
+	}
+	show := res.show(id, false)
+	for batch := range slices.Chunk(numbers, maxAppendedSeasons) {
+		seasons, err := c.fetchSeasons(ctx, id, batch)
+		if err != nil {
+			return catalogue.Show{}, err
+		}
+		show.Seasons = append(show.Seasons, seasons...)
+	}
+	return show, nil
+}
+
+// FetchMovie returns movie id with its runtime and where it streams in
+// Germany. It returns catalogue.ErrNotFound when TMDB has no such movie.
+func (c *Client) FetchMovie(ctx context.Context, id int) (catalogue.Show, error) {
+	var res struct {
+		details
 		Runtime *int `json:"runtime"`
 	}
-	if err := c.get(ctx, "/movie/"+strconv.Itoa(id), nil, &res); err != nil {
-		return 0, err
+	q := url.Values{"append_to_response": {"watch/providers"}}
+	if err := c.get(ctx, "/movie/"+strconv.Itoa(id), q, &res); err != nil {
+		return catalogue.Show{}, err
 	}
-	if res.Runtime == nil {
-		return 0, nil
+	show := res.show(id, true)
+	if res.Runtime != nil {
+		show.Runtime = *res.Runtime
 	}
-	return *res.Runtime, nil
+	return show, nil
+}
+
+// searchPage is a page of TMDB search results.
+type searchPage struct {
+	Results []searchResult `json:"results"`
+}
+
+// searchResult is a TV show (Name, FirstAirDate) or movie (Title,
+// ReleaseDate) as TMDB's search lists it.
+type searchResult struct {
+	ID            int     `json:"id"`
+	Name          string  `json:"name"`
+	OriginalName  string  `json:"original_name"`
+	Title         string  `json:"title"`
+	OriginalTitle string  `json:"original_title"`
+	Overview      string  `json:"overview"`
+	FirstAirDate  string  `json:"first_air_date"`
+	ReleaseDate   string  `json:"release_date"`
+	PosterPath    string  `json:"poster_path"`
+	GenreIDs      []int   `json:"genre_ids"`
+	Popularity    float64 `json:"popularity"`
+}
+
+func (r searchResult) show(movie bool) catalogue.Show {
+	s := catalogue.Show{ID: r.ID, Movie: movie, Overview: strings.TrimSpace(r.Overview), CoverURL: imageURL(r.PosterPath)}
+	if movie {
+		s.Name, s.OriginalName, s.FirstAirDate = germanName(r.Title, r.OriginalTitle), r.OriginalTitle, r.ReleaseDate
+	} else {
+		s.Name, s.OriginalName, s.FirstAirDate = germanName(r.Name, r.OriginalName), r.OriginalName, r.FirstAirDate
+	}
+	return s
+}
+
+func (c *Client) search(ctx context.Context, path, query string) (searchPage, error) {
+	var page searchPage
+	err := c.get(ctx, path, url.Values{"query": {query}}, &page)
+	return page, err
+}
+
+// details is what TMDB's TV show and movie details have in common, with
+// watch/providers appended.
+type details struct {
+	Name           string    `json:"name"`
+	OriginalName   string    `json:"original_name"`
+	Title          string    `json:"title"`
+	OriginalTitle  string    `json:"original_title"`
+	Overview       string    `json:"overview"`
+	FirstAirDate   string    `json:"first_air_date"`
+	ReleaseDate    string    `json:"release_date"`
+	PosterPath     string    `json:"poster_path"`
+	WatchProviders providers `json:"watch/providers"`
+}
+
+func (d details) show(id int, movie bool) catalogue.Show {
+	r := searchResult{
+		ID: id, Name: d.Name, OriginalName: d.OriginalName, Title: d.Title, OriginalTitle: d.OriginalTitle,
+		Overview: d.Overview, FirstAirDate: d.FirstAirDate, ReleaseDate: d.ReleaseDate, PosterPath: d.PosterPath,
+	}
+	s := r.show(movie)
+	s.Streaming = d.WatchProviders.streaming()
+	return s
+}
+
+// providers is TMDB's watch/providers, which it has from JustWatch.
+type providers struct {
+	Results map[string]struct {
+		Link     string     `json:"link"`
+		Flatrate []provider `json:"flatrate"`
+		Free     []provider `json:"free"`
+		Ads      []provider `json:"ads"`
+	} `json:"results"`
+}
+
+type provider struct {
+	Name string `json:"provider_name"`
+}
+
+// streaming returns the services that stream it in watchRegion with a flat
+// rate, for free or with ads, once each. Rentals and purchases don't count,
+// nor do plans and channels of a service already listed ("Netflix Standard
+// with Ads" next to "Netflix", "Crunchyroll Amazon Channel" next to
+// "Crunchyroll"). TMDB has no link per service, so each links to TMDB's
+// overview of them.
+func (p providers) streaming() []catalogue.StreamingLink {
+	region, ok := p.Results[watchRegion]
+	if !ok {
+		return nil
+	}
+	var names []string
+	for _, pr := range slices.Concat(region.Flatrate, region.Free, region.Ads) {
+		if !slices.Contains(names, pr.Name) {
+			names = append(names, pr.Name)
+		}
+	}
+	var links []catalogue.StreamingLink
+	for _, name := range names {
+		variant := slices.ContainsFunc(names, func(base string) bool { return strings.HasPrefix(name, base+" ") })
+		if !variant {
+			links = append(links, catalogue.StreamingLink{Site: name, URL: region.Link})
+		}
+	}
+	return links
 }
 
 // germanName returns TMDB's German name, or "" when it has none. Without a
@@ -148,24 +293,12 @@ func germanName(name, original string) string {
 	return strings.TrimSpace(name)
 }
 
-// fetchSeasonNumbers returns the numbers of show id's regular seasons, in the
-// order TMDB lists them.
-func (c *Client) fetchSeasonNumbers(ctx context.Context, id int) ([]int, error) {
-	var res struct {
-		Seasons []struct {
-			SeasonNumber int `json:"season_number"`
-		} `json:"seasons"`
+// imageURL returns the URL of TMDB's image at path, or "" when there is none.
+func imageURL(path string) string {
+	if path == "" {
+		return ""
 	}
-	if err := c.get(ctx, showPath(id), nil, &res); err != nil {
-		return nil, err
-	}
-	var numbers []int
-	for _, s := range res.Seasons {
-		if s.SeasonNumber != specialsSeason {
-			numbers = append(numbers, s.SeasonNumber)
-		}
-	}
-	return numbers, nil
+	return imageBaseURL + path
 }
 
 // maxAppendedSeasons is how many seasons TMDB returns in one request through
@@ -174,8 +307,11 @@ const maxAppendedSeasons = 20
 
 // seasonBody is a season as TMDB returns it.
 type seasonBody struct {
-	Overview string `json:"overview"`
-	Episodes []struct {
+	Name       string  `json:"name"`
+	Overview   string  `json:"overview"`
+	AirDate    *string `json:"air_date"`
+	PosterPath string  `json:"poster_path"`
+	Episodes   []struct {
 		EpisodeNumber int     `json:"episode_number"`
 		Name          string  `json:"name"`
 		AirDate       *string `json:"air_date"`
@@ -201,18 +337,23 @@ func (c *Client) fetchSeasons(ctx context.Context, id int, numbers []int) ([]cat
 		if err := json.Unmarshal(res[keys[i]], &season); err != nil {
 			return nil, fmt.Errorf("tmdb: show %d %s: %w", id, keys[i], err)
 		}
-		seasons[i] = catalogue.ShowSeason{
-			Number:   n,
-			Overview: strings.TrimSpace(season.Overview),
-			Episodes: season.episodes(n),
-		}
+		seasons[i] = season.season(n)
 	}
 	return seasons, nil
 }
 
-// episodes returns the season's episodes, as season n.
-func (s seasonBody) episodes(n int) []catalogue.ShowEpisode {
-	eps := make([]catalogue.ShowEpisode, 0, len(s.Episodes))
+// season returns the season as season n.
+func (s seasonBody) season(n int) catalogue.ShowSeason {
+	season := catalogue.ShowSeason{
+		Number:   n,
+		Name:     strings.TrimSpace(s.Name),
+		Overview: strings.TrimSpace(s.Overview),
+		CoverURL: imageURL(s.PosterPath),
+		Episodes: make([]catalogue.ShowEpisode, 0, len(s.Episodes)),
+	}
+	if s.AirDate != nil {
+		season.AirDate = *s.AirDate
+	}
 	for _, e := range s.Episodes {
 		ep := catalogue.ShowEpisode{Season: n, Number: e.EpisodeNumber, Title: realTitle(e.Name)}
 		if e.AirDate != nil {
@@ -221,9 +362,9 @@ func (s seasonBody) episodes(n int) []catalogue.ShowEpisode {
 		if e.Runtime != nil {
 			ep.Runtime = *e.Runtime
 		}
-		eps = append(eps, ep)
+		season.Episodes = append(season.Episodes, ep)
 	}
-	return eps
+	return season
 }
 
 // seasonKey is how append_to_response names season n.
@@ -248,7 +389,8 @@ func showPath(id int) string {
 	return "/tv/" + strconv.Itoa(id)
 }
 
-// get decodes the JSON at path with query q into v.
+// get decodes the JSON at path with query q into v. It returns
+// catalogue.ErrNotFound when TMDB has nothing at path.
 func (c *Client) get(ctx context.Context, path string, q url.Values, v any) error {
 	q = maps.Clone(q)
 	if q == nil {
@@ -268,6 +410,9 @@ func (c *Client) get(ctx context.Context, path string, q url.Values, v any) erro
 		return fmt.Errorf("tmdb: %w", err)
 	}
 	defer res.Body.Close()
+	if res.StatusCode == http.StatusNotFound {
+		return fmt.Errorf("tmdb: GET %s: %w", u, catalogue.ErrNotFound)
+	}
 	if res.StatusCode != http.StatusOK {
 		return fmt.Errorf("tmdb: GET %s: %s", u, res.Status)
 	}

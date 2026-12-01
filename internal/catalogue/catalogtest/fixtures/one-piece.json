@@ -5,6 +5,10 @@
       "id": "12",
       "name": "One Piece",
       "englishName": "One Piece",
+      "altNames": [
+        "ONE PIECE",
+        "ワンピース"
+      ],
       "subtype": "TV",
       "episodeLength": 24,
       "startDate": "1999-10-20",
@@ -6465,6 +6469,10 @@
       "id": "1113",
       "name": "One Piece: Oounabara ni Hirake! Dekkai Dekkai Chichi no Yume!",
       "englishName": "One Piece Special: Open Upon the Great Sea! A Father's Huge",
+      "altNames": [
+        "One Piece Special: Open Upon the Great Sea! A Father's Huge, HUGE Dream!",
+        "ワンピース 大海原にひらけ! でっかいでっカイ父の夢!"
+      ],
       "subtype": "special",
       "episodeCount": 1,
       "episodeLength": 46,
@@ -6476,6 +6484,11 @@
       "id": "1114",
       "name": "One Piece: Mamore! Saigo no Dai Butai",
       "englishName": "One Piece Special: Protect! The Last Great Performance",
+      "altNames": [
+        "ワンピース守れ! 最後の大舞台",
+        "One Piece TV Special 3",
+        "Mamore! Saigo no Oobutai"
+      ],
       "subtype": "special",
       "episodeCount": 1,
       "episodeLength": 45,
@@ -6487,6 +6500,9 @@
       "id": "11292",
       "name": "One Piece: Episode of Sabo - 3 Kyoudai no Kizuna Kiseki no Saikai to Uketsugareru Ishi",
       "englishName": "One Piece - Episode of Sabo: Bond of Three Brothers - A Miraculous Reunion and an Inherited Will",
+      "altNames": [
+        "ワンピース　エピソード オブ サボ　～３兄弟の絆　奇跡の再会と受け継がれる意志～"
+      ],
       "subtype": "special",
       "episodeCount": 1,
       "episodeLength": 106,
@@ -6497,6 +6513,10 @@
     {
       "id": "11351",
       "name": "One Piece Film: Gold",
+      "altNames": [
+        "ONE PIECE FILM GOLD",
+        "One Piece Movie 13"
+      ],
       "subtype": "movie",
       "episodeCount": 1,
       "episodeLength": 120,
@@ -6507,6 +6527,10 @@
     {
       "id": "11551",
       "name": "One Piece: Adventure of Nebulandia",
+      "altNames": [
+        "ワンピース～アドベンチャー オブ ネブランディア～",
+        "One Piece Special"
+      ],
       "subtype": "special",
       "episodeCount": 1,
       "episodeLength": 106,
@@ -6517,6 +6541,12 @@
     {
       "id": "13048",
       "name": "One Piece: Long Ring Long Land-hen",
+      "altNames": [
+        "ワンピース～ロングリングロングランド編～ 一夜限りの特別編集版",
+        "One Piece: Long Ring Long Land Arc - A One Night Abridged Special",
+        "Episode of Foxy",
+        "One Piece: Long Ring Long Land-hen - Ichiya Kagiri no Tokubetsu Henshuu-ban"
+      ],
       "subtype": "special",
       "episodeCount": 1,
       "episodeLength": 75,
@@ -6528,6 +6558,9 @@
       "id": "13623",
       "name": "One Piece: Episode of East Blue - Luffy to 4-nin no Nakama no Daibouken",
       "englishName": "One Piece: Episode of East Blue",
+      "altNames": [
+        "ワンピース エピソードオブ東の海[イーストブルー] ~ルフィと4人の仲間の大冒険~"
+      ],
       "subtype": "special",
       "episodeCount": 1,
       "episodeLength": 106,
@@ -6538,6 +6571,10 @@
     {
       "id": "1819",
       "name": "One Piece: Nenmatsu Tokubetsu Kikaku! Mugiwara no Luffy Oyabun Torimonochou",
+      "altNames": [
+        "ワンピース 年末特別企画！麦わらのルフィ親分捕物帖",
+        "One Piece Special: The Detective Memoirs of Chief Straw Hat Luffy"
+      ],
       "subtype": "special",
       "episodeCount": 1,
       "episodeLength": 42,
@@ -6549,6 +6586,9 @@
       "id": "1906",
       "name": "One Piece Movie 8: Episode of Alabasta - Sabaku no Oujo to Kaizoku-tachi",
       "englishName": "One Piece The Movie: Episode of Alabasta - The Desert Princess and the Pirates",
+      "altNames": [
+        "劇場版ワンピース エピソードオブアラバスタ 砂漠の王女と海賊たち"
+      ],
       "subtype": "movie",
       "episodeCount": 1,
       "episodeLength": 90,
@@ -6560,6 +6600,9 @@
       "id": "2162",
       "name": "One Piece: Jango no Dance Carnival",
       "englishName": "One Piece: Django's Dance Carnival",
+      "altNames": [
+        "ワンピース ジャンゴのダンスカーニバル"
+      ],
       "subtype": "movie",
       "episodeCount": 1,
       "episodeLength": 6,
@@ -6570,6 +6613,11 @@
     {
       "id": "2163",
       "name": "One Piece: Yume no Soccer Ou!",
+      "altNames": [
+        "ワンピース 夢のサッカー王!",
+        "One Piece: Dream Soccer King!",
+        "One Piece: Soccer King of Dreams"
+      ],
       "subtype": "movie",
       "episodeCount": 1,
       "episodeLength": 5,
@@ -6580,6 +6628,10 @@
     {
       "id": "2260",
       "name": "One Piece: Mezase! Kaizoku Yakyuu Ou",
+      "altNames": [
+        "ワンピース めざせ！海賊野球王",
+        "One Piece: Take Aim! The Pirate Baseball King"
+      ],
       "subtype": "movie",
       "episodeCount": 1,
       "episodeLength": 5,
@@ -6590,6 +6642,11 @@
     {
       "id": "2443",
       "name": "One Piece: Straw Hat Theater",
+      "altNames": [
+        "ワンピース 麦わら劇場",
+        "One Piece Strawhat Theater",
+        "One Piece: Mugiwara Theater"
+      ],
       "subtype": "special",
       "episodeCount": 5,
       "episodeLength": 3,
@@ -6600,6 +6657,11 @@
     {
       "id": "3300",
       "name": "One Piece Movie 9: Episode of Chopper Plus - Fuyu ni Saku, Kiseki no Sakura",
+      "altNames": [
+        "ＯＮＥ ＰＩＥＣＥ（ワンピース） エピソードオブチョッパー＋冬に咲く、奇跡の桜",
+        "One Piece: Episode of Chopper Plus - Bloom in the Winter",
+        "Miracle Sakura"
+      ],
       "subtype": "movie",
       "episodeCount": 1,
       "episodeLength": 113,
@@ -6611,6 +6673,11 @@
       "id": "3492",
       "name": "One Piece Film: Strong World",
       "englishName": "One Piece Film: Strong World",
+      "altNames": [
+        "One Piece Film Strong World",
+        "ワンピース　フィルム　ストロングワールド",
+        "One Piece Movie 10"
+      ],
       "subtype": "movie",
       "episodeCount": 1,
       "episodeLength": 115,
@@ -6622,6 +6689,10 @@
       "id": "4014",
       "name": "One Piece: Romance Dawn Story",
       "englishName": "One Piece: Romance Dawn Story",
+      "altNames": [
+        "ワンピース ロマンスドーンストーリー",
+        "One Piece Prototype"
+      ],
       "subtype": "OVA",
       "episodeCount": 1,
       "episodeLength": 33,
@@ -6633,6 +6704,9 @@
       "id": "42061",
       "name": "Gekijouban One Piece: Stampede",
       "englishName": "One Piece: Stampede",
+      "altNames": [
+        "劇場版 ONE PIECE STAMPEDE"
+      ],
       "subtype": "movie",
       "episodeCount": 1,
       "episodeLength": 100,
@@ -6643,6 +6717,10 @@
     {
       "id": "421",
       "name": "One Piece Movie 1",
+      "altNames": [
+        "ONE PIECE",
+        "One Piece: The Movie"
+      ],
       "subtype": "movie",
       "episodeCount": 1,
       "episodeLength": 50,
@@ -6654,6 +6732,11 @@
       "id": "422",
       "name": "One Piece Movie 2: Nejimaki-jima no Daibouken",
       "englishName": "One Piece: Clockwork Island Adventure",
+      "altNames": [
+        "ワンピース ねじまき島の冒険",
+        "One Piece: Nejimakijima no Bouken",
+        "One Piece: Nejimaki Shima no Bouken"
+      ],
       "subtype": "movie",
       "episodeCount": 1,
       "episodeLength": 55,
@@ -6665,6 +6748,10 @@
       "id": "423",
       "name": "One Piece Movie 3: Chinjuu-jima no Chopper Oukoku",
       "englishName": "One Piece: Chopper Kingdom of Strange Animal Island",
+      "altNames": [
+        "ワンピース 珍獣島のチョッパー王国",
+        "One Piece: Chinjou Shima no Chopper Oukoku"
+      ],
       "subtype": "movie",
       "episodeCount": 1,
       "episodeLength": 55,
@@ -6676,6 +6763,9 @@
       "id": "424",
       "name": "One Piece Movie 4: Dead End no Bouken",
       "englishName": "One Piece: Dead End",
+      "altNames": [
+        "ワンピース デッドエンドの冒険"
+      ],
       "subtype": "movie",
       "episodeCount": 1,
       "episodeLength": 95,
@@ -6687,6 +6777,9 @@
       "id": "425",
       "name": "One Piece Movie 5: Norowareta Seiken",
       "englishName": "One Piece: The Curse of the Sacred Sword",
+      "altNames": [
+        "ワンピース呪われた聖剣"
+      ],
       "subtype": "movie",
       "episodeCount": 1,
       "episodeLength": 95,
@@ -6698,6 +6791,9 @@
       "id": "426",
       "name": "One Piece Movie 6: Omatsuri Danshaku to Himitsu no Shima",
       "englishName": "One Piece: Baron Omatsuri and the Secret Island",
+      "altNames": [
+        "ワンピース オマツリ男爵と秘密の島"
+      ],
       "subtype": "movie",
       "episodeCount": 1,
       "episodeLength": 91,
@@ -6708,6 +6804,13 @@
     {
       "id": "427",
       "name": "One Piece Movie 7: Karakuri-jou no Mecha Kyohei",
+      "altNames": [
+        "ワンピース THE MOVIE カラクリ城のメカ巨兵",
+        "One Piece The Movie: Karakurijou no Mecha Kyohei",
+        "One Piece: Karakuri Shiro no Mecha Kyohei",
+        "One Piece: The Giant Mechanical Soldier of Karakuri Castle",
+        "Karakuri Castle's Mecha Giant Soldier"
+      ],
       "subtype": "movie",
       "episodeCount": 1,
       "episodeLength": 94,
@@ -6719,6 +6822,9 @@
       "id": "428",
       "name": "One Piece: Taose! Kaizoku Ganzack",
       "englishName": "One Piece: Defeat the Pirate Ganzack!",
+      "altNames": [
+        "ワンピース 倒せ！海賊ギャンザック"
+      ],
       "subtype": "OVA",
       "episodeCount": 1,
       "episodeLength": 28,
@@ -6729,6 +6835,10 @@
     {
       "id": "43425",
       "name": "A-ra-shi: Reborn",
+      "altNames": [
+        "One Piece Arashi MV",
+        "One Piece x Arashi"
+      ],
       "subtype": "music",
       "episodeCount": 1,
       "episodeLength": 3,
@@ -6750,6 +6860,9 @@
       "id": "45513",
       "name": "One Piece Film: Red",
       "englishName": "One Piece Film: Red",
+      "altNames": [
+        "ONE PIECE FILM RED"
+      ],
       "subtype": "movie",
       "episodeCount": 1,
       "episodeLength": 115,
@@ -6761,6 +6874,10 @@
       "id": "45690",
       "name": "One Piece: Luffy Senpai Ouen Kikaku! Barto no Himitsu no Heya!",
       "englishName": "One Piece Special Episode: Barto's Secret Room",
+      "altNames": [
+        "ルフィ先輩応援企画! バルトの秘密の部屋!",
+        "One Piece Episode 1004.5"
+      ],
       "subtype": "special",
       "episodeCount": 4,
       "episodeLength": 23,
@@ -6772,6 +6889,9 @@
       "id": "45799",
       "name": "Look Plus One Piece Special Movie",
       "englishName": "Look Plus One Piece Special Movie",
+      "altNames": [
+        "ルックプラス ワンピース スペシャルムービー"
+      ],
       "subtype": "ONA",
       "episodeCount": 1,
       "episodeLength": 1,
@@ -6783,6 +6903,9 @@
       "id": "45869",
       "name": "One Piece: 5-fun de Wakaru Kore made no Wano Kuni-hen",
       "englishName": "One Piece: Understanding the Land of Wano So Far in 5 Minutes",
+      "altNames": [
+        "アニメ「ワンピース」〜５分で分かるこれまでのワノ国編〜"
+      ],
       "subtype": "ONA",
       "episodeCount": 2,
       "episodeLength": 5,
@@ -6794,6 +6917,11 @@
       "id": "46215",
       "name": "One Piece: Dai Tettei Kaibou! Kouzuki Oden Densetsu!",
       "englishName": "One Piece: A Comprehensive Anatomy! The Legend of Kozuki Oden!",
+      "altNames": [
+        "大徹底解剖！光月おでん伝説",
+        "One Piece Special",
+        "One Piece Recap"
+      ],
       "subtype": "special",
       "episodeCount": 1,
       "episodeLength": 24,
@@ -6805,6 +6933,10 @@
       "id": "46228",
       "name": "One Piece: Otoshidama Special - Tokubetsu Hou Mugiwara Kaizoku-dan no Himitsu!",
       "englishName": "One Piece New Year Special: Special Report - Secret of the Straw Hat Pirates!",
+      "altNames": [
+        "お年玉スペシャル 特別報 麦わら海賊団の秘密!",
+        "One Piece Recap"
+      ],
       "subtype": "special",
       "episodeCount": 1,
       "episodeLength": 84,
@@ -6816,6 +6948,10 @@
       "id": "46447",
       "name": "One Piece: Densetsu no Log! Akagami no Shanks!",
       "englishName": "One Piece: The Captain's Log of the Legend! Red-Haired Shanks!",
+      "altNames": [
+        "伝説の記録！赤髪のシャンクス！",
+        "One Piece Recap"
+      ],
       "subtype": "special",
       "episodeCount": 1,
       "episodeLength": 24,
@@ -6827,6 +6963,10 @@
       "id": "46584",
       "name": "Tokyo One Piece Tower: Tongari Shima no Dai Hihou",
       "englishName": "The Great Tongari Island Treasure Hunting Adventure",
+      "altNames": [
+        "東京ワンピースタワー トンガリ島の大秘宝",
+        "Treasure Hunting: Tongari Shima no Daibouke"
+      ],
       "subtype": "movie",
       "episodeCount": 1,
       "episodeLength": 10,
@@ -6838,6 +6978,11 @@
       "id": "46629",
       "name": "One Piece: Dai Tettei Kaibou! Gekitou! 5-nin no Shin Sedai",
       "englishName": "One Piece: A Comprehensive Anatomy! Fierce Fight! The Five from the New Generation",
+      "altNames": [
+        "大徹底解剖！激闘！５人の新世代",
+        "One Piece Recap",
+        "One Piece Special"
+      ],
       "subtype": "special",
       "episodeCount": 1,
       "episodeLength": 24,
@@ -6848,6 +6993,9 @@
     {
       "id": "47206",
       "name": "One Piece Water Spectacle",
+      "altNames": [
+        "ワンピース ウォータースペクタクル"
+      ],
       "subtype": "movie",
       "episodeCount": 1,
       "episodeLength": 7,
@@ -6858,6 +7006,9 @@
     {
       "id": "47207",
       "name": "One Piece Water Spectacle 2",
+      "altNames": [
+        "ワンピース ウォータースペクタクル2"
+      ],
       "subtype": "movie",
       "episodeCount": 1,
       "episodeLength": 7,
@@ -6869,6 +7020,11 @@
       "id": "47642",
       "name": "One Piece: Dai Gekisen Tokushuu! Hangeki Doumei vs. Big Mom",
       "englishName": "One Piece: Recapping Fierce Fights! The Countercharge Alliance vs. Big Mom",
+      "altNames": [
+        "大激戦特集！反撃同盟VSビッグ・マム",
+        "One Piece Recap",
+        "One Piece Special"
+      ],
       "subtype": "special",
       "episodeCount": 1,
       "episodeLength": 24,
@@ -6880,6 +7036,11 @@
       "id": "47643",
       "name": "One Piece: Dai Gekisen Tokushuu! Mugiwara no Ichimi vs. Tobi Roppou",
       "englishName": "One Piece: Recapping Fierce Fights! Straw Hats vs. Tobi Roppo",
+      "altNames": [
+        "大激戦特集！麦わらの一味VS飛び六胞",
+        "One Piece Recap",
+        "One Piece Special"
+      ],
       "subtype": "special",
       "episodeCount": 1,
       "episodeLength": 24,
@@ -6891,6 +7052,9 @@
       "id": "47763",
       "name": "Mirai Shima",
       "englishName": "Future Island",
+      "altNames": [
+        "未来島 ~Future Island~"
+      ],
       "subtype": "music",
       "episodeCount": 1,
       "episodeLength": 3,
@@ -6902,6 +7066,9 @@
       "id": "47765",
       "name": "Mirai Shima PV",
       "englishName": "Future Island PV",
+      "altNames": [
+        "未来島 ~Future Island~"
+      ],
       "subtype": "music",
       "episodeCount": 1,
       "episodeLength": 2,
@@ -6912,6 +7079,9 @@
     {
       "id": "47841",
       "name": "One Piece Characters Log",
+      "altNames": [
+        "ワンピース_キャラクターズLog"
+      ],
       "subtype": "special",
       "episodeCount": 9,
       "episodeLength": 24,
@@ -6923,6 +7093,11 @@
       "id": "48291",
       "name": "One Piece: Dai Gekisen Tokushuu! Zoro vs. Ookanban!",
       "englishName": "One Piece: Recapping Fierce Fights! Zoro vs. a Lead Performer!",
+      "altNames": [
+        "大激戦特集！ゾロ VS 大看板！",
+        "One Piece Recap",
+        "One Piece Special"
+      ],
       "subtype": "special",
       "episodeCount": 1,
       "episodeLength": 24,
@@ -6934,6 +7109,11 @@
       "id": "48726",
       "name": "One Piece: Innen no Log! Mugiwara no Ichimi to Cipher Pol",
       "englishName": "One Piece: The Log of the Rivalry! The Straw Hats vs. Cipher Pol",
+      "altNames": [
+        "因縁の記録[ログ]! 麦わらの一味とCP[サイファーポール]",
+        "One Piece Recap",
+        "One Piece Special"
+      ],
       "subtype": "special",
       "episodeCount": 1,
       "episodeLength": 24,
@@ -6945,6 +7125,11 @@
       "id": "48727",
       "name": "One Piece: Dai Tannou Kikaku! \"Shi no Gekai\" Trafalgar Law",
       "englishName": "One Piece: A Project to Fully Enjoy! `Surgeon of Death` Trafalgar Law",
+      "altNames": [
+        "大堪能企画! \"死の外科医\" トラファルガー・ロー",
+        "One Piece Recap",
+        "One Piece Special"
+      ],
       "subtype": "special",
       "episodeCount": 1,
       "episodeLength": 24,
@@ -6955,6 +7140,10 @@
     {
       "id": "48738",
       "name": "One Piece x Kawaisouni: Kono Boushi wo Omae ni Azukeru",
+      "altNames": [
+        "ONE PIECE×可哀想に！～この帽子を お前に預ける～",
+        "One Piece x Poor Girl"
+      ],
       "subtype": "ONA",
       "episodeCount": 1,
       "episodeLength": 1,
@@ -6966,6 +7155,10 @@
       "id": "48887",
       "name": "One Piece: Uchuu tte Omoshiree! Hoshizora Jima-hen",
       "englishName": "One Piece: Departure to the Starry Sky",
+      "altNames": [
+        "ONE PIECE～宇宙っておもしれえ！星空島編～",
+        "One Piece Planetarium"
+      ],
       "subtype": "movie",
       "episodeCount": 1,
       "episodeLength": 30,
@@ -6987,6 +7180,11 @@
       "id": "48969",
       "name": "One Piece: Kizamareru Rekishi! Gekidou no Shinkyuu Yonkou!",
       "englishName": "One Piece: Making History! The Turbulent Old and New Four Emperors!",
+      "altNames": [
+        "刻まれる歴史! 激動の新旧四皇!",
+        "One Piece Recap",
+        "One Piece Special"
+      ],
       "subtype": "special",
       "episodeCount": 1,
       "episodeLength": 24,
@@ -6998,6 +7196,11 @@
       "id": "49133",
       "name": "One Piece: Araburu Henkaku no Log: Anyaku Suru Kakumeigun!",
       "englishName": "One Piece: The Log of the Turbulent Revolution - The Revolutionary Army Maneuvers in Secret!",
+      "altNames": [
+        "荒ぶる変革の記録[ログ] 暗躍する革命軍!",
+        "One Piece Recap",
+        "One Piece Special"
+      ],
       "subtype": "special",
       "episodeCount": 1,
       "episodeLength": 24,
@@ -7009,6 +7212,9 @@
       "id": "49212",
       "name": "One Piece: Dai Tokushuu! Momonosuke no Mei Shougun e no Michi",
       "englishName": "One Piece: A Very Special Feature! Momonosuke's Road to Becoming a Great Shogun",
+      "altNames": [
+        "大特集！モモの助の名将軍への道"
+      ],
       "subtype": "special",
       "episodeCount": 1,
       "episodeLength": 24,
@@ -7020,6 +7226,11 @@
       "id": "49229",
       "name": "One Piece: Yuruganu Seigi! Kaigun no Hokoritakaki Log!",
       "englishName": "One Piece: Unwavering Justice! The Navy's Proud Log!",
+      "altNames": [
+        "揺るがぬ正義! 海軍の誇り高き記録[ログ]!",
+        "One Piece Recap",
+        "One Piece Special"
+      ],
       "subtype": "special",
       "episodeCount": 1,
       "episodeLength": 24,
@@ -7042,6 +7253,9 @@
       "id": "49281",
       "name": "One Piece: Gyojin Tou-hen",
       "englishName": "One Piece Log: Fish-Man Island Saga",
+      "altNames": [
+        "SPECIAL EDITED VERSION『ONE PIECE』魚人島編"
+      ],
       "subtype": "TV",
       "episodeCount": 21,
       "episodeLength": 24,
@@ -7052,6 +7266,9 @@
     {
       "id": "49504",
       "name": "Luffy, Law",
+      "altNames": [
+        "ルフィ、ロー"
+      ],
       "subtype": "movie",
       "episodeCount": 1,
       "episodeLength": 5,
@@ -7063,6 +7280,9 @@
       "id": "49600",
       "name": "LOS ANGELES LAKERS x ONE PIECE",
       "englishName": "LOS ANGELES LAKERS x ONE PIECE",
+      "altNames": [
+        "LOS ANGELES LAKERS x ONE PIECE Collab Anime"
+      ],
       "subtype": "special",
       "episodeCount": 1,
       "startDate": "2025-02-28",
@@ -7072,6 +7292,9 @@
     {
       "id": "49712",
       "name": "Koisuru ONE PIECE",
+      "altNames": [
+        "恋するワンピース"
+      ],
       "subtype": "ONA",
       "episodeCount": 5,
       "startDate": "2025-04-01",
@@ -7081,6 +7304,9 @@
     {
       "id": "49878",
       "name": "One Piece Egghead Arc Recap",
+      "altNames": [
+        "特別編集版『ONE PIECE』エッグヘッド編"
+      ],
       "subtype": "special",
       "episodeCount": 1,
       "episodeLength": 80,
@@ -7092,6 +7318,9 @@
       "id": "49911",
       "name": "One Piece: Dr. Chopper no Bouken Karte - Chichi to Musume no Ballad",
       "englishName": "One Piece: Dr. Chopper's Adventure Checkup - The Ballad of a Father and Daughter",
+      "altNames": [
+        "Dr.チョッパーの冒険カルテ ~父と娘の譚詩曲[バラード]~"
+      ],
       "subtype": "special",
       "episodeCount": 1,
       "episodeLength": 24,
@@ -7103,6 +7332,9 @@
       "id": "50022",
       "name": "One Piece: Dr. Chopper no Bouken Karte - Shinyuu-tachi no Crossroad",
       "englishName": "One Piece: Dr. Chopper's Adventure Checkup - Good Friends at a Crossroad",
+      "altNames": [
+        "Dr.チョッパーの冒険カルテ ~親友達の人生航路[クロスロード]~"
+      ],
       "subtype": "special",
       "episodeCount": 1,
       "episodeLength": 24,
@@ -7124,6 +7356,9 @@
       "id": "50130",
       "name": "One Piece: Dr. Chopper no Bouken Karte - Hokoritakaki Gigant Dream",
       "englishName": "One Piece: Dr. Chopper's Adventure Checkup - The Proud Dream of the Giants",
+      "altNames": [
+        "Dr.チョッパーの冒険カルテ ~誇り高き巨人の夢[ギガントドリーム]~"
+      ],
       "subtype": "special",
       "episodeCount": 1,
       "episodeLength": 24,
@@ -7135,6 +7370,9 @@
       "id": "50262",
       "name": "One Piece: Dr. Chopper no Bouken Karte - Uragirimono-tachi no Masquerade",
       "englishName": "One Piece: Dr. Chopper's Adventure Checkup - Traitors Masquerade",
+      "altNames": [
+        "Dr.チョッパーの冒険カルテ ~裏切り者達の仮面武闘会[マスカレード]~"
+      ],
       "subtype": "special",
       "episodeCount": 1,
       "episodeLength": 24,
@@ -7146,6 +7384,9 @@
       "id": "50372",
       "name": "One Piece: Dr. Chopper no Bouken Karte - Tensai ga Nokoshita \"Last Records\"",
       "englishName": "One Piece: Dr. Chopper's Adventure Checkup - The Last Records That a Genius Left Behind",
+      "altNames": [
+        "Dr.チョッパーの冒険カルテ ~天才が遺した\"最後の世界配信[ラストレコーズ]\"~"
+      ],
       "subtype": "special",
       "episodeCount": 1,
       "episodeLength": 24,
@@ -7175,6 +7416,9 @@
       "id": "50656",
       "name": "LEGO ONE PIECE",
       "englishName": "LEGO ONE PIECE",
+      "altNames": [
+        "Captain Usopp the Brave \u0026 the Straw Hat"
+      ],
       "subtype": "ONA",
       "episodeCount": 2,
       "episodeLength": 32,
@@ -7194,6 +7438,9 @@
     {
       "id": "50720",
       "name": "Star Wars x One Piece",
+      "altNames": [
+        "スター・ウォーズ x One Piece"
+      ],
       "subtype": "special",
       "episodeCount": 1,
       "episodeLength": 1,
@@ -7204,6 +7451,9 @@
     {
       "id": "50721",
       "name": "UHA Mikakutou x One Piece",
+      "altNames": [
+        "UHA味覚糖 x One Piece"
+      ],
       "subtype": "special",
       "episodeCount": 7,
       "startDate": "2012-01-01",
@@ -7214,6 +7464,9 @@
       "id": "50722",
       "name": "Tenshi to Akuma",
       "englishName": "Angel \u0026 Devil",
+      "altNames": [
+        "天使と悪魔"
+      ],
       "subtype": "music",
       "episodeCount": 1,
       "episodeLength": 3,
@@ -7245,6 +7498,10 @@
       "id": "51182",
       "name": "Fortnite Treasure Hunters",
       "englishName": "Fortnite Treasure Hunters",
+      "altNames": [
+        "Fortnite トレジャーハンターズ",
+        "One Piece x Fortnite"
+      ],
       "subtype": "OVA",
       "episodeCount": 1,
       "episodeLength": 2,
@@ -7256,6 +7513,10 @@
       "id": "5225",
       "name": "One Piece Recap",
       "englishName": "One Piece Recap",
+      "altNames": [
+        "ワンピース",
+        "One Piece Recap OVA"
+      ],
       "subtype": "OVA",
       "episodeCount": 1,
       "episodeLength": 29,
@@ -7266,6 +7527,9 @@
     {
       "id": "5469",
       "name": "One Piece Film: Strong World Episode 0",
+      "altNames": [
+        "ワンピース　フィルム　ストロングワールド　エピソードゼロ"
+      ],
       "subtype": "OVA",
       "episodeCount": 1,
       "episodeLength": 18,
@@ -7276,6 +7540,11 @@
     {
       "id": "5987",
       "name": "One Piece 3D: Mugiwara Chase",
+      "altNames": [
+        "ONE PIECE 3D 麦わらチェイス",
+        "One Piece 3D: Strawhat Chase",
+        "One Piece Movie 11"
+      ],
       "subtype": "movie",
       "episodeCount": 1,
       "episodeLength": 30,
@@ -7286,6 +7555,9 @@
     {
       "id": "6641",
       "name": "One Piece 3D: Gekisou! Trap Coaster",
+      "altNames": [
+        "ONE PIECE 3D 激走! トラップコースター"
+      ],
       "subtype": "movie",
       "episodeCount": 1,
       "episodeLength": 12,
@@ -7297,6 +7569,11 @@
       "id": "6827",
       "name": "One Piece Film: Z",
       "englishName": "One Piece Film: Z",
+      "altNames": [
+        "One Piece Film Z",
+        "ワンピース　フィルム　﻿Ｚ",
+        "One Piece Movie 12"
+      ],
       "subtype": "movie",
       "episodeCount": 1,
       "episodeLength": 107,
@@ -7308,6 +7585,11 @@
       "id": "7240",
       "name": "One Piece: Episode of Nami - Koukaishi no Namida to Nakama no Kizuna",
       "englishName": "One Piece: Episode of Nami - Tears of a Navigator and the Bonds of Friends",
+      "altNames": [
+        "ワンピースエピソード・オブ・ナミ～航海士の涙と仲間の絆～",
+        "One Piece Special",
+        "Episode of Nami: Tears of a Navigator and the Bonds of Friends"
+      ],
       "subtype": "special",
       "episodeCount": 1,
       "episodeLength": 106,
@@ -7318,6 +7600,10 @@
     {
       "id": "7390",
       "name": "One Piece: Episode of Luffy - Hand Island no Bouken",
+      "altNames": [
+        "ワンピース エピソードオブルフィ 〜ハンドアイランドの冒険〜",
+        "One Piece: Episode of Luffy - Hand Island Adventure"
+      ],
       "subtype": "special",
       "episodeCount": 1,
       "episodeLength": 102,
@@ -7328,6 +7614,9 @@
     {
       "id": "7402",
       "name": "One Piece: Romance Dawn",
+      "altNames": [
+        "ワンピース ロマンスドーン"
+      ],
       "subtype": "OVA",
       "episodeCount": 1,
       "episodeLength": 30,
@@ -7338,6 +7627,10 @@
     {
       "id": "7434",
       "name": "One Piece: Glorious Island",
+      "altNames": [
+        "ワンピース 『GLORIOUS ISLAND』",
+        "One Piece Special: Glorious Island"
+      ],
       "subtype": "special",
       "episodeCount": 2,
       "episodeLength": 5,
@@ -7348,6 +7641,11 @@
     {
       "id": "7894",
       "name": "One Piece: Episode of Merry - Mou Hitori no Nakama no Monogatari",
+      "altNames": [
+        "ワンピース エピソード・オブ・メリー ～もうひとりの仲間の物語～",
+        "One Piece Special",
+        "One Piece: Episode of Merry - The Tale of One More Friend"
+      ],
       "subtype": "special",
       "episodeCount": 1,
       "episodeLength": 106,
@@ -7359,6 +7657,10 @@
       "id": "8718",
       "name": "One Piece 3D2Y: Ace no shi wo Koete! Luffy Nakama Tono Chikai",
       "englishName": "One Piece 3D2Y: Overcome Ace’s Death! Luffy’s Vow to his Friends",
+      "altNames": [
+        "ワンピース〝3D2Y〟 エースの死を越えて！　ルフィ仲間との誓い",
+        "One Piece Special 15th Anniversary"
+      ],
       "subtype": "special",
       "episodeCount": 1,
       "episodeLength": 107,
@@ -7369,6 +7671,10 @@
     {
       "id": "979",
       "name": "One Piece: Umi no Heso no Daibouken-hen",
+      "altNames": [
+        "ワンピース ルフィ落下!秘境・海のヘソの大冒険",
+        "One Piece Special: Adventure in the Ocean's Navel"
+      ],
       "subtype": "special",
       "episodeCount": 1,
       "episodeLength": 49,

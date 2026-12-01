@@ -3,11 +3,16 @@
   "show": {
     "id": 209867,
     "name": "Frieren - Nach dem Ende der Reise",
+    "originalName": "葬送のフリーレン",
+    "coverUrl": "https://image.tmdb.org/t/p/w500/k1YVj5fGW1oKjZ19oy0PcphKXlj.jpg",
     "overview": "Nach einer zehnjährigen Odyssee gelingt es der Elfenmagierin Frieren zusammen mit Himmels Heldengruppe, den Dämonenkönig zu stürzen und dem Land Frieden zu schenken. Als Elfe mit langer Lebensdauer, streift sie weiter durch die Lande, doch als sie nach 50 Jahren ihren ehemaligen Kameraden einen Besuch abstattet, sind ihre Gesichter von tiefen Furchen gezeichnet. Kurz später wird Frieren Zeugin von Himmels Ableben, was für sie Schmerz und tiefes Bedauern mit sich bringt – Bedauern darüber, nicht genug Zeit mit ihnen verbracht zu haben. Mit dieser Reue im Herzen begibt sie sich auf eine Reise, um verschiedenste Menschen kennenzulernen und mit ihnen neue Abenteuer zu teilen.",
     "firstAirDate": "2023-09-29",
     "seasons": [
       {
         "number": 1,
+        "name": "Staffel 1",
+        "airDate": "2023-09-29",
+        "coverUrl": "https://image.tmdb.org/t/p/w500/xgcpzPczYVSckEWVaz11b71rC0z.jpg",
         "overview": "Nach dem Sieg über den Dämonenkönig bricht die langlebige Elfenmagierin Frieren Jahrzehnte später erneut zu einer Reise auf, um menschliche Gefühle besser zu verstehen und Abschied von alten Weggefährten zu nehmen. Auf ihrem Weg gen Norden wird sie von der jungen Magierin und Schülerin Fern und dem jungen, talentierten Krieger Stark begleitet, während sie gemeinsam neue Abenteuer erleben und tiefere Bande knüpfen.",
         "episodes": [
           {
@@ -277,6 +282,20 @@
             "runtime": 23
           }
         ]
+      }
+    ],
+    "streaming": [
+      {
+        "site": "Netflix",
+        "url": "https://www.themoviedb.org/tv/209867-zang-song-nofuriren/watch?locale=DE"
+      },
+      {
+        "site": "Crunchyroll",
+        "url": "https://www.themoviedb.org/tv/209867-zang-song-nofuriren/watch?locale=DE"
+      },
+      {
+        "site": "Joyn",
+        "url": "https://www.themoviedb.org/tv/209867-zang-song-nofuriren/watch?locale=DE"
       }
     ]
   }

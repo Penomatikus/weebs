@@ -25,20 +25,25 @@ type PrimaryCatalogue interface {
 
 // SecondaryCatalogue is the App's port to the secondary Catalogue (TMDB),
 // which names Titles and Episodes in German, summarises them in German, gives
-// runtimes and fills gaps in the primary's Episodes. The production adapter is tmdb.Client; tests use catalogtest.TMDB.
+// runtimes, fills gaps in the primary's Episodes, and holds the animated
+// shows and movies the primary doesn't list. The production adapter is tmdb.Client; tests use catalogtest.TMDB.
 type SecondaryCatalogue interface {
 	// FindShow returns the TV show named like name whose first episode aired
-	// within a day of firstAired, without seasons, or catalogue.ErrNotFound.
+	// within a day of firstAired, without seasons or streaming, or
+	// catalogue.ErrNotFound.
 	FindShow(ctx context.Context, name, firstAired string) (catalogue.Show, error)
 	// FindMovie returns the movie named like name released within a day of
-	// released, without its runtime, or catalogue.ErrNotFound.
+	// released, without runtime or streaming, or catalogue.ErrNotFound.
 	FindMovie(ctx context.Context, name, released string) (catalogue.Show, error)
-	// FetchSeasons returns the regular seasons of TV show id with their
-	// episodes, ordered by number.
-	FetchSeasons(ctx context.Context, id int) ([]catalogue.ShowSeason, error)
-	// FetchRuntime returns how long movie id runs, in minutes; 0 when
-	// unknown.
-	FetchRuntime(ctx context.Context, id int) (int, error)
+	// SearchAnimation returns the animated TV shows and movies matching
+	// query, best match first, without seasons, runtime or streaming.
+	SearchAnimation(ctx context.Context, query string) ([]catalogue.Show, error)
+	// FetchShow returns TV show id with its regular seasons and their
+	// episodes and where it streams, or catalogue.ErrNotFound.
+	FetchShow(ctx context.Context, id int) (catalogue.Show, error)
+	// FetchMovie returns movie id with its runtime and where it streams, or
+	// catalogue.ErrNotFound.
+	FetchMovie(ctx context.Context, id int) (catalogue.Show, error)
 }
 
 // ErrNoTitle means the Catalogue has no Title for the id asked for: it

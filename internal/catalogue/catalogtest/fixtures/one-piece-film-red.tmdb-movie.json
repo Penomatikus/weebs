@@ -2,9 +2,26 @@
   "recorded": "2026-12-01",
   "show": {
     "id": 900667,
+    "movie": true,
     "name": "One Piece: Red",
+    "originalName": "ONE PIECE FILM RED",
+    "coverUrl": "https://image.tmdb.org/t/p/w500/zSJ2JHyXCgOKRLAUBOoMEPzK9EC.jpg",
     "overview": "Eine allmächtige Stimme. Mit feuerroten Locken: Auf der Musikinsel Elegia gibt Prinzessin Uta, die beliebteste Gesangs-Diva der Welt, ihr erstes Live-Konzert! Die Strohhutbande, andere Piraten, die Marine und jede Menge Publikum wollen Utas „überirdische“ Stimme erleben. Sie erscheint jedoch in einem ganz anderen Licht, als Ruffy die schockierende Tatsache enthüllt, dass sie die Tochter des Piraten-Kaisers Rothaar-Shanks ist! Was genau ist diese „neue Ära, in der alle glücklich sind“, von der Uta singt? Wird ihre Stimme ewiges Glück oder endlose Gefangenschaft hervorbringen?",
     "firstAirDate": "2022-08-06",
-    "runtime": 115
+    "runtime": 115,
+    "streaming": [
+      {
+        "site": "Netflix",
+        "url": "https://www.themoviedb.org/movie/900667-one-piece-film-red/watch?locale=DE"
+      },
+      {
+        "site": "Crunchyroll",
+        "url": "https://www.themoviedb.org/movie/900667-one-piece-film-red/watch?locale=DE"
+      },
+      {
+        "site": "RTL+",
+        "url": "https://www.themoviedb.org/movie/900667-one-piece-film-red/watch?locale=DE"
+      }
+    ]
   }
 }

@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"slices"
 	"strings"
 
 	"github.com/Penomatikus/weebs/internal/catalogue"
@@ -21,6 +22,10 @@ var ErrDown = errors.New("catalogtest: catalogue is down")
 type Kitsu struct {
 	// Down makes every call fail with ErrDown, as if Kitsu were unreachable.
 	Down bool
+	// FuzzyHits are entries Search returns after its matches for every
+	// query, as Kitsu's fuzzy search returns unrelated entries. They should
+	// be movies or specials, which need no chain.
+	FuzzyHits []catalogue.Entry
 
 	graphs [][]catalogue.Entry
 }
@@ -55,7 +60,7 @@ func (k *Kitsu) Search(_ context.Context, query string) ([]catalogue.Entry, erro
 			}
 		}
 	}
-	return hits, nil
+	return append(hits, k.FuzzyHits...), nil
 }
 
 // Popular returns the entry each Kitsu fixture was recorded for, in fixture
@@ -219,8 +224,8 @@ func readShows(suffix string) []catalogue.Show {
 }
 
 // FindShow returns the recorded TV show that first aired within a day of
-// firstAired, without seasons. Unlike TMDB it ignores name: the recorded
-// shows' dates are distinct.
+// firstAired, as TMDB's search lists it: without seasons or streaming.
+// Unlike TMDB it ignores name: the recorded shows' dates are distinct.
 func (t *TMDB) FindShow(_ context.Context, name, firstAired string) (catalogue.Show, error) {
 	if t.Down {
 		return catalogue.Show{}, ErrDown
@@ -229,12 +234,12 @@ func (t *TMDB) FindShow(_ context.Context, name, firstAired string) (catalogue.S
 	if !ok {
 		return catalogue.Show{}, fmt.Errorf("catalogtest: no show %q first aired %s: %w", name, firstAired, catalogue.ErrNotFound)
 	}
-	show.Seasons = nil
-	return show, nil
+	return searchHit(show), nil
 }
 
 // FindMovie returns the recorded movie released within a day of released,
-// without its runtime. Like FindShow it ignores name.
+// as TMDB's search lists it: without runtime or streaming. Like FindShow it
+// ignores name.
 func (t *TMDB) FindMovie(_ context.Context, name, released string) (catalogue.Show, error) {
 	if t.Down {
 		return catalogue.Show{}, ErrDown
@@ -243,39 +248,64 @@ func (t *TMDB) FindMovie(_ context.Context, name, released string) (catalogue.Sh
 	if !ok {
 		return catalogue.Show{}, fmt.Errorf("catalogtest: no movie %q released %s: %w", name, released, catalogue.ErrNotFound)
 	}
-	movie.Runtime = 0
-	return movie, nil
+	return searchHit(movie), nil
 }
 
-// FetchSeasons returns the recorded seasons of TV show id.
-func (t *TMDB) FetchSeasons(_ context.Context, id int) ([]catalogue.ShowSeason, error) {
+// SearchAnimation returns every recorded show and movie whose German or
+// original name contains query, ignoring case, shows first, as TMDB's search
+// lists them. All recordings are animated.
+func (t *TMDB) SearchAnimation(_ context.Context, query string) ([]catalogue.Show, error) {
 	if t.Down {
 		return nil, ErrDown
+	}
+	query = strings.ToLower(query)
+	var hits []catalogue.Show
+	for _, s := range slices.Concat(t.shows, t.movies) {
+		if strings.Contains(strings.ToLower(s.Name), query) || strings.Contains(strings.ToLower(s.OriginalName), query) {
+			hits = append(hits, searchHit(s))
+		}
+	}
+	return hits, nil
+}
+
+// FetchShow returns the recorded TV show id.
+func (t *TMDB) FetchShow(_ context.Context, id int) (catalogue.Show, error) {
+	if t.Down {
+		return catalogue.Show{}, ErrDown
 	}
 	for _, s := range t.shows {
 		if s.ID == id {
 			seasons := make([]catalogue.ShowSeason, len(s.Seasons))
 			for i, season := range s.Seasons {
-				season.Episodes = append([]catalogue.ShowEpisode(nil), season.Episodes...)
+				season.Episodes = slices.Clone(season.Episodes)
 				seasons[i] = season
 			}
-			return seasons, nil
+			s.Seasons = seasons
+			s.Streaming = slices.Clone(s.Streaming)
+			return s, nil
 		}
 	}
-	return nil, fmt.Errorf("catalogtest: show %d: %w", id, catalogue.ErrNotFound)
+	return catalogue.Show{}, fmt.Errorf("catalogtest: show %d: %w", id, catalogue.ErrNotFound)
 }
 
-// FetchRuntime returns the recorded runtime of movie id.
-func (t *TMDB) FetchRuntime(_ context.Context, id int) (int, error) {
+// FetchMovie returns the recorded movie id.
+func (t *TMDB) FetchMovie(_ context.Context, id int) (catalogue.Show, error) {
 	if t.Down {
-		return 0, ErrDown
+		return catalogue.Show{}, ErrDown
 	}
 	for _, m := range t.movies {
 		if m.ID == id {
-			return m.Runtime, nil
+			m.Streaming = slices.Clone(m.Streaming)
+			return m, nil
 		}
 	}
-	return 0, fmt.Errorf("catalogtest: movie %d: %w", id, catalogue.ErrNotFound)
+	return catalogue.Show{}, fmt.Errorf("catalogtest: movie %d: %w", id, catalogue.ErrNotFound)
+}
+
+// searchHit is s as TMDB's search lists it.
+func searchHit(s catalogue.Show) catalogue.Show {
+	s.Seasons, s.Runtime, s.Streaming = nil, 0, nil
+	return s
 }
 
 // airedOn returns the show among shows that first aired within a day of date.

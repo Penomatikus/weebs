@@ -41,13 +41,20 @@
 	{:else}
 		<div class="streaming">
 			<span class="label">Ansehen auf</span>
-			{#each links as l (l.url)}
+			{#each links as l (`${l.site} ${l.url}`)}
 				<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- external site -->
 				<a class="site" href={l.url} target="_blank" rel="noreferrer">
 					{l.site}
 					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
 				</a>
 			{/each}
+			{#if title.streamingByJustWatch}
+				<span class="credit">
+					Daten von
+					<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- external site -->
+					<a href="https://www.justwatch.com/de" target="_blank" rel="noreferrer">JustWatch</a>
+				</span>
+			{/if}
 		</div>
 	{/if}
 {/snippet}
@@ -279,6 +286,15 @@
 		transition:
 			border-color 0.15s,
 			color 0.15s;
+	}
+	.credit {
+		margin-left: 0.25rem;
+		color: var(--muted);
+		font-size: 0.75rem;
+	}
+	.credit a {
+		color: inherit;
+		text-decoration: underline;
 	}
 	.nostream {
 		margin: 0;
