@@ -153,7 +153,7 @@ func TestTitleFromAnySeason(t *testing.T) {
 	if got.Name != "Frieren - Nach dem Ende der Reise" || got.OriginalName != "Sousou no Frieren" {
 		t.Errorf("Title is named %q (original %q), want TMDB's German name", got.Name, got.OriginalName)
 	}
-	want := app.Episode{Number: 1, Title: "Lasst uns aufbrechen", AirDate: "2026-01-16"}
+	want := app.Episode{Number: 1, Title: "Lasst uns aufbrechen", AirDate: "2026-01-16", Runtime: 23}
 	if ep := got.Seasons[1].Episodes[0]; ep != want {
 		t.Errorf("Season 2 E1 = %+v, want %+v", ep, want)
 	}

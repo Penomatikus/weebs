@@ -37,17 +37,20 @@
         {
           "number": 1,
           "title": "Ilse's Notebook: Memoirs of a Recon Corps Member",
-          "airDate": "2013-12-09"
+          "airDate": "2013-12-09",
+          "length": 23
         },
         {
           "number": 2,
           "title": "The Sudden Visitor: The Torturous Curse of Youth",
-          "airDate": "2014-04-09"
+          "airDate": "2014-04-09",
+          "length": 23
         },
         {
           "number": 3,
           "title": "Distress",
-          "airDate": "2014-08-08"
+          "airDate": "2014-08-08",
+          "length": 23
         }
       ],
       "streaming": [

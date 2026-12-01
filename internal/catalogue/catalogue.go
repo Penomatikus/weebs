@@ -107,6 +107,8 @@ type Episode struct {
 	// AirDate is when the episode first aired, as YYYY-MM-DD; empty when
 	// unknown.
 	AirDate string `json:"airDate,omitempty"`
+	// Length is how long the episode runs, in minutes; 0 when unknown.
+	Length int `json:"length,omitempty"`
 }
 
 // Placeholder reports whether Kitsu lists the episode without knowing

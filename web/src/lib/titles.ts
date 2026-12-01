@@ -27,6 +27,8 @@ export interface Episode {
 	number: number;
 	title?: string;
 	airDate?: string;
+	/** How long it runs, in minutes. */
+	runtime?: number;
 }
 
 /** One run of a Title's Episodes. */

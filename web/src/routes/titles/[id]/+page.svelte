@@ -23,7 +23,7 @@
 		return parts.join(' · ');
 	}
 
-	/** "Erschienen am 16.10.2020 · 1 Std. 57 Min." for a Movie. */
+	/** "Erschienen am 16.10.2020 · 1h 57min" for a Movie. */
 	function movieMeta(): string {
 		return [releaseLabel(title.startDate, today), durationLabel(title.runtime)]
 			.filter(Boolean)
@@ -155,6 +155,7 @@
 										<li>
 											<span class="epnum">{ep.number}</span>
 											<span class="eptitle" class:untitled={!ep.title}>{episodeLabel(ep)}</span>
+											<span class="runtime">{durationLabel(ep.runtime)}</span>
 											<span class="airdate">{formatDate(ep.airDate)}</span>
 										</li>
 									{/each}
@@ -347,8 +348,16 @@
 		gap: 0.6rem 1rem;
 		align-items: start;
 	}
+	.season-head > .thumb {
+		grid-row: 1 / span 2;
+	}
+	.season-info {
+		grid-column: 2;
+		grid-row: 1;
+	}
 	.season-more {
 		grid-column: 2;
+		grid-row: 2;
 		display: grid;
 		gap: 0.6rem;
 		min-width: 0;
@@ -446,7 +455,7 @@
 	}
 	.episodes li {
 		display: grid;
-		grid-template-columns: 2.5rem 1fr auto;
+		grid-template-columns: 2.5rem 1fr auto 5.5rem;
 		align-items: center;
 		gap: 0.75rem;
 		padding: 0.5rem 0.5rem;
@@ -467,10 +476,14 @@
 	.untitled {
 		color: var(--muted);
 	}
-	.airdate {
+	.airdate,
+	.runtime {
 		color: var(--muted);
 		font-size: 0.85rem;
 		font-variant-numeric: tabular-nums;
+	}
+	.airdate {
+		text-align: right;
 	}
 	.related {
 		list-style: none;
@@ -524,6 +537,9 @@
 		}
 	}
 	@media (max-width: 40rem) {
+		.season-head > .thumb {
+			grid-row: 1;
+		}
 		.season-more {
 			grid-column: 1 / -1;
 		}
@@ -540,11 +556,21 @@
 		.cover {
 			width: 8rem;
 		}
+		/* Title on the first line; date and runtime beneath it. */
 		.episodes li {
-			grid-template-columns: 2rem 1fr;
+			grid-template-columns: 2rem 1fr auto;
+		}
+		.eptitle {
+			grid-column: 2 / -1;
 		}
 		.airdate {
 			grid-column: 2;
+			text-align: left;
+			margin-top: -0.4rem;
+		}
+		.runtime {
+			grid-column: 3;
+			grid-row: 2;
 			margin-top: -0.4rem;
 		}
 	}

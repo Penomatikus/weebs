@@ -119,7 +119,7 @@ func TestBuildEpisodes(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	want := titlebuilder.Episode{Number: 1, Title: "That's How Love Starts, Ya Know!", AirDate: "2024-10-04"}
+	want := titlebuilder.Episode{Number: 1, Title: "That's How Love Starts, Ya Know!", AirDate: "2024-10-04", Runtime: 23}
 	if got := dandadan.Seasons[0].Episodes[0]; got != want {
 		t.Errorf("Dandadan E1 = %+v, want %+v", got, want)
 	}

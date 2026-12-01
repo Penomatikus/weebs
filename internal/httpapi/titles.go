@@ -52,6 +52,7 @@ type episodeResponse struct {
 	Number  int    `json:"number"`
 	Title   string `json:"title,omitempty"`
 	AirDate string `json:"airDate,omitempty"`
+	Runtime int    `json:"runtime,omitempty"`
 }
 
 type streamingResponse struct {
@@ -168,7 +169,7 @@ func newSeasonResponse(s app.Season) seasonResponse {
 }
 
 func newEpisodeResponse(e app.Episode) episodeResponse {
-	return episodeResponse{Number: e.Number, Title: e.Title, AirDate: e.AirDate}
+	return episodeResponse{Number: e.Number, Title: e.Title, AirDate: e.AirDate, Runtime: e.Runtime}
 }
 
 func newStreamingResponse(l catalogue.StreamingLink) streamingResponse {

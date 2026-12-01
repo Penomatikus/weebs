@@ -33,62 +33,74 @@
         {
           "number": 1,
           "title": "That's How Love Starts, Ya Know!",
-          "airDate": "2024-10-04"
+          "airDate": "2024-10-04",
+          "length": 23
         },
         {
           "number": 2,
           "title": "That's a Space Alien, Ain't It?!",
-          "airDate": "2024-10-10"
+          "airDate": "2024-10-10",
+          "length": 23
         },
         {
           "number": 3,
           "title": "It's a Granny vs. Granny Clash!",
-          "airDate": "2024-10-17"
+          "airDate": "2024-10-17",
+          "length": 23
         },
         {
           "number": 4,
           "title": "Kicking Turbo Granny's Ass",
-          "airDate": "2024-10-24"
+          "airDate": "2024-10-24",
+          "length": 23
         },
         {
           "number": 5,
           "title": "Like, Where Are Your Balls?!",
-          "airDate": "2024-10-31"
+          "airDate": "2024-10-31",
+          "length": 23
         },
         {
           "number": 6,
           "title": "A Dangerous Woman Appears",
-          "airDate": "2024-11-07"
+          "airDate": "2024-11-07",
+          "length": 23
         },
         {
           "number": 7,
           "title": "To a Kinder World",
-          "airDate": "2024-11-14"
+          "airDate": "2024-11-14",
+          "length": 23
         },
         {
           "number": 8,
           "title": "I've Got This Funny Feeling",
-          "airDate": "2024-11-21"
+          "airDate": "2024-11-21",
+          "length": 23
         },
         {
           "number": 9,
           "title": "Merge! Serpo Dover Demon Nessie!",
-          "airDate": "2024-11-28"
+          "airDate": "2024-11-28",
+          "length": 23
         },
         {
           "number": 10,
           "title": "Have You Ever Seen a Cattle Mutilation?",
-          "airDate": "2024-12-05"
+          "airDate": "2024-12-05",
+          "length": 23
         },
         {
           "number": 11,
           "title": "First Love",
-          "airDate": "2024-12-12"
+          "airDate": "2024-12-12",
+          "length": 23
         },
         {
           "number": 12,
           "title": "Let's Go to the Cursed House",
-          "airDate": "2024-12-19"
+          "airDate": "2024-12-19",
+          "length": 23
         }
       ],
       "streaming": [
@@ -135,62 +147,74 @@
         {
           "number": 1,
           "title": "Like, This Is the Legend of the Giant Snake",
-          "airDate": "2025-07-03"
+          "airDate": "2025-07-03",
+          "length": 24
         },
         {
           "number": 2,
           "title": "The Evil Eye",
-          "airDate": "2025-07-10"
+          "airDate": "2025-07-10",
+          "length": 24
         },
         {
           "number": 3,
           "title": "You Won't Get Away with This",
-          "airDate": "2025-07-17"
+          "airDate": "2025-07-17",
+          "length": 24
         },
         {
           "number": 4,
           "title": "That's, Like, Way Deadly",
-          "airDate": "2025-07-24"
+          "airDate": "2025-07-24",
+          "length": 24
         },
         {
           "number": 5,
           "title": "We Can All Stay There Together!",
-          "airDate": "2025-07-31"
+          "airDate": "2025-07-31",
+          "length": 24
         },
         {
           "number": 6,
           "title": "We Became a Family",
-          "airDate": "2025-08-07"
+          "airDate": "2025-08-07",
+          "length": 24
         },
         {
           "number": 7,
           "title": "Feeling Kinda Gloomy",
-          "airDate": "2025-08-14"
+          "airDate": "2025-08-14",
+          "length": 24
         },
         {
           "number": 8,
           "title": "You Can Do It, Okarun!",
-          "airDate": "2025-08-21"
+          "airDate": "2025-08-21",
+          "length": 24
         },
         {
           "number": 9,
           "title": "I Want to Rebuild the House",
-          "airDate": "2025-08-28"
+          "airDate": "2025-08-28",
+          "length": 24
         },
         {
           "number": 10,
           "title": "The Secret Art of Being Attractive",
-          "airDate": "2025-09-04"
+          "airDate": "2025-09-04",
+          "length": 24
         },
         {
           "number": 11,
           "title": "Hey, it's a Kaiju",
-          "airDate": "2025-09-11"
+          "airDate": "2025-09-11",
+          "length": 24
         },
         {
           "number": 12,
           "title": "Clash! Space Kaiju vs. Giant Robot!",
-          "airDate": "2025-09-18"
+          "airDate": "2025-09-18",
+          "length": 24
         }
       ],
       "streaming": [

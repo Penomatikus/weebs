@@ -22,7 +22,7 @@ func TestBuildFromShow(t *testing.T) {
 	if s.Name != "Staffel 1" || s.StartDate != "2026-11-03" || len(s.Episodes) != 6 || s.CoverURL == "" {
 		t.Errorf("Season = %q from %s, %d Episodes, cover %q", s.Name, s.StartDate, len(s.Episodes), s.CoverURL)
 	}
-	if ep := s.Episodes[0]; ep.Number != 1 || ep.Title != "Bis dahin ... bin ich Bass Reeves" {
+	if ep := s.Episodes[0]; ep.Number != 1 || ep.Title != "Bis dahin ... bin ich Bass Reeves" || ep.Runtime != 41 {
 		t.Errorf("E1 = %+v", ep)
 	}
 	// TMDB has no summary for the season, so the only Season gets the show's.

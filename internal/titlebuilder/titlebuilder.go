@@ -97,6 +97,9 @@ type Episode struct {
 	// AirDate is when the Episode first aired, as YYYY-MM-DD; empty when
 	// unknown.
 	AirDate string
+	// Runtime is how long the Episode runs, in minutes: the secondary
+	// Catalogue's, else Kitsu's. It is 0 when unknown.
+	Runtime int
 }
 
 // RelatedTitle points at a Movie, special or OVA connected to a Title. It is
@@ -448,9 +451,10 @@ func medianRuntime(block []catalogue.ShowEpisode) int {
 // episodesOf numbers an entry's Episodes 1..N, where N is the larger of its
 // episode count and the last Episode Kitsu has a title or air date for.
 // Placeholders past N are left out. Episode n is titled from tmdb[n-1] (in
-// German) when it has a title, else from Kitsu (usually English), and takes
-// the air date Kitsu lacks from it; when Kitsu doesn't know the episode
-// count, N also covers all of tmdb, for long runners Kitsu lags behind on.
+// German) when it has a title, else from Kitsu (usually English); it takes
+// its runtime from tmdb[n-1] too, else Kitsu's length, and only the air date
+// Kitsu lacks. When Kitsu doesn't know the episode count, N also covers all
+// of tmdb, for long runners Kitsu lags behind on.
 func episodesOf(e *catalogue.Entry, tmdb []catalogue.ShowEpisode) []Episode {
 	known := map[int]catalogue.Episode{}
 	last := e.EpisodeCount
@@ -470,10 +474,11 @@ func episodesOf(e *catalogue.Entry, tmdb []catalogue.ShowEpisode) []Episode {
 	episodes := make([]Episode, last)
 	for i := range episodes {
 		n := i + 1
-		ep := Episode{Number: n, Title: known[n].Title, AirDate: known[n].AirDate}
+		ep := Episode{Number: n, Title: known[n].Title, AirDate: known[n].AirDate, Runtime: known[n].Length}
 		if i < len(tmdb) {
 			ep.Title = cmp.Or(tmdb[i].Title, ep.Title)
 			ep.AirDate = cmp.Or(ep.AirDate, tmdb[i].AirDate)
+			ep.Runtime = cmp.Or(tmdb[i].Runtime, ep.Runtime)
 		}
 		episodes[i] = ep
 	}

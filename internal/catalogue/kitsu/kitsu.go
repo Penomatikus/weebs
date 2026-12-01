@@ -381,7 +381,7 @@ func (c *Client) fetchEpisodes(ctx context.Context, id string) ([]catalogue.Epis
 	q := url.Values{
 		"page[limit]":      {pageLimit},
 		"sort":             {"number"},
-		"fields[episodes]": {"number,canonicalTitle,airdate"},
+		"fields[episodes]": {"number,canonicalTitle,airdate,length"},
 	}
 	var eps []catalogue.Episode
 	err := c.eachPage(ctx, c.animeURL(id, "episodes", q), func(p page) error {
@@ -390,6 +390,7 @@ func (c *Client) fetchEpisodes(ctx context.Context, id string) ([]catalogue.Epis
 				Number         *int    `json:"number"`
 				CanonicalTitle *string `json:"canonicalTitle"`
 				Airdate        *string `json:"airdate"`
+				Length         *int    `json:"length"`
 			}
 			if err := json.Unmarshal(r.Attributes, &a); err != nil {
 				return err
@@ -403,6 +404,9 @@ func (c *Client) fetchEpisodes(ctx context.Context, id string) ([]catalogue.Epis
 			}
 			if a.Airdate != nil {
 				ep.AirDate = *a.Airdate
+			}
+			if a.Length != nil {
+				ep.Length = *a.Length
 			}
 			eps = append(eps, ep)
 		}

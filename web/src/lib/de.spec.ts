@@ -65,13 +65,15 @@ describe('releaseLabel', () => {
 });
 
 describe('durationLabel', () => {
-	it('shows short runtimes in minutes', () => {
-		expect(durationLabel(24)).toBe('24 Min.');
+	it('shows runtimes under an hour in minutes', () => {
+		expect(durationLabel(24)).toBe('24min');
+		expect(durationLabel(59)).toBe('59min');
 	});
 
-	it('shows long runtimes in hours and minutes', () => {
-		expect(durationLabel(117)).toBe('1 Std. 57 Min.');
-		expect(durationLabel(120)).toBe('2 Std.');
+	it('shows longer runtimes in hours and minutes', () => {
+		expect(durationLabel(60)).toBe('1h');
+		expect(durationLabel(85)).toBe('1h 25min');
+		expect(durationLabel(117)).toBe('1h 57min');
 	});
 
 	it('is empty when unknown', () => {

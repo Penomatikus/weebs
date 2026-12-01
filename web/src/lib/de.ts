@@ -61,7 +61,7 @@ export function releaseLabel(date: string | undefined, today: string): string {
 	return `${date > today ? 'Erscheint' : 'Erschienen'} am ${formatDate(date)}`;
 }
 
-/** A runtime in minutes as "24 Min.", "1 Std. 57 Min." or "2 Std."; '' when unknown. */
+/** A runtime in minutes as "24min", "1h 25min" or "2h"; '' when unknown. */
 export function durationLabel(minutes?: number): string {
 	if (!minutes || minutes <= 0) {
 		return '';
@@ -69,7 +69,7 @@ export function durationLabel(minutes?: number): string {
 	const hours = Math.floor(minutes / 60);
 	const rest = minutes % 60;
 	if (hours === 0) {
-		return `${rest} Min.`;
+		return `${rest}min`;
 	}
-	return rest === 0 ? `${hours} Std.` : `${hours} Std. ${rest} Min.`;
+	return rest === 0 ? `${hours}h` : `${hours}h ${rest}min`;
 }

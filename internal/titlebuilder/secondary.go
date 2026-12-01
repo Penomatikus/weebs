@@ -55,7 +55,7 @@ func seasonFromShow(titleID string, s catalogue.ShowSeason, show *catalogue.Show
 		season.Summary = cmp.Or(season.Summary, show.Overview)
 	}
 	for i, ep := range s.Episodes {
-		season.Episodes = append(season.Episodes, Episode{Number: i + 1, Title: ep.Title, AirDate: ep.AirDate})
+		season.Episodes = append(season.Episodes, Episode{Number: i + 1, Title: ep.Title, AirDate: ep.AirDate, Runtime: ep.Runtime})
 	}
 	return season
 }
