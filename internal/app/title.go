@@ -27,7 +27,8 @@ type RelatedTitle = titlebuilder.RelatedTitle
 // from the primary Catalogue, named, summarised and with Episode titles in
 // German, with runtimes, with gaps filled from the secondary one, and with
 // the logos of the streaming services it has. Any Season's id gives the same
-// Title. Nothing is stored.
+// Title. Nothing is stored. A Title in an Entry is weebs' stored copy
+// instead (see titleForEntry), found by the Title's own id.
 //
 // A Title the primary Catalogue doesn't list, found by Search with an id from
 // the secondary Catalogue, is built from the secondary Catalogue alone.
@@ -37,6 +38,11 @@ type RelatedTitle = titlebuilder.RelatedTitle
 // for a Title only it lists). When only the secondary Catalogue fails, a
 // Title is built from the primary alone.
 func (a *App) Title(ctx context.Context, id string) (Title, error) {
+	if a.db != nil {
+		if t, ok, err := a.storedTitle(ctx, id); err != nil || ok {
+			return t, err
+		}
+	}
 	t, err := a.title(ctx, id)
 	if err != nil {
 		return Title{}, err
