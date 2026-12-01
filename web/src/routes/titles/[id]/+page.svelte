@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
+	import AddToEntries from '#lib/AddToEntries.svelte';
 	import Summary from '#lib/Summary.svelte';
 	import { durationLabel, episodesLabel, formatDate, releaseLabel, seasonsLabel } from '#lib/de.ts';
 	import {
@@ -129,6 +130,8 @@
 			</div>
 		</div>
 	</header>
+
+	<AddToEntries {title} groups={data.groups} entries={data.entries} />
 
 	{#if title.movie}
 		<section>

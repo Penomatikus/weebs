@@ -16,6 +16,16 @@
 
 	/** The home page has its own large search field. */
 	let onHome = $derived(page.url.pathname === resolve('/'));
+	/** Which part of weebs the page belongs to, for the navigation. */
+	let section = $derived(
+		page.url.pathname.startsWith(resolve('/groups'))
+			? 'groups'
+			: page.url.pathname === resolve('/entries')
+				? 'entries'
+				: page.url.pathname.startsWith(resolve('/entries'))
+					? ''
+					: 'search'
+	);
 
 	async function leave() {
 		await signOut();
@@ -27,6 +37,29 @@
 <svelte:head>
 	<link rel="icon" href={favicon} />
 </svelte:head>
+
+{#snippet navLinks()}
+	<a href={resolve('/')} class:active={section === 'search'}>
+		<svg viewBox="0 0 24 24" aria-hidden="true">
+			<circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" />
+		</svg>
+		<span>Suche</span>
+	</a>
+	<a href={resolve('/groups')} class:active={section === 'groups'}>
+		<svg viewBox="0 0 24 24" aria-hidden="true">
+			<circle cx="9" cy="8" r="3.5" /><path d="M2.5 20a6.5 6.5 0 0 1 13 0" />
+			<circle cx="17" cy="9" r="2.5" /><path d="M16 14.2a5 5 0 0 1 5.5 5.8" />
+		</svg>
+		<span>Gruppen</span>
+	</a>
+	<a href={resolve('/entries')} class:active={section === 'entries'}>
+		<svg viewBox="0 0 24 24" aria-hidden="true">
+			<path d="M9 6h11M9 12h11M9 18h11" /><circle cx="4.5" cy="6" r="1" />
+			<circle cx="4.5" cy="12" r="1" /><circle cx="4.5" cy="18" r="1" />
+		</svg>
+		<span>Meine Liste</span>
+	</a>
+{/snippet}
 
 {#if navigating.to}
 	<div class="progress" role="status"><span class="sr-only">Lädt …</span></div>
@@ -46,6 +79,7 @@
 					<input type="search" name="q" placeholder="Suchen …" aria-label="Suche" />
 				</form>
 			{/if}
+			<nav class="nav" aria-label="Hauptnavigation">{@render navLinks()}</nav>
 			<div class="user">
 				<span class="avatar" aria-hidden="true">
 					{data.user.username.slice(0, 1).toUpperCase()}
@@ -55,6 +89,8 @@
 			</div>
 		</div>
 	</header>
+	<!-- Outside the header, whose blur would pin a fixed bar to it rather than the screen. -->
+	<nav class="tabbar" aria-label="Hauptnavigation">{@render navLinks()}</nav>
 {/if}
 
 <main>
@@ -160,6 +196,49 @@
 		border-color: var(--accent);
 		background: var(--surface);
 	}
+	.nav {
+		display: flex;
+		gap: 0.25rem;
+	}
+	.nav a {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+		min-height: 2.5rem;
+		padding: 0 0.8rem;
+		border-radius: 999px;
+		color: var(--muted);
+		font-size: 0.9rem;
+		font-weight: 600;
+		transition:
+			background 0.15s,
+			color 0.15s;
+	}
+	.nav a.active {
+		background: var(--accent-soft);
+		color: var(--accent);
+	}
+	@media (hover: hover) {
+		.nav a:hover {
+			color: var(--fg);
+		}
+	}
+	.nav svg {
+		width: 1.1rem;
+		height: 1.1rem;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 2;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+	/* The search page's link is the logo on wide screens. */
+	.nav a:first-child {
+		display: none;
+	}
+	.tabbar {
+		display: none;
+	}
 	.user {
 		display: flex;
 		align-items: center;
@@ -232,6 +311,48 @@
 		margin: 0;
 	}
 	@media (max-width: 40rem) {
+		/* On phones the navigation is a tab bar at the bottom. */
+		.nav {
+			display: none;
+		}
+		.tabbar {
+			position: fixed;
+			inset: auto 0 0;
+			z-index: 60;
+			display: grid;
+			grid-template-columns: repeat(3, 1fr);
+			padding: 0.35rem 0.5rem calc(0.35rem + env(safe-area-inset-bottom));
+			background: var(--header-bg);
+			backdrop-filter: saturate(180%) blur(16px);
+			-webkit-backdrop-filter: saturate(180%) blur(16px);
+			border-top: 1px solid var(--line);
+		}
+		.tabbar a {
+			display: grid;
+			justify-items: center;
+			gap: 0.15rem;
+			min-height: 3rem;
+			padding: 0.3rem 0;
+			border-radius: var(--radius-sm);
+			color: var(--muted);
+			font-size: 0.7rem;
+			font-weight: 600;
+		}
+		.tabbar a.active {
+			color: var(--accent);
+		}
+		.tabbar svg {
+			width: 1.35rem;
+			height: 1.35rem;
+			fill: none;
+			stroke: currentColor;
+			stroke-width: 2;
+			stroke-linecap: round;
+			stroke-linejoin: round;
+		}
+		footer {
+			padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+		}
 		.name {
 			display: none;
 		}

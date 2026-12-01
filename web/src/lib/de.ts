@@ -35,9 +35,46 @@ export function episodesLabel(n: number): string {
 	return n === 1 ? '1 Folge' : `${n} Folgen`;
 }
 
+/** German names of the Statuses. */
+const statusLabels: Record<string, string> = {
+	planning: 'Geplant',
+	watching: 'Am Schauen',
+	completed: 'Abgeschlossen',
+	paused: 'Pausiert',
+	dropped: 'Abgebrochen'
+};
+
+/** "Geplant", "Am Schauen", … for a Status. */
+export function statusLabel(status: string): string {
+	return statusLabels[status] ?? status;
+}
+
+/** German texts for the errors the API answers in English. */
+const apiMessages: Record<string, string> = {
+	'no such group': 'Diese Gruppe gibt es nicht, oder du bist kein Mitglied.',
+	'no such entry': 'Diesen Eintrag gibt es nicht, oder du darfst ihn nicht sehen.',
+	'nothing selected': 'Wähle aus, was hinzugefügt werden soll.',
+	'entry is not in planning': 'Das geht nur, solange der Eintrag geplant ist.',
+	"entry's last season":
+		'Die letzte Staffel kann nicht entfernt werden. Lösche stattdessen den Eintrag.',
+	'a group name has 1 to 40 characters': 'Ein Gruppenname hat 1 bis 40 Zeichen.',
+	'invalid invite link': 'Dieser Einladungslink ist ungültig, schon benutzt oder abgelaufen.',
+	'already a member': 'Du bist schon Mitglied dieser Gruppe.',
+	'invite link is not for a group':
+		'Dieser Link ist nur zum Registrieren, und du hast schon ein Konto.',
+	'invalid username': 'Ein Benutzername hat 3 bis 20 Zeichen: Buchstaben, Ziffern, _ und -.',
+	'invalid email address': 'Das sieht nicht nach einer E-Mail-Adresse aus.',
+	'password too short': 'Ein Passwort hat mindestens 10 Zeichen.',
+	'username is taken': 'Diesen Benutzernamen gibt es schon.',
+	'email address already has an account': 'Für diese E-Mail-Adresse gibt es schon ein Konto.'
+};
+
 /** A message for the User about a failed API call. */
 export function errorMessage(err: unknown): string {
 	if (err instanceof ApiError) {
+		if (err.message in apiMessages) {
+			return apiMessages[err.message];
+		}
 		switch (err.status) {
 			case 401:
 				return 'Bitte melde dich an.';
