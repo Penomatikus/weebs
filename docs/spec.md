@@ -25,6 +25,14 @@ weebs is a non-commercial hobby project for a small group of friends: no ads, no
   - **Change email**: current email, then the new email twice. weebs sends a confirmation link to the new address; the email is only changed when that link is clicked. The link works once, for 60 minutes, and stops working when another change is requested or the new address has been taken in the meantime. Until then the User signs in with the old address. Once the change is confirmed, every other device is signed out and the old address gets a notice that the email was changed. These emails are always sent, whether or not the User has opted in to email notifications.
 - Adding a Favourite stores the Title in weebs' copy of the Catalogue, like adding it to an Entry, so Profiles still show it when the Catalogue is down; it is refreshed weekly but never triggers notifications.
 
+## Groups and Invite Links
+
+- Any User can create a Group and is its first Member. A Group's name has 1 to 40 characters; any Member can rename it, as there is no owner (see [ADR-0002](adr/0002-groups-have-no-owner.md)).
+- The Groups page lists the User's Groups with their number of Members; a Group's page shows its Members, its Entries by Status, and lets any Member create an Invite Link or leave. Leaving asks first, and warns the last Member that the Group will be deleted with its Entries.
+- Any Member creates Invite Links to their Group; any User creates sign-up links that join no Group (on the Groups page). A link is shown once, with a copy button, and works once, for a week.
+- Opening a link shows who invites to which Group. Signed out, it offers the sign-up form or signing in first, which comes back to the link; signed in, a "Beitreten" button. A signed-in User opening a sign-up link is told they already have an account; one who is already a Member is told so, and the link stays unused.
+- Pages need signing in, except signing in and Invite Links; after signing in the User returns to the page they asked for.
+
 ## Language
 
 - weebs is in German: every page, button and message. Users are addressed informally (du).
@@ -56,6 +64,16 @@ weebs is a non-commercial hobby project for a small group of friends: no ads, no
   - individual Related Titles. There is no "all movies" option.
 - Choosing Seasons of a Title that already has an Entry adds them to that Entry rather than creating a new one (e.g. adding *Dandadan* Season 2 first and Season 1 later gives one *Dandadan* Entry).
 - "All" and "All seasons" are one-off selections, not subscriptions: Seasons that appear later are not added automatically.
+- On the Title page this is the "Hinzufügen" box: the User picks Meine Liste or one of their Groups, then "Alle Staffeln", "Alles, mit verwandten Titeln", or ticks Seasons (a Movie: "Den Film") and Related Titles. It also shows where the Title already is, linking to those Entries.
+- Adding stores weebs' copy of each Title added. From then on its Title page and Entries show that copy (see [ADR-0001](adr/0001-server-side-copy-of-catalogue.md)); until Refresh exists, a copy doesn't change.
+
+## Entries
+
+- "Meine Liste" lists the User's Personal Entries by Status; a Group's page lists its Group Entries the same way. Statuses read Geplant, Am Schauen, Abgeschlossen, Pausiert, Abgebrochen. A new Entry is Geplant.
+- An Entry's page shows its Title, Status, settings and the Seasons it covers. Members change their Group's Entries and Users their own Personal Entries; Group-mates who may see a Personal Entry see it read-only.
+- Settings: a Group Entry's Hidden Scores, on by default and switchable only while Geplant (never on for a Movie, whose Scores are never hidden); a Personal Entry's Private, which hides it from the User's Groups.
+- Any Season but the last can be taken out; to drop the last one, delete the Entry. Once ticking and scoring exist, only Seasons nobody has ticked or scored can be taken out.
+- A Group Entry can be deleted only while Geplant, after that only Abgebrochen; a Personal Entry can be deleted at any time.
 
 ## Building Titles from the Catalogue
 
