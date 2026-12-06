@@ -7,6 +7,7 @@ import {
 	formatDate,
 	kindLabel,
 	releaseLabel,
+	statusLabel,
 	seasonsLabel
 } from './de';
 
@@ -90,5 +91,20 @@ describe('kindLabel', () => {
 
 	it('says Serie when the Season count is unknown', () => {
 		expect(kindLabel(false, 0)).toBe('Serie');
+	});
+});
+
+describe('statusLabel', () => {
+	it('names the Statuses in German', () => {
+		expect(statusLabel('planning')).toBe('Geplant');
+		expect(statusLabel('dropped')).toBe('Abgebrochen');
+	});
+});
+
+describe('errorMessage for the API', () => {
+	it('translates known API errors', () => {
+		expect(errorMessage(new ApiError(409, 'entry is not in planning'))).toBe(
+			'Das geht nur, solange der Eintrag geplant ist.'
+		);
 	});
 });

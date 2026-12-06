@@ -30,6 +30,9 @@ func New(a *app.App, frontend fs.FS) http.Handler {
 	})
 	routeSessions(mux, a)
 	routeTitles(mux, a)
+	routeGroups(mux, a)
+	routeInvites(mux, a)
+	routeEntries(mux, a)
 	mux.HandleFunc("/api/", func(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusNotFound, "not found")
 	})

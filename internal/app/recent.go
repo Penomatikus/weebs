@@ -11,7 +11,7 @@ import (
 
 // maxRecentTitles is how many recently opened Titles weebs remembers per
 // User.
-const maxRecentTitles = 5
+const maxRecentTitles = 6
 
 // RecentTitle is a Title a User opened recently, as it was then.
 type RecentTitle struct {

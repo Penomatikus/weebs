@@ -1,3 +1,4 @@
+import { resolve } from '$app/paths';
 import { api, ApiError } from '#lib/api.ts';
 
 /** A User as the API shows them. */
@@ -31,4 +32,14 @@ export function signIn(login: string, password: string, f: typeof fetch = fetch)
 /** Signs this device out. */
 export async function signOut(f: typeof fetch = fetch): Promise<void> {
 	await api<null>('/session', { method: 'DELETE' }, f);
+}
+
+/**
+ * Where to go after signing in: `next` when it is a path inside weebs (never
+ * another site), else the start page.
+ */
+export function afterSignIn(next: string | null): string {
+	return next && next.startsWith('/') && !next.startsWith('//') && !next.startsWith('/\\')
+		? next
+		: resolve('/');
 }

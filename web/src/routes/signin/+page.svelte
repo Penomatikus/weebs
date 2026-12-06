@@ -1,10 +1,10 @@
 <script lang="ts">
 	import Logo from '#lib/Logo.svelte';
 	import { goto } from '$app/navigation';
-	import { resolve } from '$app/paths';
+	import { page } from '$app/state';
 	import { ApiError } from '#lib/api.ts';
 	import { errorMessage } from '#lib/de.ts';
-	import { signIn } from '#lib/session.ts';
+	import { afterSignIn, signIn } from '#lib/session.ts';
 
 	let login = $state('');
 	let password = $state('');
@@ -17,7 +17,9 @@
 		error = '';
 		try {
 			await signIn(login, password);
-			await goto(resolve('/'));
+			// afterSignIn only allows paths inside weebs.
+			// eslint-disable-next-line svelte/no-navigation-without-resolve
+			await goto(afterSignIn(page.url.searchParams.get('next')), { invalidateAll: true });
 		} catch (err) {
 			error =
 				err instanceof ApiError && err.status === 401

@@ -64,11 +64,24 @@ func (a *App) CreateUser(ctx context.Context, username, email, password string) 
 	if err != nil {
 		return User{}, fmt.Errorf("hash password: %w", err)
 	}
+	return insertUser(ctx, a.db, username, email, hash, a.clock.Now())
+}
+
+// querier runs SQL: the pool, or a transaction.
+type querier interface {
+	QueryRow(ctx context.Context, sql string, args ...any) pgx.Row
+}
+
+// insertUser stores a new User with the given password hash.
+//
+// It returns ErrUsernameTaken or ErrEmailTaken when another User has the
+// same Username or email address.
+func insertUser(ctx context.Context, q querier, username, email string, hash []byte, now time.Time) (User, error) {
 	u := User{Username: username}
-	err = a.db.QueryRow(ctx,
+	err := q.QueryRow(ctx,
 		`INSERT INTO users (username, email, password_hash, created_at)
 		 VALUES ($1, $2, $3, $4) RETURNING id`,
-		username, email, hash, a.clock.Now(),
+		username, email, hash, now,
 	).Scan(&u.ID)
 	if err != nil {
 		return User{}, takenError(err)

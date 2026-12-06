@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
+	import AddToEntries from '#lib/AddToEntries.svelte';
 	import Summary from '#lib/Summary.svelte';
 	import { durationLabel, episodesLabel, formatDate, releaseLabel, seasonsLabel } from '#lib/de.ts';
 	import {
@@ -126,6 +127,9 @@
 						{#if year(title.startDate)}<span class="chip">seit {year(title.startDate)}</span>{/if}
 					{/if}
 				</div>
+				<div class="add">
+					<AddToEntries {title} groups={data.groups} entries={data.entries} />
+				</div>
 			</div>
 		</div>
 	</header>
@@ -245,45 +249,58 @@
 </article>
 
 <style>
+	/* A poster header without a card: the blurred cover art behind it fades
+	   into the page on every side, the cover stands at full size, and beside
+	   it the name, chips and Hinzufügen button. */
 	.hero {
 		position: relative;
 		overflow: hidden;
-		margin-bottom: 2.5rem;
-		border-radius: var(--radius-lg);
-		background: var(--surface);
-		border: 1px solid var(--line);
-		box-shadow: var(--shadow);
+		/* Pulled out to the page's edges; the space beneath belongs to the
+		   header so the cover's and button's shadows aren't cut off. */
+		margin: -1.5rem -1.25rem 0;
 		isolation: isolate;
 	}
 	.backdrop {
 		position: absolute;
-		inset: -40px;
-		z-index: -1;
+		inset: -60px -40px 0;
+		z-index: -2;
 		background-size: cover;
 		background-position: center;
 		filter: blur(40px) saturate(1.4);
-		opacity: 0.45;
+		opacity: 0.6;
 	}
-	.backdrop::after {
+	/* Fades the backdrop into the page. Its own layer, so the blur and the
+	   backdrop's opacity leave the page colour at the edges solid. */
+	.hero::after {
 		content: '';
 		position: absolute;
 		inset: 0;
-		background: linear-gradient(90deg, var(--surface) 15%, transparent 120%);
-		opacity: 0.85;
+		z-index: -1;
+		pointer-events: none;
+		background:
+			linear-gradient(90deg, var(--bg), transparent 15%, transparent 85%, var(--bg)),
+			linear-gradient(
+				180deg,
+				transparent 0%,
+				color-mix(in srgb, var(--bg) 55%, transparent) 40%,
+				var(--bg) 92%
+			);
 	}
 	.hero-body {
 		display: flex;
-		gap: 2rem;
+		gap: 2.5rem;
 		align-items: flex-end;
-		padding: 2rem;
+		padding: 2.5rem 1.25rem 3rem;
 	}
 	.cover {
 		flex: none;
-		width: 12rem;
+		width: 16rem;
 		aspect-ratio: 2 / 3;
 		object-fit: cover;
 		border-radius: var(--radius);
-		box-shadow: var(--shadow-lg);
+		box-shadow:
+			var(--shadow-lg),
+			0 0 0 1px rgb(255 255 255 / 0.08);
 	}
 	.nocover {
 		display: grid;
@@ -295,6 +312,7 @@
 	}
 	.info {
 		display: grid;
+		justify-items: start;
 		gap: 0.75rem;
 		min-width: 0;
 	}
@@ -302,11 +320,22 @@
 		margin: 0;
 		font-size: clamp(1.8rem, 4.5vw, 2.9rem);
 		font-weight: 800;
+		line-height: 1.1;
+		letter-spacing: -0.02em;
+		text-wrap: balance;
 	}
 	.original {
-		margin: -0.4rem 0 0;
+		margin: -0.3rem 0 0;
 		color: var(--muted);
 		font-size: 1.05rem;
+		text-wrap: balance;
+	}
+	.add {
+		margin-top: 0.5rem;
+	}
+	.add > :global(.btn) {
+		min-width: 14rem;
+		min-height: 3rem;
 	}
 	.chips {
 		display: flex;
@@ -430,15 +459,17 @@
 		gap: 0.6rem;
 		min-width: 0;
 	}
+	/* About as tall as the card's text: the name, dates, summary and links
+	   beside it. On phones as large as the cover at the top of the page. */
 	.thumb {
 		flex: none;
-		width: 4.5rem;
+		width: 10rem;
 		aspect-ratio: 2 / 3;
 		object-fit: cover;
 		border-radius: var(--radius-sm);
 	}
 	.thumb.nocover {
-		font-size: 1.5rem;
+		font-size: 3rem;
 	}
 	.season-info {
 		display: grid;
@@ -641,6 +672,10 @@
 	@media (max-width: 40rem) {
 		.season-head > .thumb {
 			grid-row: 1;
+			width: 8rem;
+		}
+		.thumb.nocover {
+			font-size: 2.5rem;
 		}
 		.season-more {
 			grid-column: 1 / -1;
@@ -649,14 +684,48 @@
 		.episodes {
 			max-height: none;
 		}
+		/* The poster header stacked and centred: cover on top (narrower only
+		   where the screen is), the name and chips beneath, and Hinzufügen
+		   across the width, within reach of a thumb. */
+		.hero::after {
+			background: linear-gradient(
+				180deg,
+				transparent 0%,
+				color-mix(in srgb, var(--bg) 55%, transparent) 40%,
+				var(--bg) 80%
+			);
+		}
 		.hero-body {
 			flex-direction: column;
-			align-items: flex-start;
+			align-items: center;
 			gap: 1.25rem;
-			padding: 1.25rem;
+			padding: 2rem 1.25rem 2.5rem;
+			text-align: center;
 		}
 		.cover {
-			width: 8rem;
+			width: min(16rem, 100%);
+		}
+		.info {
+			justify-items: center;
+			gap: 0.5rem;
+		}
+		h1 {
+			font-size: 1.65rem;
+			line-height: 1.15;
+		}
+		.original {
+			margin-top: -0.15rem;
+			font-size: 0.95rem;
+		}
+		.chips {
+			justify-content: center;
+		}
+		.add {
+			justify-self: stretch;
+			margin-top: 0.75rem;
+		}
+		.add > :global(.btn) {
+			width: 100%;
 		}
 		/* Title on the first line; part, runtime and date beneath it. */
 		.ephead {
