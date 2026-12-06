@@ -66,6 +66,15 @@ type EntrySummary struct {
 	HiddenScores bool
 }
 
+// TitleEntry is an Entry as a Title's page shows it: where the Title already
+// is, and which of its Seasons that Entry covers.
+type TitleEntry struct {
+	EntrySummary
+	// SeasonIDs are the ids of the Seasons the Entry covers, in the Title's
+	// order; none for a Movie.
+	SeasonIDs []string
+}
+
 // Entry is an Entry with its Title, as its page shows it.
 type Entry struct {
 	EntrySummary
@@ -258,11 +267,56 @@ func (a *App) Entries(ctx context.Context, u User, groupID int64) ([]EntrySummar
 	return a.entrySummaries(ctx, `e.group_id = $1`, groupID)
 }
 
-// TitleEntries returns the Entries that u's Groups and u have for Title
-// titleID: where it already is.
-func (a *App) TitleEntries(ctx context.Context, u User, titleID string) ([]EntrySummary, error) {
-	return a.entrySummaries(ctx, `e.title_id = $1 AND (e.user_id = $2 OR e.group_id IN (
-		SELECT group_id FROM memberships WHERE user_id = $2 AND left_at IS NULL))`, titleID, u.ID)
+// TitleEntries returns the Entries that u's Groups and u have for any of
+// titleIDs, such as a Title and its Related Titles: where they already are,
+// with the Seasons each Entry covers.
+func (a *App) TitleEntries(ctx context.Context, u User, titleIDs ...string) ([]TitleEntry, error) {
+	summaries, err := a.entrySummaries(ctx, `e.title_id = ANY($1) AND (e.user_id = $2 OR e.group_id IN (
+		SELECT group_id FROM memberships WHERE user_id = $2 AND left_at IS NULL))`, titleIDs, u.ID)
+	if err != nil {
+		return nil, err
+	}
+	ids := make([]int64, len(summaries))
+	for i, e := range summaries {
+		ids[i] = e.ID
+	}
+	seasons, err := a.seasonsOfEntries(ctx, ids)
+	if err != nil {
+		return nil, err
+	}
+	entries := make([]TitleEntry, len(summaries))
+	for i, e := range summaries {
+		entries[i] = TitleEntry{EntrySummary: e, SeasonIDs: seasons[e.ID]}
+	}
+	return entries, nil
+}
+
+// seasonsOfEntries returns the ids of the Seasons each of Entries ids covers,
+// in their Titles' order, by Entry id.
+func (a *App) seasonsOfEntries(ctx context.Context, ids []int64) (map[int64][]string, error) {
+	rows, err := a.db.Query(ctx, `
+		SELECT s.entry_id, s.season_id
+		FROM entry_seasons s JOIN entries e ON e.id = s.entry_id JOIN titles t ON t.id = e.title_id
+		LEFT JOIN LATERAL (
+			SELECT x.ord FROM jsonb_array_elements(t.data->'Seasons') WITH ORDINALITY AS x(season, ord)
+			WHERE x.season->>'ID' = s.season_id
+		) o ON true
+		WHERE s.entry_id = ANY($1)
+		ORDER BY s.entry_id, o.ord`, ids)
+	if err != nil {
+		return nil, fmt.Errorf("seasons of entries: %w", err)
+	}
+	seasons := map[int64][]string{}
+	var id int64
+	var season string
+	_, err = pgx.ForEachRow(rows, []any{&id, &season}, func() error {
+		seasons[id] = append(seasons[id], season)
+		return nil
+	})
+	if err != nil {
+		return nil, fmt.Errorf("seasons of entries: %w", err)
+	}
+	return seasons, nil
 }
 
 // Entry returns Entry id with its Title. u may see their own Personal

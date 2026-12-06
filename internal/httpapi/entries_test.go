@@ -96,3 +96,29 @@ func TestEntryEndpointsNeedSignIn(t *testing.T) {
 	b.expect("GET", "/api/entries/1", "", http.StatusUnauthorized, `{"error":"not signed in"}`)
 	b.expect("GET", "/api/titles/46474/entries", "", http.StatusUnauthorized, `{"error":"not signed in"}`)
 }
+
+func TestTitleEntriesIncludeRelatedTitlesAndSeasons(t *testing.T) {
+	srv, a := newServerWithApp(t)
+	frieren := signIn(t, srv.URL, func(name string) {
+		if _, err := a.CreateUser(context.Background(), name, name+"@example.com", "a-long-password"); err != nil {
+			t.Fatal(err)
+		}
+	}, "Frieren")
+	status, body := frieren.do("POST", "/api/entries", `{"titleId":"41370","seasons":["41370"],"related":["42586"]}`)
+	if status != http.StatusCreated {
+		t.Fatalf("add: %d %s", status, body)
+	}
+
+	type where struct {
+		TitleID   string   `json:"titleId"`
+		SeasonIDs []string `json:"seasonIds"`
+	}
+	status, body = frieren.do("GET", "/api/titles/41370/entries", "")
+	if got := decode[[]where](t, body); status != http.StatusOK || len(got) != 1 || len(got[0].SeasonIDs) != 1 || got[0].SeasonIDs[0] != "41370" {
+		t.Fatalf("the Title alone: %d %s", status, body)
+	}
+	status, body = frieren.do("GET", "/api/titles/41370/entries?related=42586,48269", "")
+	if got := decode[[]where](t, body); status != http.StatusOK || len(got) != 2 || got[1].TitleID != "42586" || got[1].SeasonIDs == nil || len(got[1].SeasonIDs) != 0 {
+		t.Fatalf("with Related Titles: %d %s", status, body)
+	}
+}

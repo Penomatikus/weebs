@@ -100,6 +100,43 @@ func TestAllAddsRelatedTitlesToEntriesOfTheirOwn(t *testing.T) {
 	}
 }
 
+func TestTitleEntriesShowWhatEachListHas(t *testing.T) {
+	a, _ := newEntriesApp(t)
+	frieren := newUser(t, a, "Frieren")
+	g := newGroup(t, a, frieren, "Heldentruppe")
+	ctx := context.Background()
+	title, err := a.Title(ctx, "41370")
+	if err != nil {
+		t.Fatal(err)
+	}
+	first, second := title.Seasons[0].ID, title.Seasons[1].ID
+	add(t, a, frieren, 0, "41370", app.Selection{Seasons: []string{second, first}})
+	add(t, a, frieren, g.ID, "41370", app.Selection{Related: []string{"42586"}})
+	add(t, a, frieren, 0, "46474", allSeasons)
+
+	// Asked for Demon Slayer and its Related Title Mugen Train, not Frieren.
+	where, err := a.TitleEntries(ctx, frieren, "41370", "42586")
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	type got struct {
+		title   string
+		group   int64
+		seasons []string
+	}
+	var have []got
+	for _, e := range where {
+		have = append(have, got{e.TitleID, e.GroupID, e.SeasonIDs})
+	}
+	want := []got{{"41370", 0, []string{first, second}}, {"42586", g.ID, nil}}
+	if !slices.EqualFunc(have, want, func(a, b got) bool {
+		return a.title == b.title && a.group == b.group && slices.Equal(a.seasons, b.seasons)
+	}) {
+		t.Errorf("title entries = %+v, want %+v", have, want)
+	}
+}
+
 func TestBadSelections(t *testing.T) {
 	a, _ := newEntriesApp(t)
 	frieren := newUser(t, a, "Frieren")

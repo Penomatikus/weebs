@@ -27,6 +27,12 @@ export interface EntrySummary {
 	hiddenScores: boolean;
 }
 
+/** An Entry as a Title's page shows it: where the Title already is. */
+export interface TitleEntry extends EntrySummary {
+	/** The Seasons the Entry covers, in the Title's order; none for a Movie. */
+	seasonIds: string[];
+}
+
 /** An Entry with weebs' copy of its Title. */
 export interface Entry extends EntrySummary {
 	title: Title;
@@ -70,9 +76,28 @@ export function listEntries(groupId?: number, f: typeof fetch = fetch): Promise<
 	return api<EntrySummary[]>(groupId ? `/entries?group=${groupId}` : '/entries', undefined, f);
 }
 
-/** Loads the Entries the User's Groups and the User have for Title `titleId`. */
-export function titleEntries(titleId: string, f: typeof fetch = fetch): Promise<EntrySummary[]> {
-	return api<EntrySummary[]>(`/titles/${encodeURIComponent(titleId)}/entries`, undefined, f);
+/**
+ * Loads the Entries the User's Groups and the User have for Title `titleId`
+ * and its Related Titles `related`, with the Seasons each covers.
+ */
+export function titleEntries(
+	titleId: string,
+	related: string[] = [],
+	f: typeof fetch = fetch
+): Promise<TitleEntry[]> {
+	const query = related.length > 0 ? `?related=${encodeURIComponent(related.join(','))}` : '';
+	return api<TitleEntry[]>(`/titles/${encodeURIComponent(titleId)}/entries${query}`, undefined, f);
+}
+
+/**
+ * Names the lists, "Meine Liste" or a Group's name, that have Title
+ * `titleId`: whose Entry for it covers Season `seasonId`, or without
+ * `seasonId`, that have an Entry for it at all.
+ */
+export function listsWith(entries: TitleEntry[], titleId: string, seasonId?: string): string[] {
+	return entries
+		.filter((e) => e.titleId === titleId && (!seasonId || e.seasonIds.includes(seasonId)))
+		.map((e) => e.groupName ?? 'Meine Liste');
 }
 
 /** Loads Entry `id` with its Title. */

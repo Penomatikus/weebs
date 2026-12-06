@@ -16,7 +16,11 @@ export const load: PageLoad = async ({ params, fetch }) => {
 		const title = await getTitle(params.id, fetch);
 		const [groups, entries] = await Promise.all([
 			listGroups(fetch).catch(() => []),
-			titleEntries(title.id, fetch).catch(() => [])
+			titleEntries(
+				title.id,
+				title.related.map((r) => r.id),
+				fetch
+			).catch(() => [])
 		]);
 		return { title, groups, entries };
 	} catch (err) {

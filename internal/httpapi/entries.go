@@ -4,6 +4,7 @@ import (
 	"errors"
 	"net/http"
 	"strconv"
+	"strings"
 
 	"github.com/Penomatikus/weebs/internal/app"
 )
@@ -43,6 +44,13 @@ type entrySummaryResponse struct {
 	Status       app.Status `json:"status"`
 	Private      bool       `json:"private"`
 	HiddenScores bool       `json:"hiddenScores"`
+}
+
+// titleEntryResponse is an Entry in the body of GET /api/titles/{id}/entries.
+type titleEntryResponse struct {
+	entrySummaryResponse
+	// SeasonIDs are the Seasons the Entry covers; [] for a Movie.
+	SeasonIDs []string `json:"seasonIds"`
 }
 
 // entryResponse is the body of GET /api/entries/{id}.
@@ -100,12 +108,19 @@ func routeEntries(mux *http.ServeMux, a *app.App) {
 		if !ok {
 			return
 		}
-		entries, err := a.TitleEntries(r.Context(), u, r.PathValue("id"))
+		// ?related=a,b adds the Entries of the Title's Related Titles a and b.
+		titleIDs := []string{r.PathValue("id")}
+		for id := range strings.SplitSeq(r.URL.Query().Get("related"), ",") {
+			if id != "" {
+				titleIDs = append(titleIDs, id)
+			}
+		}
+		entries, err := a.TitleEntries(r.Context(), u, titleIDs...)
 		if err != nil {
 			entryError(w, r, err)
 			return
 		}
-		writeJSON(w, http.StatusOK, mapSlice(entries, newEntrySummaryResponse))
+		writeJSON(w, http.StatusOK, mapSlice(entries, newTitleEntryResponse))
 	})
 
 	mux.HandleFunc("GET /api/entries/{id}", func(w http.ResponseWriter, r *http.Request) {
@@ -239,6 +254,16 @@ func entryError(w http.ResponseWriter, r *http.Request, err error) {
 	default:
 		catalogueError(w, r, err)
 	}
+}
+
+// newTitleEntryResponse writes e for the Title page, its Seasons [] rather
+// than null when it covers none.
+func newTitleEntryResponse(e app.TitleEntry) titleEntryResponse {
+	seasons := e.SeasonIDs
+	if seasons == nil {
+		seasons = []string{}
+	}
+	return titleEntryResponse{entrySummaryResponse: newEntrySummaryResponse(e.EntrySummary), SeasonIDs: seasons}
 }
 
 func newEntrySummaryResponse(e app.EntrySummary) entrySummaryResponse {
