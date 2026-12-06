@@ -94,7 +94,7 @@ export interface RecentTitle {
 	seasons: number;
 }
 
-/** Loads the Titles the User opened most recently, newest first, at most five. */
+/** Loads the Titles the User opened most recently, newest first, at most six. */
 export function getRecentTitles(f: typeof fetch = fetch): Promise<RecentTitle[]> {
 	return api<RecentTitle[]>('/recent', undefined, f);
 }

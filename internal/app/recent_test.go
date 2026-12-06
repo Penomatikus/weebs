@@ -51,16 +51,16 @@ func recentIDs(t *testing.T, a *app.App, u app.User) []string {
 	return ids
 }
 
-func TestRecentTitlesAreTheFiveLastOpened(t *testing.T) {
+func TestRecentTitlesAreTheSixLastOpened(t *testing.T) {
 	a, clk, u := newRememberingApp(t)
 
-	for _, id := range []string{"46474", "41370", "7442", "48269", "12", "tmdb-tv-314271"} {
+	for _, id := range []string{"46474", "41370", "7442", "48269", "12", "tmdb-tv-314271", "1"} {
 		open(t, a, clk, u, opened(id, "Title "+id))
 	}
 
-	want := []string{"tmdb-tv-314271", "12", "48269", "7442", "41370"}
+	want := []string{"1", "tmdb-tv-314271", "12", "48269", "7442", "41370"}
 	if got := recentIDs(t, a, u); !slices.Equal(got, want) {
-		t.Errorf("recent = %v, want the last five, newest first: %v", got, want)
+		t.Errorf("recent = %v, want the last six, newest first: %v", got, want)
 	}
 }
 

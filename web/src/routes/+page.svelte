@@ -194,10 +194,12 @@
 		font-size: 1.05rem;
 		outline: none;
 	}
-	/* Recently opened Titles: up to five small tiles under the search. */
+	/* Recently opened Titles: up to six tiles under the search, one row of six
+	   (two rows of three on phones). Wider than the search so the tiles stay
+	   as large as they were when there were five. */
 	.recent {
 		width: 100%;
-		max-width: 40rem;
+		max-width: 48rem;
 		margin-top: 1.5rem;
 		text-align: left;
 	}
@@ -212,17 +214,10 @@
 	.recent ul {
 		list-style: none;
 		margin: 0;
-		padding: 0 0 0.25rem;
+		padding: 0;
 		display: grid;
-		grid-auto-flow: column;
-		grid-auto-columns: calc((100% - 4 * 0.75rem) / 5);
+		grid-template-columns: repeat(6, minmax(0, 1fr));
 		gap: 0.75rem;
-		overflow-x: auto;
-		scroll-snap-type: x mandatory;
-		scrollbar-width: none;
-	}
-	.recent li {
-		scroll-snap-align: start;
 	}
 	.recent a {
 		display: grid;
@@ -414,7 +409,13 @@
 	}
 	@media (max-width: 40rem) {
 		.recent ul {
-			grid-auto-columns: 6.25rem;
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+		.rname {
+			font-size: 0.875rem;
+		}
+		.rkind {
+			font-size: 0.75rem;
 		}
 		.hero {
 			padding: 2.5rem 0 2rem;
